@@ -3,6 +3,9 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
+	"engines": {
+		"node": ">=26.14.0"
+	},
 	"scripts": {
 		"copy:scalar": "node -e \"const{cpSync}=require('fs');cpSync('node_modules/@scalar/api-reference/dist/browser/standalone.js','static/scalar.js')\"",
 		"dev": "npm run copy:scalar && vite dev",
