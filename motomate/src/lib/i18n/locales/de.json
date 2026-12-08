@@ -33,7 +33,9 @@
 		"removeSelection": "Auswahl entfernen",
 		"entryOptions": "Eintragsoptionen",
 		"actions": "Aktionen",
-		"open": "Öffnen"
+		"open": "Öffnen",
+		"pushInstallFirst": "Füge MotoMate auf iPhone oder iPad zuerst zum Home-Bildschirm hinzu: Tippe auf Teilen und dann auf Zum Home-Bildschirm. Öffne es von dort, um Benachrichtigungen einzuschalten.",
+		"installIos": "Auf iPhone oder iPad: Tippe auf Teilen und dann auf Zum Home-Bildschirm."
 	},
 	"errorPage": {
 		"notFoundTitle": "Seite nicht gefunden",
@@ -1067,7 +1069,8 @@
 					"subscribe": "Diesen Browser abonnieren",
 					"subscribed": "Abonniert",
 					"subError": "Abonnement fehlgeschlagen",
-					"noVapid": "VAPID keys are not configured on this server."
+					"noVapid": "VAPID keys are not configured on this server.",
+					"unsupported": "Dieser Browser unterstützt keine Push-Benachrichtigungen. Öffne MotoMate in einem aktuellen Browser oder aktiviere E-Mail- oder Webhook-Benachrichtigungen."
 				},
 				"email": {
 					"label": "Email",
@@ -1321,7 +1324,8 @@
 			"error": "Benachrichtigungen konnten nicht geladen werden",
 			"clearAll": "Alle löschen",
 			"dismiss": "Verwerfen"
-		}
+		},
+		"installApp": "App installieren"
 	},
 	"notifications": {
 		"maintenanceDueSoonKm": {

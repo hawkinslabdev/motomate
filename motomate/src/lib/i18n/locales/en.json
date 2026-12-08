@@ -33,7 +33,9 @@
 		"removeSelection": "Remove selection",
 		"entryOptions": "Entry options",
 		"actions": "Actions",
-		"open": "Open"
+		"open": "Open",
+		"pushInstallFirst": "On iPhone or iPad, add MotoMate to your Home Screen first: tap Share, then Add to Home Screen. Open it from there to turn on notifications.",
+		"installIos": "On iPhone or iPad: tap Share, then Add to Home Screen."
 	},
 	"errorPage": {
 		"notFoundTitle": "Page not found",
@@ -1080,7 +1082,8 @@
 					"subscribe": "Subscribe this browser",
 					"subscribed": "Subscribed",
 					"subError": "Subscription failed",
-					"noVapid": "VAPID keys are not configured on this server. Ask your administrator to set VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY."
+					"noVapid": "VAPID keys are not configured on this server. Ask your administrator to set VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY.",
+					"unsupported": "This browser does not support push notifications. Open MotoMate in a current browser, or turn on email or webhook notifications."
 				},
 				"email": {
 					"label": "Email",
@@ -1310,7 +1313,8 @@
 			"error": "Could not load notifications",
 			"clearAll": "Clear all",
 			"dismiss": "Dismiss"
-		}
+		},
+		"installApp": "Install app"
 	},
 	"units": {
 		"km": "km",

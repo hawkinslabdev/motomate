@@ -15,7 +15,7 @@ export async function dispatchPush(userId: string, title: string, body: string):
 
 	const payload = JSON.stringify({ title, body });
 
-	await Promise.allSettled(
+	await Promise.all(
 		subs.map(async (sub) => {
 			try {
 				await webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, payload, {

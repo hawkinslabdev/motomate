@@ -68,13 +68,13 @@ describe('dispatchEmail', () => {
 });
 
 describe('dispatchPush', () => {
-	it('deletes subscriptions that return 404 or 410', async () => {
+	it('deletes subscriptions that return 404 or 410 and rethrows other errors', async () => {
 		await db.insert(push_subscriptions).values([
 			{ id: 's1', user_id: 'u1', endpoint: 'https://push.test/gone', keys },
 			{ id: 's2', user_id: 'u1', endpoint: 'https://push.test/down', keys },
 			{ id: 's3', user_id: 'u1', endpoint: 'https://push.test/ok', keys }
 		]);
-		await dispatchPush('u1', 'T', 'B');
+		await expect(dispatchPush('u1', 'T', 'B')).rejects.toThrow('Down');
 		expect(sent.push).toHaveLength(3);
 		const left = await db.query.push_subscriptions.findMany();
 		expect(left.map((s) => s.id).sort()).toEqual(['s2', 's3']);

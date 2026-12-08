@@ -33,7 +33,9 @@
 		"removeSelection": "Remover seleção",
 		"entryOptions": "Opções da entrada",
 		"actions": "Ações",
-		"open": "Abrir"
+		"open": "Abrir",
+		"pushInstallFirst": "No iPhone ou iPad, adiciona primeiro o MotoMate ao ecrã principal: toca em Partilhar e depois em Adicionar ao ecrã principal. Abre-o a partir daí para ativar as notificações.",
+		"installIos": "No iPhone ou iPad: toca em Partilhar e depois em Adicionar ao ecrã principal."
 	},
 	"errorPage": {
 		"notFoundTitle": "Página não encontrada",
@@ -1067,7 +1069,8 @@
 					"subscribe": "Subscrever este navegador",
 					"subscribed": "Subscrito",
 					"subError": "A subscrição falhou",
-					"noVapid": "VAPID keys are not configured on this server."
+					"noVapid": "VAPID keys are not configured on this server.",
+					"unsupported": "Este navegador não suporta notificações push. Abre o MotoMate num navegador atualizado ou ativa as notificações por email ou webhook."
 				},
 				"email": {
 					"label": "Email",
@@ -1321,7 +1324,8 @@
 			"error": "Não foi possível carregar as notificações",
 			"clearAll": "Limpar tudo",
 			"dismiss": "Dispensar"
-		}
+		},
+		"installApp": "Instalar app"
 	},
 	"notifications": {
 		"maintenanceDueSoonKm": {
