@@ -46,9 +46,9 @@
 
 <Banner variant="info">
 	<span class="banner-title">{$_('dashboard.pushBanner.title')}</span>
-	<span class="banner-desc"
-		>{installFirst ? $_('common.pushInstallFirst') : $_('dashboard.pushBanner.description')}</span
-	>
+	<span class="banner-desc">
+		{installFirst ? $_('common.pushInstallFirst') : $_('dashboard.pushBanner.description')}
+	</span>
 	{#if status === 'error'}
 		<span class="banner-hint--warn">{$_('dashboard.pushBanner.error')}</span>
 	{/if}

@@ -11,7 +11,7 @@
 	import Toggle from '#lib/components/ui/Toggle.svelte';
 	import { pushSupport, type PushSupport } from '#lib/utils/pwa.js';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	const unsaved = guardUnsaved(() => $_('common.unsavedChanges'));
 
@@ -316,8 +316,9 @@ actions:
 			<div class="channel-top">
 				<div class="channel-label">
 					<span class="channel-name">{$_('settings.notifications.channels.email.label')}</span>
-					<span class="channel-desc">{$_('settings.notifications.channels.email.description')}</span
-					>
+					<span class="channel-desc">
+						{$_('settings.notifications.channels.email.description')}
+					</span>
 				</div>
 				<Toggle
 					bind:checked={emailEnabled}
@@ -378,9 +379,9 @@ actions:
 			<div class="channel-top">
 				<div class="channel-label">
 					<span class="channel-name">{$_('settings.notifications.channels.webhook.label')}</span>
-					<span class="channel-desc"
-						>{$_('settings.notifications.channels.webhook.description')}</span
-					>
+					<span class="channel-desc">
+						{$_('settings.notifications.channels.webhook.description')}
+					</span>
 				</div>
 				<Toggle
 					bind:checked={webhookEnabled}
@@ -480,9 +481,9 @@ actions:
 								<svg class="chevron" viewBox="0 0 10 6" aria-hidden="true">
 									<path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
 								</svg>
-								<span class="ha-config-label"
-									>{$_('settings.notifications.channels.ha.configLabel')}</span
-								>
+								<span class="ha-config-label">
+									{$_('settings.notifications.channels.ha.configLabel')}
+								</span>
 							</button>
 							<button
 								type="button"
@@ -559,9 +560,9 @@ actions:
 						}}
 					>
 						<input type="hidden" name="id" value={n.id} />
-						<button type="submit" class="mark-read-btn"
-							>{$_('settings.notifications.markRead')}</button
-						>
+						<button type="submit" class="mark-read-btn">
+							{$_('settings.notifications.markRead')}
+						</button>
 					</form>
 				{/if}
 			</div>

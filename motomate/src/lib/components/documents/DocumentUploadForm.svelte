@@ -78,8 +78,10 @@
 					fill="none"
 					stroke="currentColor"
 					stroke-width="2"
-					aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg
+					aria-hidden="true"
 				>
+					<path d="M18 6L6 18M6 6l12 12" />
+				</svg>
 			</button>
 		</div>
 	{:else}
@@ -96,8 +98,9 @@
 				<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
 				<path d="M14 2v6h6" />
 			</svg>
-			<span class="file-pick-label file-pick-label--desktop">{$_('documents.dropHintDesktop')}</span
-			>
+			<span class="file-pick-label file-pick-label--desktop">
+				{$_('documents.dropHintDesktop')}
+			</span>
 			<span class="file-pick-label file-pick-label--mobile">{$_('documents.dropHintMobile')}</span>
 			<span class="file-pick-hint">{$_('documents.uploadHint')}</span>
 			<input

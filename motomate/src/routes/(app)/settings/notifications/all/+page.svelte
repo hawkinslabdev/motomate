@@ -8,7 +8,7 @@
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	$effect(() => {
 		waitLocale();
@@ -47,8 +47,9 @@
 	<div class="intro-actions">
 		{#if hasUnread}
 			<form method="POST" action="?/markAllRead" use:enhance>
-				<button type="submit" class="text-action">{$_('settings.notifications.markAllRead')}</button
-				>
+				<button type="submit" class="text-action">
+					{$_('settings.notifications.markAllRead')}
+				</button>
 			</form>
 		{/if}
 		{#if data.filter === 'all'}

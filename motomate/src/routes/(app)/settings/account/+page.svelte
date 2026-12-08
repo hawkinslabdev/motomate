@@ -5,7 +5,10 @@
 	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 
-	let { data, form } = $props<{
+	let {
+		data,
+		form
+	}: {
 		data: {
 			user: User;
 			hasPassword: boolean;
@@ -14,7 +17,7 @@
 			reauthFailed: boolean;
 		};
 		form?: { deleteError?: string } | null;
-	}>();
+	} = $props();
 
 	const needsProof = $derived(!data.hasPassword && !data.reauthActive);
 	const stepUpHref = $derived(
@@ -74,9 +77,9 @@
 {#snippet proofField(id: string, extraClass = '')}
 	{#if data.hasPassword}
 		<div class="field {extraClass}">
-			<label class="field-label" for="current-password-{id}"
-				>{$_('settings.account.password.current')}</label
-			>
+			<label class="field-label" for="current-password-{id}">
+				{$_('settings.account.password.current')}
+			</label>
 			<div class="input-wrap">
 				{#if data.reauthActive}
 					<input

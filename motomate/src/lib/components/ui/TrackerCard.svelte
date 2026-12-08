@@ -153,15 +153,15 @@
 							{$_('maintenance.forecast.estimated')}
 							{formatMeasurement(forecastData.odometer, tl(vehicleUnit), locale)}
 							{#if forecastData.monthsUntil !== null && forecastData.monthsUntil > 0}
-								<span class="forecast-when"
-									>· {$_('maintenance.forecast.inMonths', {
+								<span class="forecast-when">
+									· {$_('maintenance.forecast.inMonths', {
 										values: { months: forecastData.monthsUntil }
-									})}</span
-								>
+									})}
+								</span>
 							{:else if forecastData.monthsUntil === 0}
-								<span class="forecast-when forecast-when--due"
-									>{$_('maintenance.forecast.dueSoon')}</span
-								>
+								<span class="forecast-when forecast-when--due">
+									{$_('maintenance.forecast.dueSoon')}
+								</span>
 							{/if}
 							{#if monthsOfUsage >= 5}
 								<span class="forecast-confidence">
@@ -231,8 +231,10 @@
 					}}
 					aria-label={$_('vehicle.trackerOptions')}
 					aria-haspopup="menu"
-					aria-expanded={isMenuOpen ?? false}>⋮</button
+					aria-expanded={isMenuOpen ?? false}
 				>
+					⋮
+				</button>
 			{/if}
 		</div>
 	</div>
@@ -248,11 +250,9 @@
 					{#each logs as log}
 						<div class="history-entry" class:history-entry--reminder={log.is_reminder}>
 							<span class="history-dot" class:history-dot--reminder={log.is_reminder}></span>
-							<span class="history-title"
-								>{log.is_reminder
-									? $_('maintenance.tracker.reminderBadge')
-									: tracker.template.name}</span
-							>
+							<span class="history-title">
+								{log.is_reminder ? $_('maintenance.tracker.reminderBadge') : tracker.template.name}
+							</span>
 							<span class="history-meta">
 								{formatDateShort(log.performed_at, locale)} · {formatMeasurement(
 									log.measurement_at_service ?? log.odometer_at_service,
@@ -261,8 +261,8 @@
 								)}
 								{#if log.cost_cents && !log.is_reminder}
 									<span class="history-cost">
-										· {formatCurrency(log.cost_cents, log.currency, locale)}</span
-									>
+										· {formatCurrency(log.cost_cents, log.currency, locale)}
+									</span>
 								{/if}
 							</span>
 						</div>

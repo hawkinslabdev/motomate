@@ -8,7 +8,10 @@
 	import { untrack } from 'svelte';
 	import RowMenu from '#lib/components/ui/RowMenu.svelte';
 
-	let { data, form } = $props<{
+	let {
+		data,
+		form
+	}: {
 		data: { keys: Omit<ApiKey, 'key_hash'>[]; locale: string };
 		form: {
 			created?: boolean;
@@ -20,7 +23,7 @@
 			error?: string;
 			errorKey?: string;
 		} | null;
-	}>();
+	} = $props();
 
 	let creating = $state(false);
 	let newToken = $state<string | null>(null);
@@ -241,11 +244,11 @@
 					<div class="key-main">
 						<div class="key-row">
 							<span class="key-name">{key.name}</span>
-							<span class="key-scope"
-								>{key.scope === 'read'
+							<span class="key-scope">
+								{key.scope === 'read'
 									? $_('settings.developer.apiKeys.scopeBadgeRead')
-									: $_('settings.developer.apiKeys.scopeBadgeReadWrite')}</span
-							>
+									: $_('settings.developer.apiKeys.scopeBadgeReadWrite')}
+							</span>
 						</div>
 						<p class="key-meta-line">
 							<span class="mono">{key.key_prefix}…</span>&nbsp;·
@@ -294,8 +297,10 @@
 											confirmingRevoke = null;
 											confirmingRotate = null;
 											confirmingDelete = null;
-										}}>{$_('settings.developer.apiKeys.cancel')}</button
+										}}
 									>
+										{$_('settings.developer.apiKeys.cancel')}
+									</button>
 								</div>
 							</div>
 						{/if}

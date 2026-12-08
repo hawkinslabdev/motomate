@@ -8,10 +8,13 @@
 		getMeasurementUnitTranslationKey
 	} from '#lib/utils/measurement.js';
 
-	let { data, form } = $props<{
+	let {
+		data,
+		form
+	}: {
 		data: { defaultOdometerUnit: 'km' | 'mi' };
 		form: { errors?: Record<string, string[]>; values?: Record<string, string> } | null;
-	}>();
+	} = $props();
 
 	const selectedOdometerUnit = $derived(
 		form?.values?.odometer_unit ?? data.defaultOdometerUnit ?? DEFAULT_ODOMETER_UNIT
@@ -56,9 +59,9 @@
 			<h2 class="section-eyebrow">{$_('vehicle.add.sections.details')}</h2>
 			<div class="form-grid">
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.add.fields.name')} <span class="req">{$_('common.required')}</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.add.fields.name')} <span class="req">{$_('common.required')}</span>
+					</span>
 					<input
 						name="name"
 						type="text"
@@ -72,9 +75,9 @@
 					{#if form?.errors?.name}<span class="field-err">{form.errors.name[0]}</span>{/if}
 				</label>
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.add.fields.make')} <span class="req">{$_('common.required')}</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.add.fields.make')} <span class="req">{$_('common.required')}</span>
+					</span>
 					<input
 						name="make"
 						type="text"
@@ -87,9 +90,9 @@
 					/>
 				</label>
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.add.fields.model')} <span class="req">{$_('common.required')}</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.add.fields.model')} <span class="req">{$_('common.required')}</span>
+					</span>
 					<input
 						name="model"
 						type="text"
@@ -102,9 +105,9 @@
 					/>
 				</label>
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.add.fields.year')} <span class="req">{$_('common.required')}</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.add.fields.year')} <span class="req">{$_('common.required')}</span>
+					</span>
 					<input
 						name="year"
 						type="number"
@@ -145,10 +148,10 @@
 			<h2 class="section-eyebrow">{$_('vehicle.add.sections.odometer')}</h2>
 			<div class="odo-row">
 				<label class="field" style="flex:1">
-					<span class="field-label"
-						>{$_('vehicle.add.fields.currentReading')}
-						<span class="req">{$_('common.required')}</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.add.fields.currentReading')}
+						<span class="req">{$_('common.required')}</span>
+					</span>
 					<input
 						name="current_odometer"
 						type="number"

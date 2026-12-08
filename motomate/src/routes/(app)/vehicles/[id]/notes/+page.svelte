@@ -190,13 +190,13 @@
 	});
 </script>
 
-<svelte:head
-	><title
+<svelte:head>
+	<title
 		>{$_('vehicle.notes.pageTitle', { values: { name: data.vehicle.name } })} · {$_(
 			'layout.brand'
 		)}</title
-	></svelte:head
->
+	>
+</svelte:head>
 
 <div class="page-header">
 	<div class="page-header-text">
@@ -340,9 +340,9 @@
 								{/if}
 								{#if hasDocs && hasDate}<span class="sep">·</span>{/if}
 								{#if hasDocs}
-									<span class="note-row-docs"
-										>{$_('vehicle.notes.docCount', { values: { count: docs.length } })}</span
-									>
+									<span class="note-row-docs">
+										{$_('vehicle.notes.docCount', { values: { count: docs.length } })}
+									</span>
 								{/if}
 							</span>
 						{/if}
