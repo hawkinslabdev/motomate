@@ -7,6 +7,7 @@
 - Added Home Screen instructions to push notification settings on iPhone and iPad
 - Updated Node.js from v24 to v26.14.0 LTS
 - Updated DiceBear from v10 to v11 (#117)
+- Updated SvelteKit to v3.5 and Svelte to v5.60
 - Fix: require re-entering the Paperless API token when changing the Paperless URL
 - Fix: block webhooks, Home Assistant, Paperless, and S3 from reaching link-local and cloud metadata addresses
 - Fix: escape HTML in GPX waypoint names and descriptions on the travel map
@@ -24,6 +25,7 @@
 - Fix: open the existing MotoMate window when tapping a notification
 - Fix: load pages from the server and clear old service worker caches
 - Fix: show a warning in notification settings when the browser does not support push
+- Fix: show the correct empty garage text after onboarding
 - Security: Bump various dependencies
 
 ## 0.6.5
