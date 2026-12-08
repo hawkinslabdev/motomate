@@ -14,7 +14,7 @@
 	import { defaultVehicleEmoji } from '#lib/utils/vehicle-avatar.js';
 	import { _ } from '#lib/i18n/index.js';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	let locallyDismissed = $state(false);
 	let permissionDenied = $state(false);
@@ -174,13 +174,13 @@
 							<div class="entry-meta">
 								<span>{vehicle.make} {vehicle.model} · {vehicle.year}</span>
 								<span class="sep">·</span>
-								<span class="mono"
-									>{formatMeasurement(
+								<span class="mono">
+									{formatMeasurement(
 										vehicle.current_odometer,
 										vehicle.odometer_unit,
 										currentLocale
-									)}</span
-								>
+									)}
+								</span>
 							</div>
 						</div>
 						{#if vStatus !== 'ok'}
@@ -210,18 +210,18 @@
 							<div class="entry-meta">
 								<span>{log.vehicle.name}</span>
 								<span class="sep">·</span>
-								<span class="mono"
-									>{formatMeasurement(
+								<span class="mono">
+									{formatMeasurement(
 										log.odometer_at_service,
 										log.vehicle.odometer_unit,
 										currentLocale
-									)}</span
-								>
+									)}
+								</span>
 								{#if log.cost_cents}
 									<span class="sep">·</span>
-									<span class="mono cost"
-										>{formatCurrency(log.cost_cents, log.currency, currentLocale)}</span
-									>
+									<span class="mono cost">
+										{formatCurrency(log.cost_cents, log.currency, currentLocale)}
+									</span>
 								{/if}
 								<span class="sep">·</span>
 								<span class="date">{formatDateShort(log.performed_at, currentLocale)}</span>
@@ -243,10 +243,10 @@
 					{@const yearCost = data.yearCostByVehicle[vehicle.id]}
 					{#if yearCost}
 						<a href="/insights?v={vehicle.id}" class="year-entry">
-							<span class="year-vehicle"
-								>{vehicle.meta?.avatar_emoji ?? defaultVehicleEmoji(vehicle.type)}
-								{vehicle.name}</span
-							>
+							<span class="year-vehicle">
+								{vehicle.meta?.avatar_emoji ?? defaultVehicleEmoji(vehicle.type)}
+								{vehicle.name}
+							</span>
 							<span class="year-cost mono">
 								{formatMoneyTotal(yearCost.total, currentLocale)}
 							</span>
@@ -258,8 +258,10 @@
 								stroke-width="2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg
+								aria-hidden="true"
 							>
+								<polyline points="9 18 15 12 9 6" />
+							</svg>
 						</a>
 					{/if}
 				{/each}
@@ -271,7 +273,7 @@
 		<section class="dash-section">
 			<EmptyState
 				title={$_('dashboard.empty.title')}
-				description={data.user.settings.onboarding_done
+				description={data.user.onboarding_done
 					? $_('dashboard.empty.descriptionActive')
 					: $_('dashboard.empty.descriptionOnboarding')}
 			>

@@ -422,8 +422,10 @@
 							<button
 								type="button"
 								class="edit-name-btn edit-name-btn--cancel"
-								onclick={cancelEditName}>Cancel</button
+								onclick={cancelEditName}
 							>
+								Cancel
+							</button>
 						</form>
 					{:else}
 						<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -440,25 +442,26 @@
 							<span class="doc-meta-fixed">{formatSize(doc.size_bytes)}</span>
 						{/if}
 						{#if docColVis.date !== false}
-							{#if docColVis.type !== false || docColVis.size !== false}<span class="sep">·</span
-								>{/if}
+							{#if docColVis.type !== false || docColVis.size !== false}<span class="sep">
+									·
+								</span>{/if}
 							<span class="doc-meta-fixed">{formatDate(doc.created_at)}</span>
 						{/if}
 						{#if data.serviceLogMap?.[doc.id]}
 							<span class="sep">·</span>
-							<span class="doc-linked-badge"
-								>{$_('documents.linkedBadge', {
+							<span class="doc-linked-badge">
+								{$_('documents.linkedBadge', {
 									values: { date: formatDate(data.serviceLogMap[doc.id].performed_at) }
-								})}</span
-							>
+								})}
+							</span>
 						{/if}
 						{#if data.travelMap?.[doc.id]}
 							<span class="sep">·</span>
-							<span class="doc-linked-badge"
-								>{$_('documents.linkedTravelBadge', {
+							<span class="doc-linked-badge">
+								{$_('documents.linkedTravelBadge', {
 									values: { title: data.travelMap[doc.id].title }
-								})}</span
-							>
+								})}
+							</span>
 						{/if}
 					</div>
 					{#if doc.expires_at && docColVis.expiry !== false}

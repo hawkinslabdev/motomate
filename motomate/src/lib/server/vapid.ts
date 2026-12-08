@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import webpush from 'web-push';
+import { generateVAPIDKeys } from 'web-push';
 
 import { DATABASE_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT } from '$app/env/private';
 
@@ -25,7 +25,7 @@ function loadOrGenerateKeys(): VapidKeyPair {
 			// fall through to regenerate
 		}
 	}
-	const generated = webpush.generateVAPIDKeys();
+	const generated = generateVAPIDKeys();
 	try {
 		mkdirSync(dirname(KEYS_PATH), { recursive: true });
 		writeFileSync(KEYS_PATH, JSON.stringify(generated), { mode: 0o600 });

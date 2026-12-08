@@ -11,7 +11,7 @@
 	import Modal from '#lib/components/ui/Modal.svelte';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	$effect(() => {
 		waitLocale();
@@ -224,16 +224,17 @@
 									expandedLastId = expandedLastId === rule.id ? null : rule.id;
 							}}
 						>
-							<span class="rule-last-fired" title={lastFiredText(firedAt)}
-								>{lastFiredText(firedAt)}</span
-							>
+							<span class="rule-last-fired" title={lastFiredText(firedAt)}>
+								{lastFiredText(firedAt)}
+							</span>
 							<span class="sep">·</span>
 							<span
 								class="rule-next-fire"
 								class:rule-next-fire--ready={rule.nextFire.kind === 'ready'}
 								title={nextFireLabel(rule.nextFire)}
-								>{$_('settings.workflows.nextFire')}: {nextFireLabel(rule.nextFire)}</span
 							>
+								{$_('settings.workflows.nextFire')}: {nextFireLabel(rule.nextFire)}
+							</span>
 
 							{#if expandedLastId === rule.id}
 								<div class="rule-last-popover" role="tooltip">
@@ -427,9 +428,9 @@
 								{:else if editTrigger.type === 'calendar_date'}
 									<div class="edit-row">
 										<div>
-											<label class="edit-label" for="edit-month"
-												>{$_('settings.workflows.edit.month')}</label
-											>
+											<label class="edit-label" for="edit-month">
+												{$_('settings.workflows.edit.month')}
+											</label>
 											<input
 												id="edit-month"
 												type="number"
@@ -445,9 +446,9 @@
 											/>
 										</div>
 										<div>
-											<label class="edit-label" for="edit-day"
-												>{$_('settings.workflows.edit.day')}</label
-											>
+											<label class="edit-label" for="edit-day">
+												{$_('settings.workflows.edit.day')}
+											</label>
 											<input
 												id="edit-day"
 												type="number"

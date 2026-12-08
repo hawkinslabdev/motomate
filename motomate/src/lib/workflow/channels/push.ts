@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 import { db } from '#lib/db/index.js';
 import { push_subscriptions } from '#lib/db/schema.js';
 import { and, eq } from 'drizzle-orm';
@@ -7,7 +7,7 @@ import { guardedHttpsAgent } from '#lib/server/url-guard.js';
 
 export async function dispatchPush(userId: string, title: string, body: string): Promise<void> {
 	const { publicKey, privateKey, subject } = getVapidConfig();
-	webpush.setVapidDetails(subject, publicKey, privateKey);
+	setVapidDetails(subject, publicKey, privateKey);
 
 	const subs = await db.query.push_subscriptions.findMany({
 		where: eq(push_subscriptions.user_id, userId)
@@ -18,7 +18,7 @@ export async function dispatchPush(userId: string, title: string, body: string):
 	await Promise.all(
 		subs.map(async (sub) => {
 			try {
-				await webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, payload, {
+				await sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, payload, {
 					agent: guardedHttpsAgent
 				});
 			} catch (e) {

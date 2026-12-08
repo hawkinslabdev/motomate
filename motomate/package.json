@@ -44,7 +44,7 @@
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
 		"svelte": "^5.57.3",
-		"svelte-check": "4.7.6",
+		"svelte-check": "4.7.9",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.73.0",
@@ -76,10 +76,10 @@
 		"marked": "^18.2.1",
 		"nodemailer": "^10.6.0",
 		"pdf-lib": "^1.17.1",
-		"pdfkit": "^0.20.2",
+		"pdfkit": "^0.21.0",
 		"svelte-i18n": "^4.0.1",
 		"tiptap-markdown": "^0.9.0",
-		"web-push": "^3.6.7",
+		"web-push": "^4.0.0",
 		"zod": "^4.6.7"
 	},
 	"allowScripts": {

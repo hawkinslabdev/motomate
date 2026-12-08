@@ -33,8 +33,10 @@
 		onclick={() => (open = !open)}
 		aria-label={$_('common.entryOptions')}
 		aria-haspopup="menu"
-		aria-expanded={open}>⋮</button
+		aria-expanded={open}
 	>
+		⋮
+	</button>
 	{#if open}
 		<div class="row-menu-dropdown" role="menu">
 			{#each items as item}
@@ -45,8 +47,10 @@
 						href={item.href}
 						target="_blank"
 						rel="noopener"
-						onclick={() => (open = false)}>{item.label}</a
+						onclick={() => (open = false)}
 					>
+						{item.label}
+					</a>
 				{:else}
 					<button
 						type="button"
@@ -56,8 +60,10 @@
 						onclick={() => {
 							open = false;
 							item.onclick?.();
-						}}>{item.label}</button
+						}}
 					>
+						{item.label}
+					</button>
 				{/if}
 			{/each}
 		</div>

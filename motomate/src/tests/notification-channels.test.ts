@@ -31,15 +31,11 @@ vi.mock('nodemailer', () => ({
 	}
 }));
 vi.mock('web-push', () => ({
-	default: {
-		setVapidDetails: () => {},
-		sendNotification: async (sub: { endpoint: string }) => {
-			sent.push.push(sub.endpoint);
-			if (sub.endpoint.includes('gone'))
-				throw Object.assign(new Error('Gone'), { statusCode: 410 });
-			if (sub.endpoint.includes('down'))
-				throw Object.assign(new Error('Down'), { statusCode: 503 });
-		}
+	setVapidDetails: () => {},
+	sendNotification: async (sub: { endpoint: string }) => {
+		sent.push.push(sub.endpoint);
+		if (sub.endpoint.includes('gone')) throw Object.assign(new Error('Gone'), { statusCode: 410 });
+		if (sub.endpoint.includes('down')) throw Object.assign(new Error('Down'), { statusCode: 503 });
 	}
 }));
 

@@ -19,7 +19,10 @@
 	import { resolveTheme, readStoredTheme } from '#lib/utils/theme.js';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 
-	let { data, form } = $props<{
+	let {
+		data,
+		form
+	}: {
 		data: { user: User };
 		form: {
 			savedPrefs?: boolean;
@@ -27,7 +30,7 @@
 			avatarError?: string;
 			error?: string;
 		} | null;
-	}>();
+	} = $props();
 
 	const unsaved = guardUnsaved(() => $_('common.unsavedChanges'));
 
@@ -228,9 +231,9 @@
 			<span class="field-label">{$_('settings.profile.language')}</span>
 			<select name="locale" class="input">
 				{#each SUPPORTED_LANGUAGES as lang (lang.code)}
-					<option value={lang.code} selected={data.user.settings.locale === lang.code}
-						>{lang.label}</option
-					>
+					<option value={lang.code} selected={data.user.settings.locale === lang.code}>
+						{lang.label}
+					</option>
 				{/each}
 			</select>
 		</label>
@@ -247,13 +250,13 @@
 		<label class="field">
 			<span class="field-label">{$_('settings.profile.numberFormat')}</span>
 			<select name="number_format" class="input">
-				<option value="" selected={!data.user.settings.number_format}
-					>{$_('settings.profile.numberFormatAuto')}</option
-				>
+				<option value="" selected={!data.user.settings.number_format}>
+					{$_('settings.profile.numberFormatAuto')}
+				</option>
 				{#each NUMBER_FORMATS as format (format)}
-					<option value={format} selected={data.user.settings.number_format === format}
-						>{formatNumber(1234.56, formatLocale('en', format))}</option
-					>
+					<option value={format} selected={data.user.settings.number_format === format}>
+						{formatNumber(1234.56, formatLocale('en', format))}
+					</option>
 				{/each}
 			</select>
 		</label>

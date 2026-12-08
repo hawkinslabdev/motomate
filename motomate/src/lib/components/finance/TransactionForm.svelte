@@ -252,11 +252,11 @@
 	</label>
 
 	<div class="form-attachments">
-		<span class="field-label"
-			>{$_('vehicle.forms.fields.attachments', {
+		<span class="field-label">
+			{$_('vehicle.forms.fields.attachments', {
 				values: { optional: $_('common.optional') }
-			})}</span
-		>
+			})}
+		</span>
 		<div class="attach-actions">
 			{#if attachFile}
 				<span class="doc-chip">
@@ -265,8 +265,10 @@
 						type="button"
 						class="doc-chip-remove"
 						onclick={clearAttach}
-						aria-label={$_('common.remove')}>×</button
+						aria-label={$_('common.remove')}
 					>
+						×
+					</button>
 				</span>
 				<select name="attachment_type" class="input attach-type" bind:value={attachType}>
 					{#each docTypeEntries as [val, key] (val)}
@@ -285,10 +287,11 @@
 						stroke-linecap="round"
 						stroke-linejoin="round"
 						aria-hidden="true"
-						><path
-							d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"
-						/></svg
 					>
+						<path
+							d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"
+						/>
+					</svg>
 					{$_('vehicle.forms.attachFile')}
 					<input
 						type="file"
@@ -309,10 +312,11 @@
 					stroke-linecap="round"
 					stroke-linejoin="round"
 					aria-hidden="true"
-					><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path
-						d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-					/></svg
 				>
+					<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path
+						d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+					/>
+				</svg>
 				{$_('vehicle.forms.linkDocument')}
 			</button>
 		</div>
@@ -320,9 +324,9 @@
 			<div class="link-picker" {@attach reveal}>
 				<div class="link-picker-header">
 					<span class="link-picker-title">{$_('vehicle.forms.attachments.pickerTitle')}</span>
-					<button type="button" class="link-picker-close" onclick={() => (showLinkNew = false)}
-						>×</button
-					>
+					<button type="button" class="link-picker-close" onclick={() => (showLinkNew = false)}>
+						×
+					</button>
 				</div>
 				{#if allDocs.length === 0}
 					<p class="link-picker-empty">{$_('vehicle.forms.attachments.noDocuments')}</p>
@@ -352,15 +356,17 @@
 					{#if doc}
 						<span class="doc-chip">
 							<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
-							<span class="doc-chip-name"
-								>{doc.name.length > 24 ? doc.name.slice(0, 24) + '…' : doc.name}</span
-							>
+							<span class="doc-chip-name">
+								{doc.name.length > 24 ? doc.name.slice(0, 24) + '…' : doc.name}
+							</span>
 							<button
 								type="button"
 								class="doc-chip-remove"
 								onclick={() => toggleLink(id)}
-								aria-label={$_('common.remove')}>×</button
+								aria-label={$_('common.remove')}
 							>
+								×
+							</button>
 						</span>
 					{/if}
 				{/each}

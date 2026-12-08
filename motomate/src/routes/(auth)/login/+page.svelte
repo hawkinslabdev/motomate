@@ -6,7 +6,10 @@
 
 	const altchaCtx = getContext<{ locale: string }>('altcha-locale');
 
-	let { data, form } = $props<{
+	let {
+		data,
+		form
+	}: {
 		data: {
 			registrationEnabled: boolean;
 			demoMode?: boolean;
@@ -23,7 +26,7 @@
 			logged?: boolean;
 			fieldErrors?: Record<string, string>;
 		} | null;
-	}>();
+	} = $props();
 
 	let mode = $state<'password' | 'magic'>(untrack(() => data.initialMode));
 	let remember = $state(true);
@@ -86,15 +89,19 @@
 				class="mode-btn"
 				class:mode-btn--active={mode === 'password'}
 				aria-pressed={mode === 'password'}
-				onclick={() => (mode = 'password')}>{$_('auth.login.tabs.password')}</button
+				onclick={() => (mode = 'password')}
 			>
+				{$_('auth.login.tabs.password')}
+			</button>
 			<button
 				type="button"
 				class="mode-btn"
 				class:mode-btn--active={mode === 'magic'}
 				aria-pressed={mode === 'magic'}
-				onclick={() => (mode = 'magic')}>{$_('auth.login.tabs.magicLink')}</button
+				onclick={() => (mode = 'magic')}
 			>
+				{$_('auth.login.tabs.magicLink')}
+			</button>
 		</div>
 	{/if}
 
@@ -211,9 +218,9 @@
 					<span>{$_('auth.login.rememberMe')}</span>
 				</label>
 				{#if !data.demoMode}
-					<button type="button" class="link-btn" onclick={() => (mode = 'magic')}
-						>{$_('auth.login.forgotPassword')}</button
-					>
+					<button type="button" class="link-btn" onclick={() => (mode = 'magic')}>
+						{$_('auth.login.forgotPassword')}
+					</button>
 				{/if}
 			</div>
 			<button type="submit" class="btn-primary" disabled={loading}>

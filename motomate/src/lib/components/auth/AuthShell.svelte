@@ -178,8 +178,10 @@
 						keyPoints="0;1"
 						keyTimes="0;1"
 						calcMode="spline"
-						keySplines="0.45 0 0.55 1"><mpath href="#auth-road"></mpath></animateMotion
+						keySplines="0.45 0 0.55 1"
 					>
+						<mpath href="#auth-road"></mpath>
+					</animateMotion>
 				</g>
 			{/if}
 		</svg>
@@ -283,9 +285,9 @@
 				rel="noopener noreferrer"
 				class="footer-link"
 			>
-				<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"
-					><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"></path></svg
-				>
+				<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+					<path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"></path>
+				</svg>
 
 				Feedback
 			</a>

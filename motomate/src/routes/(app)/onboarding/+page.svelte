@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { PageData } from './$types';
 	import { _ } from '#lib/i18n/index.js';
 	import { enhance } from '$app/forms';
 	import { untrack } from 'svelte';
@@ -10,10 +11,13 @@
 		type MeasurementUnit
 	} from '#lib/utils/measurement.js';
 
-	let { data, form: _form } = $props<{
-		data: { defaultOdometerUnit: 'km' | 'mi' };
+	let {
+		data,
+		form: _form
+	}: {
+		data: PageData;
 		form: { error?: string } | null;
-	}>();
+	} = $props();
 
 	// Wizard step (1 = Welcome, 2 = Type, 3 = Details, 4 = Odometer, 5 = Presets, 6 = Last service, 7 = Summary)
 	type Step = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -162,9 +166,9 @@
 						class="input"
 					/>
 				</label>
-				<button class="btn-primary" onclick={() => (step = 2)}
-					>{$_('onboarding.welcome.submit')}</button
-				>
+				<button class="btn-primary" onclick={() => (step = 2)}>
+					{$_('onboarding.welcome.submit')}
+				</button>
 			</div>
 
 			<!-- Step 2: Vehicle type -->
@@ -189,9 +193,9 @@
 			<h1 class="step-title">{$_('onboarding.details.title')}</h1>
 			<div class="form-fields">
 				<label class="field">
-					<span class="field-label"
-						>{$_('onboarding.details.name')} <span class="req">{$_('common.required')}</span></span
-					>
+					<span class="field-label">
+						{$_('onboarding.details.name')} <span class="req">{$_('common.required')}</span>
+					</span>
 					<input
 						bind:value={name}
 						type="text"
@@ -202,10 +206,10 @@
 				</label>
 				<div class="field-row">
 					<label class="field">
-						<span class="field-label"
-							>{$_('onboarding.details.make')}
-							<span class="req">{$_('common.required')}</span></span
-						>
+						<span class="field-label">
+							{$_('onboarding.details.make')}
+							<span class="req">{$_('common.required')}</span>
+						</span>
 						<input
 							bind:value={make}
 							type="text"
@@ -215,10 +219,10 @@
 						/>
 					</label>
 					<label class="field">
-						<span class="field-label"
-							>{$_('onboarding.details.model')}
-							<span class="req">{$_('common.required')}</span></span
-						>
+						<span class="field-label">
+							{$_('onboarding.details.model')}
+							<span class="req">{$_('common.required')}</span>
+						</span>
 						<input
 							bind:value={model}
 							type="text"
@@ -229,9 +233,9 @@
 					</label>
 				</div>
 				<label class="field">
-					<span class="field-label"
-						>{$_('onboarding.details.year')} <span class="req">{$_('common.required')}</span></span
-					>
+					<span class="field-label">
+						{$_('onboarding.details.year')} <span class="req">{$_('common.required')}</span>
+					</span>
 					<input
 						bind:value={year}
 						type="number"
@@ -310,17 +314,17 @@
 								onchange={() => toggleCategory(preset.id)}
 								class="sr-only"
 							/>
-							<span class="preset-check" aria-hidden="true"
-								>{selectedCategories.includes(preset.id) ? '✓' : '○'}</span
-							>
+							<span class="preset-check" aria-hidden="true">
+								{selectedCategories.includes(preset.id) ? '✓' : '○'}
+							</span>
 							<span class="preset-icon" aria-hidden="true">{preset.icon}</span>
 							<div class="preset-text">
 								<span class="preset-label">{$_('onboarding.presets.tasks.' + preset.id)}</span>
-								<span class="preset-interval"
-									>{odometerUnit === 'h'
+								<span class="preset-interval">
+									{odometerUnit === 'h'
 										? $_('onboarding.presets.hourIntervals.' + preset.id)
-										: $_('onboarding.presets.intervals.' + preset.id)}</span
-								>
+										: $_('onboarding.presets.intervals.' + preset.id)}
+								</span>
 							</div>
 						</label>
 					{/each}
@@ -358,8 +362,10 @@
 					lastServiceDate = '';
 					lastServiceOdo = '';
 					step = 7;
-				}}>{$_('onboarding.lastService.skip')}</button
+				}}
 			>
+				{$_('onboarding.lastService.skip')}
+			</button>
 
 			<!-- Step 7: Confirm & submit -->
 		{:else if step === 7}
@@ -381,9 +387,10 @@
 					</div>
 					<div class="summary-presets">
 						{#each presets.filter((p) => selectedCategories.includes(p.id)) as preset}
-							<span class="preset-tag"
-								>{preset.icon} {$_('onboarding.presets.tasks.' + preset.id)}</span
-							>
+							<span class="preset-tag">
+								{preset.icon}
+								{$_('onboarding.presets.tasks.' + preset.id)}
+							</span>
 						{/each}
 					</div>
 				</div>
@@ -415,9 +422,9 @@
 						<input type="hidden" name="last_service_date" value={lastServiceDate} />
 						<input type="hidden" name="last_service_odometer" value={lastServiceOdo || odometer} />
 					{/if}
-					<button type="submit" class="btn-primary btn-primary--large" disabled={submitting}
-						>{$_('onboarding.summary.submit')}</button
-					>
+					<button type="submit" class="btn-primary btn-primary--large" disabled={submitting}>
+						{$_('onboarding.summary.submit')}
+					</button>
 				</form>
 			</div>
 		{/if}
@@ -425,12 +432,12 @@
 		<!-- Navigation (wizard steps only) -->
 		{#if step > 1 && step < 7}
 			<div class="step-nav">
-				<button class="btn-back" onclick={() => (step = (step - 1) as Step)}
-					>{$_('onboarding.nav.back')}</button
-				>
-				<span class="step-counter"
-					>{$_('onboarding.nav.stepOf', { values: { step: step - 1, total: TOTAL_STEPS } })}</span
-				>
+				<button class="btn-back" onclick={() => (step = (step - 1) as Step)}>
+					{$_('onboarding.nav.back')}
+				</button>
+				<span class="step-counter">
+					{$_('onboarding.nav.stepOf', { values: { step: step - 1, total: TOTAL_STEPS } })}
+				</span>
 				<button
 					class="btn-primary"
 					onclick={(e) => {

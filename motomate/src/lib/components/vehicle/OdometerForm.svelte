@@ -145,9 +145,9 @@
 	</div>
 
 	<label class="field">
-		<span class="field-label"
-			>{$_('vehicle.forms.fields.remark', { values: { optional: $_('common.optional') } })}</span
-		>
+		<span class="field-label">
+			{$_('vehicle.forms.fields.remark', { values: { optional: $_('common.optional') } })}
+		</span>
 		<input
 			type="text"
 			name="remark"

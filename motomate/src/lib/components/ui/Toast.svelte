@@ -6,15 +6,17 @@
 <div class="toast-stack" aria-live="polite" aria-atomic="false">
 	{#each toasts.items as toast (toast.id)}
 		<div class="toast toast--{toast.type}" role="status">
-			<span class="toast-icon"
-				>{toast.type === 'success' ? '✓' : toast.type === 'error' ? '✕' : 'ℹ'}</span
-			>
+			<span class="toast-icon">
+				{toast.type === 'success' ? '✓' : toast.type === 'error' ? '✕' : 'ℹ'}
+			</span>
 			<span class="toast-message">{toast.message}</span>
 			<button
 				onclick={() => toasts.remove(toast.id)}
 				aria-label={$_('layout.notifications.dismiss')}
-				class="toast-close">✕</button
+				class="toast-close"
 			>
+				✕
+			</button>
 		</div>
 	{/each}
 </div>

@@ -52,8 +52,10 @@
 					fill="none"
 					stroke="currentColor"
 					stroke-width="1.5"
-					stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"></path></svg
+					stroke-linecap="round"
 				>
+					<path d="M3 3l10 10M13 3L3 13"></path>
+				</svg>
 			</button>
 		</div>
 

@@ -6,10 +6,13 @@
 
 	const altchaCtx = getContext<{ locale: string }>('altcha-locale');
 
-	let { data, form } = $props<{
+	let {
+		data,
+		form
+	}: {
 		data: { registrationDisabled: boolean; altchaEnabled: boolean };
 		form: { error?: string; email?: string; fieldErrors?: Record<string, string> } | null;
-	}>();
+	} = $props();
 
 	let emailValue = $state(untrack(() => form?.email ?? ''));
 	let passwordValue = $state('');
