@@ -389,11 +389,11 @@
 		{#snippet moneyStat(total: MoneyTotal, showCount = false)}
 			{#if total.mixed}
 				{#if showCount}
-					<span class="money-eyebrow"
-						>{$_('finance.investment.currencyCount', {
+					<span class="money-eyebrow">
+						{$_('finance.investment.currencyCount', {
 							values: { count: total.subtotals.length }
-						})}</span
-					>
+						})}
+					</span>
 				{/if}
 				<span class="money-stack">
 					{#each total.subtotals as s (s.currency)}
@@ -478,9 +478,9 @@
 					<select bind:value={groupBy} class="filter-select" aria-label={$_('finance.groupBy')}>
 						<option value="category">{$_('finance.groupBy')}: {$_('finance.groupCategory')}</option>
 						<option value="year">{$_('finance.groupBy')}: {$_('finance.groupYear')}</option>
-						<option value="description"
-							>{$_('finance.groupBy')}: {$_('finance.groupDescription')}</option
-						>
+						<option value="description">
+							{$_('finance.groupBy')}: {$_('finance.groupDescription')}
+						</option>
 						<option value="none">{$_('finance.groupBy')}: {$_('finance.groupNone')}</option>
 					</select>
 				</div>
@@ -577,9 +577,9 @@
 											<td class="tx-td mono">{formatDateShort(tx.date, locale)}</td>
 										{:else if col.key === 'category'}
 											<td class="tx-td">
-												<span class="tx-category-badge"
-													>{getCategoryLabel(tx.category ?? 'service')}</span
-												>
+												<span class="tx-category-badge">
+													{getCategoryLabel(tx.category ?? 'service')}
+												</span>
 											</td>
 										{:else if col.key === 'notes'}
 											<td class="tx-td tx-td--notes">{tx.notes?.split('\n')[0] ?? ''}</td>
@@ -590,9 +590,9 @@
 													: ''}
 											</td>
 										{:else if col.key === 'amount'}
-											<td class="tx-td mono tx-td--right"
-												>{formatCurrency(tx.amountCents, tx.currency, locale)}</td
-											>
+											<td class="tx-td mono tx-td--right">
+												{formatCurrency(tx.amountCents, tx.currency, locale)}
+											</td>
 										{:else if col.key === 'attachments'}
 											<td class="tx-td tx-td--center">
 												{#if tx.type === 'finance'}
@@ -601,8 +601,10 @@
 														<a
 															href="/vehicles/{data.vehicle.id}/documents?highlight={attached[0]
 																.id}"
-															class="attach-count">{attached.length}</a
+															class="attach-count"
 														>
+															{attached.length}
+														</a>
 													{:else}
 														<span class="attach-empty">–</span>
 													{/if}
@@ -618,23 +620,29 @@
 													class:active={entryMenu === tx.id}
 													onclick={() => toggleEntryMenu(tx.id)}
 													aria-label={$_('common.entryOptions')}
-													aria-haspopup="true">⋮</button
+													aria-haspopup="true"
 												>
+													⋮
+												</button>
 												{#if entryMenu === tx.id}
 													<div class="entry-menu-dropdown" role="menu">
 														<button
 															role="menuitem"
 															class="entry-menu-item"
-															onclick={() => openEditForm(tx)}>{$_('common.edit')}</button
+															onclick={() => openEditForm(tx)}
 														>
+															{$_('common.edit')}
+														</button>
 														<button
 															role="menuitem"
 															class="entry-menu-item entry-menu-item--danger"
 															onclick={() => {
 																deletingEntry = { id: tx.id, type: 'finance' };
 																entryMenu = null;
-															}}>{$_('common.delete')}</button
+															}}
 														>
+															{$_('common.delete')}
+														</button>
 													</div>
 												{/if}
 											</div>
@@ -679,19 +687,23 @@
 							type="button"
 							class="btn-ghost"
 							disabled={financePage <= 1}
-							onclick={() => financePage--}>{$_('documents.prevPage')}</button
+							onclick={() => financePage--}
 						>
-						<span class="page-label"
-							>{$_('documents.pageOf', {
+							{$_('documents.prevPage')}
+						</button>
+						<span class="page-label">
+							{$_('documents.pageOf', {
 								values: { page: financePage, total: totalFinancePages }
-							})}</span
-						>
+							})}
+						</span>
 						<button
 							type="button"
 							class="btn-ghost"
 							disabled={financePage >= totalFinancePages}
-							onclick={() => financePage++}>{$_('documents.nextPage')}</button
+							onclick={() => financePage++}
 						>
+							{$_('documents.nextPage')}
+						</button>
 					</div>
 				{/if}
 			{:else}
@@ -716,17 +728,17 @@
 									{getTransactionTitle(tx)}
 									{#if tx.notes && tx.notes.split('\n')[0] !== tx.notes}
 										<span class="transaction-note">
-											· {tx.notes.split('\n').slice(1).join(' ')}</span
-										>
+											· {tx.notes.split('\n').slice(1).join(' ')}
+										</span>
 									{/if}
 								</div>
 								<div class="transaction-meta">
 									{formatDateShort(tx.date, locale)}
 									{#if tx.odometer}
 										<span class="sep">·</span>
-										<span class="mono"
-											>{formatMeasurement(tx.odometer, data.vehicle.odometer_unit, locale)}</span
-										>
+										<span class="mono">
+											{formatMeasurement(tx.odometer, data.vehicle.odometer_unit, locale)}
+										</span>
 									{/if}
 									<span class="sep">·</span>
 									<span class="tx-category">{getCategoryLabel(tx.category ?? 'service')}</span>
@@ -741,9 +753,9 @@
 													class="doc-chip doc-chip--link"
 												>
 													<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
-													<span class="doc-chip-name"
-														>{doc.name.length > 24 ? doc.name.slice(0, 24) + '…' : doc.name}</span
-													>
+													<span class="doc-chip-name">
+														{doc.name.length > 24 ? doc.name.slice(0, 24) + '…' : doc.name}
+													</span>
 												</a>
 											{/each}
 										</div>
@@ -808,19 +820,23 @@
 							type="button"
 							class="btn-ghost"
 							disabled={financePage <= 1}
-							onclick={() => financePage--}>{$_('documents.prevPage')}</button
+							onclick={() => financePage--}
 						>
-						<span class="page-label"
-							>{$_('documents.pageOf', {
+							{$_('documents.prevPage')}
+						</button>
+						<span class="page-label">
+							{$_('documents.pageOf', {
 								values: { page: financePage, total: totalFinancePages }
-							})}</span
-						>
+							})}
+						</span>
 						<button
 							type="button"
 							class="btn-ghost"
 							disabled={financePage >= totalFinancePages}
-							onclick={() => financePage++}>{$_('documents.nextPage')}</button
+							onclick={() => financePage++}
 						>
+							{$_('documents.nextPage')}
+						</button>
 					</div>
 				{/if}
 			{/if}

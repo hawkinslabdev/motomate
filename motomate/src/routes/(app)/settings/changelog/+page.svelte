@@ -4,7 +4,7 @@
 	import Button from '#lib/components/ui/Button.svelte';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	type Entry = { category: string | null; text: string };
 	type Block = { version: string; entries: Entry[] };
@@ -124,12 +124,19 @@
 											href="https://github.com/hawkinslabdev/motomate/issues/{seg.number}"
 											target="_blank"
 											rel="noopener noreferrer"
-											class="issue-link">(#{seg.number})</a
+											class="issue-link"
 										>
+											(#{seg.number})
+										</a>
 									{:else if seg.type === 'link'}
-										<a href={seg.href} target="_blank" rel="noopener noreferrer" class="inline-link"
-											>{seg.text}</a
+										<a
+											href={seg.href}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="inline-link"
 										>
+											{seg.text}
+										</a>
 									{:else}
 										{seg.value}
 									{/if}
@@ -148,15 +155,19 @@
 		href="https://github.com/hawkinslabdev/motomate/blob/main/CHANGELOG.md"
 		target="_blank"
 		rel="noopener noreferrer"
-		class="footer-link">{$_('settings.changelog.viewFull')}</a
+		class="footer-link"
 	>
+		{$_('settings.changelog.viewFull')}
+	</a>
 	<span class="footer-sep">·</span>
 	<a
 		href="https://github.com/hawkinslabdev/motomate/issues"
 		target="_blank"
 		rel="noopener noreferrer"
-		class="footer-link">{$_('settings.changelog.openIssue')}</a
+		class="footer-link"
 	>
+		{$_('settings.changelog.openIssue')}
+	</a>
 </footer>
 
 <style>

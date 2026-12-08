@@ -32,7 +32,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const rulesWithNextFire = await Promise.all(
 		rules.map(async (rule) => ({
 			...rule,
-			nextFire: await computeNextFireInfo(rule, userVehicles, trackersByVehicle)
+			nextFire: await computeNextFireInfo(
+				rule,
+				userVehicles,
+				trackersByVehicle,
+				locals.user!.timezone
+			)
 		}))
 	);
 

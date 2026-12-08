@@ -7,7 +7,7 @@
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 	import type { ActionData, PageData } from './$types';
 
-	let { data, form } = $props<{ data: PageData; form: ActionData }>();
+	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	$effect(() => {
 		waitLocale();
@@ -54,7 +54,11 @@
 	function announce(result: { type: string; data?: Record<string, unknown> }) {
 		if (result.type === 'failure') {
 			const data = result.data ?? {};
-			toasts.error(String(data.testError ?? $_('settings.integrations.saveFailed')));
+			const fallback =
+				data.error === 'tokenRequired'
+					? $_('settings.integrations.tokenRequired')
+					: $_('settings.integrations.saveFailed');
+			toasts.error(String(data.testError ?? fallback));
 			return;
 		}
 		if (result.type !== 'success') return;
@@ -120,9 +124,9 @@
 
 				<div class="field-row">
 					<div class="field-col">
-						<label class="field-label" for="s3-bucket"
-							>{$_('settings.integrations.s3.bucketLabel')}</label
-						>
+						<label class="field-label" for="s3-bucket">
+							{$_('settings.integrations.s3.bucketLabel')}
+						</label>
 						<input
 							id="s3-bucket"
 							name="bucket"
@@ -132,9 +136,9 @@
 						/>
 					</div>
 					<div class="field-col">
-						<label class="field-label" for="s3-region"
-							>{$_('settings.integrations.s3.regionLabel')}</label
-						>
+						<label class="field-label" for="s3-region">
+							{$_('settings.integrations.s3.regionLabel')}
+						</label>
 						<input
 							id="s3-region"
 							name="region"
@@ -146,9 +150,9 @@
 					</div>
 				</div>
 
-				<label class="field-label" for="s3-access"
-					>{$_('settings.integrations.s3.accessKeyLabel')}</label
-				>
+				<label class="field-label" for="s3-access">
+					{$_('settings.integrations.s3.accessKeyLabel')}
+				</label>
 				<input
 					id="s3-access"
 					name="access_key"
@@ -158,9 +162,9 @@
 					bind:value={s3AccessKey}
 				/>
 
-				<label class="field-label" for="s3-secret"
-					>{$_('settings.integrations.s3.secretKeyLabel')}</label
-				>
+				<label class="field-label" for="s3-secret">
+					{$_('settings.integrations.s3.secretKeyLabel')}
+				</label>
 				<input
 					id="s3-secret"
 					name="secret_key"
@@ -230,9 +234,9 @@
 
 		{#if paperlessEnabled}
 			<div class="channel-fields">
-				<label class="field-label" for="pl-url"
-					>{$_('settings.integrations.paperless.urlLabel')}</label
-				>
+				<label class="field-label" for="pl-url">
+					{$_('settings.integrations.paperless.urlLabel')}
+				</label>
 				<input
 					id="pl-url"
 					name="url"
@@ -242,9 +246,9 @@
 					bind:value={paperlessUrl}
 				/>
 
-				<label class="field-label" for="pl-token"
-					>{$_('settings.integrations.paperless.tokenLabel')}</label
-				>
+				<label class="field-label" for="pl-token">
+					{$_('settings.integrations.paperless.tokenLabel')}
+				</label>
 				<input
 					id="pl-token"
 					name="token"

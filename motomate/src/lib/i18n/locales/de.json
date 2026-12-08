@@ -33,7 +33,9 @@
 		"removeSelection": "Auswahl entfernen",
 		"entryOptions": "Eintragsoptionen",
 		"actions": "Aktionen",
-		"open": "Öffnen"
+		"open": "Öffnen",
+		"pushInstallFirst": "Füge MotoMate auf iPhone oder iPad zuerst zum Home-Bildschirm hinzu: Tippe auf Teilen und dann auf Zum Home-Bildschirm. Öffne es von dort, um Benachrichtigungen einzuschalten.",
+		"installIos": "Auf iPhone oder iPad: Tippe auf Teilen und dann auf Zum Home-Bildschirm."
 	},
 	"errorPage": {
 		"notFoundTitle": "Seite nicht gefunden",
@@ -1052,39 +1054,52 @@
 		"notifications": {
 			"title": "Benachrichtigungen",
 			"markAllRead": "Alle als gelesen markieren",
-			"empty": "No notifications yet.",
+			"empty": "Noch keine Benachrichtigungen.",
 			"markRead": "Als gelesen markieren",
 			"channels": {
-				"title": "Notification channels",
-				"saveBtn": "Save channels",
-				"saved": "Saved",
-				"testBtn": "Send test",
-				"testSent": "Sent",
-				"testError": "Failed",
+				"title": "Benachrichtigungskanäle",
+				"saveBtn": "Kanäle speichern",
+				"saved": "Gespeichert",
+				"testBtn": "Test senden",
+				"testSent": "Gesendet",
+				"testError": "Fehlgeschlagen",
 				"push": {
-					"label": "Browser push",
+					"label": "Browser-Push",
 					"description": "Push-Benachrichtigungen an diesen Browser, wenn eine Regel ausgelöst wird.",
-					"subscribe": "Subscribe this browser",
-					"subscribed": "Subscribed",
-					"subError": "Subscription failed",
-					"noVapid": "VAPID keys are not configured on this server."
+					"subscribe": "Diesen Browser abonnieren",
+					"subscribed": "Abonniert",
+					"subError": "Abonnement fehlgeschlagen",
+					"noVapid": "VAPID keys are not configured on this server.",
+					"unsupported": "Dieser Browser unterstützt keine Push-Benachrichtigungen. Öffne MotoMate in einem aktuellen Browser oder aktiviere E-Mail- oder Webhook-Benachrichtigungen."
 				},
 				"email": {
 					"label": "Email",
 					"description": "Sendet eine E-Mail-Benachrichtigung an die Adresse unten.",
-					"addressLabel": "Notification address",
+					"addressLabel": "Benachrichtigungsadresse",
 					"addressPlaceholder": "you@example.com",
 					"hint": "Unabhängig von der E-Mail-Adresse für die Anmeldung.",
-					"noSmtp": "SMTP is not configured on this server."
+					"noSmtp": "SMTP is not configured on this server.",
+					"pending": "{address} ist nicht bestätigt. Öffne den Link in der Bestätigungsmail, um Benachrichtigungen zu erhalten.",
+					"resend": "Link erneut senden",
+					"confirmSent": "Bestätigungslink an {address} gesendet",
+					"confirmed": "E-Mail-Adresse bestätigt",
+					"confirmInvalid": "Bestätigungslink ist ungültig oder abgelaufen. Sende einen neuen Link über die Benachrichtigungseinstellungen.",
+					"confirmFailed": "Bestätigungsmail nicht gesendet. Versuche es später erneut.",
+					"unconfirmed": "Bestätige die Adresse, bevor du einen Test sendest.",
+					"confirmSubject": "Bestätige deine MotoMate-Benachrichtigungsadresse",
+					"confirmBody": "Öffne diesen Link, um MotoMate-Benachrichtigungen an diese Adresse zu erhalten:\n\n{{link}}\n\nDer Link läuft nach 24 Stunden ab. Ignoriere diese E-Mail, wenn du sie nicht angefordert hast."
 				},
 				"webhook": {
 					"label": "Webhook",
 					"description": "Sendet einen JSON-Payload per POST an eine beliebige URL, wenn eine Regel ausgelöst wird.",
 					"urlLabel": "Webhook URL",
 					"urlPlaceholder": "https://hooks.example.com/...",
-					"authLabel": "Authorization header",
+					"authLabel": "Authorization-Header",
 					"authPlaceholder": "Bearer token123 (optional)",
-					"hint": "Sendet eine POST-Anfrage mit Ereignis, Titel, Text, Fahrzeugname und Daten."
+					"hint": "Sendet eine POST-Anfrage mit Ereignis, Titel, Text, Fahrzeugname und Daten.",
+					"authRequired": "Änderst du die Webhook-URL? Gib dann auch den Authorization-Header erneut ein.",
+					"authTooLong": "Authorization-Header ist länger als 500 Zeichen.",
+					"authRemove": "Gespeicherten Header entfernen"
 				},
 				"ha": {
 					"label": "Home Assistant",
@@ -1093,13 +1108,14 @@
 					"urlPlaceholder": "http://homeassistant.local:8123/api/webhook/motomate",
 					"hint": "Webhook-URL von Home Assistant einfügen. Kein Token nötig.",
 					"tip": "Tipp: Für eine externe Home-Assistant-URL die Option „Nur aus dem Netzwerk erreichbar“ deaktivieren.",
-					"configLabel": "Automation config",
-					"copy": "Copy",
+					"configLabel": "Automatisierungskonfiguration",
+					"copy": "Kopieren",
 					"invalidUrl": "Die URL muss auf /api/webhook/<webhook_id> enden"
-				}
+				},
+				"invalid": "Kanaleinstellungen sind ungültig. Prüfe die Adressen und URLs."
 			},
 			"inbox": {
-				"title": "Recent notifications"
+				"title": "Letzte Benachrichtigungen"
 			},
 			"seeMore": "Alle {total} Benachrichtigungen anzeigen",
 			"viewAll": "Alle Benachrichtigungen anzeigen",
@@ -1249,7 +1265,8 @@
 				"resendHint": "Nutze dies nach dem Leeren deines paperless-Archivs: es ignoriert, was bereits gesendet wurde."
 			},
 			"saved": "Einstellungen gespeichert",
-			"saveFailed": "Einstellungen konnten nicht gespeichert werden"
+			"saveFailed": "Einstellungen konnten nicht gespeichert werden",
+			"tokenRequired": "Änderst du die Paperless-URL? Gib dann auch das API-Token erneut ein."
 		}
 	},
 	"units": {
@@ -1307,7 +1324,8 @@
 			"error": "Benachrichtigungen konnten nicht geladen werden",
 			"clearAll": "Alle löschen",
 			"dismiss": "Verwerfen"
-		}
+		},
+		"installApp": "App installieren"
 	},
 	"notifications": {
 		"maintenanceDueSoonKm": {

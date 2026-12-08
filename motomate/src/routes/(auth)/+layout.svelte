@@ -2,10 +2,13 @@
 	import AuthShell from '#lib/components/auth/AuthShell.svelte';
 	import { _ } from '#lib/i18n/index.js';
 
-	let { children, data } = $props<{
+	let {
+		children,
+		data
+	}: {
 		children: any;
 		data: { demoMode?: boolean };
-	}>();
+	} = $props();
 
 	let copied = $state<'email' | 'password' | null>(null);
 

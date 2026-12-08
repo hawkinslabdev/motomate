@@ -33,7 +33,9 @@
 		"entryOptions": "Opțiuni intrare",
 		"actions": "Acțiuni",
 		"timeline": "Cronologie",
-		"open": "Deschide"
+		"open": "Deschide",
+		"pushInstallFirst": "Pe iPhone sau iPad, adaugă mai întâi MotoMate pe ecranul principal: atinge Partajează, apoi Adaugă pe ecranul principal. Deschide-l de acolo pentru a activa notificările.",
+		"installIos": "Pe iPhone sau iPad: atinge Partajează, apoi Adaugă pe ecranul principal."
 	},
 	"errorPage": {
 		"notFoundTitle": "Pagina nu a fost găsită",
@@ -1080,7 +1082,8 @@
 					"subscribe": "Abonează acest browser",
 					"subscribed": "Abonat",
 					"subError": "Abonarea a eșuat",
-					"noVapid": "Cheile VAPID nu sunt configurate pe acest server. Solicită administratorului să seteze VAPID_PUBLIC_KEY și VAPID_PRIVATE_KEY."
+					"noVapid": "Cheile VAPID nu sunt configurate pe acest server. Solicită administratorului să seteze VAPID_PUBLIC_KEY și VAPID_PRIVATE_KEY.",
+					"unsupported": "Acest browser nu accepta notificari push. Deschide MotoMate intr-un browser actualizat sau activeaza notificarile prin e-mail sau webhook."
 				},
 				"email": {
 					"label": "Email",
@@ -1088,7 +1091,16 @@
 					"addressLabel": "Adresă pentru notificări",
 					"addressPlaceholder": "tu@example.com",
 					"hint": "Poate fi diferită de adresa de email utilizată pentru autentificare.",
-					"noSmtp": "Serverul SMTP nu este configurat pe acest server. Solicită administratorului să seteze SMTP_HOST."
+					"noSmtp": "Serverul SMTP nu este configurat pe acest server. Solicită administratorului să seteze SMTP_HOST.",
+					"pending": "{address} nu este confirmata. Deschide linkul din emailul de confirmare pentru a primi notificari.",
+					"resend": "Trimite linkul din nou",
+					"confirmSent": "Link de confirmare trimis la {address}",
+					"confirmed": "Adresa de email confirmata",
+					"confirmInvalid": "Linkul de confirmare nu este valid sau a expirat. Trimite un link nou din setarile notificarilor.",
+					"confirmFailed": "Emailul de confirmare nu a fost trimis. Incearca din nou mai tarziu.",
+					"unconfirmed": "Confirma adresa inainte de a trimite un test.",
+					"confirmSubject": "Confirma adresa de notificari MotoMate",
+					"confirmBody": "Deschide acest link pentru a primi notificari MotoMate la aceasta adresa:\n\n{{link}}\n\nLinkul expira in 24 de ore. Ignora acest email daca nu l-ai solicitat."
 				},
 				"webhook": {
 					"label": "Webhook",
@@ -1097,7 +1109,10 @@
 					"urlPlaceholder": "https://hooks.example.com/...",
 					"authLabel": "Antet de autorizare (Authorization header)",
 					"authPlaceholder": "Bearer token123 (opțional)",
-					"hint": "Trimite o cerere POST cu tipul evenimentului, titlu, conținut, numele vehiculului și datele aferente."
+					"hint": "Trimite o cerere POST cu tipul evenimentului, titlu, conținut, numele vehiculului și datele aferente.",
+					"authRequired": "Schimbi URL-ul webhook? Introdu din nou si headerul de autorizare.",
+					"authTooLong": "Headerul de autorizare depaseste 500 de caractere.",
+					"authRemove": "Sterge headerul salvat"
 				},
 				"ha": {
 					"label": "Home Assistant",
@@ -1109,7 +1124,8 @@
 					"configLabel": "Configurație automatizare",
 					"copy": "Copiază",
 					"invalidUrl": "URL-ul trebuie să se termine cu /api/webhook/<webhook_id>"
-				}
+				},
+				"invalid": "Setarile canalului nu sunt valide. Verifica adresele si URL-urile."
 			},
 			"inbox": {
 				"title": "Notificări recente"
@@ -1249,7 +1265,8 @@
 				"resendHint": "Foloseste asta dupa ce ti-ai golit arhiva paperless: ignora ce a fost deja trimis."
 			},
 			"saved": "Setari salvate",
-			"saveFailed": "Setarile nu au putut fi salvate"
+			"saveFailed": "Setarile nu au putut fi salvate",
+			"tokenRequired": "Schimbi URL-ul Paperless? Introdu din nou si tokenul API."
 		}
 	},
 	"layout": {
@@ -1296,7 +1313,8 @@
 			"error": "Notificările nu au putut fi încărcate",
 			"clearAll": "Sterge tot",
 			"dismiss": "Ignoră"
-		}
+		},
+		"installApp": "Instalează aplicația"
 	},
 	"units": {
 		"km": "km",

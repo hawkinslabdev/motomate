@@ -158,9 +158,9 @@
 	});
 </script>
 
-<svelte:head
-	><title>{$_('vehicle.edit.title')} {data.vehicle.name} - {$_('layout.brand')}</title></svelte:head
->
+<svelte:head>
+	<title>{$_('vehicle.edit.title')} {data.vehicle.name} - {$_('layout.brand')}</title>
+</svelte:head>
 
 <div class="page-header">
 	<div class="page-header-text">
@@ -203,13 +203,15 @@
 					<span
 						class="input-suffix"
 						title="{vehicleUnitTitle} · {$_('vehicle.edit.measurementUnit.locked')}"
-						aria-hidden="true">{data.vehicle.odometer_unit}</span
+						aria-hidden="true"
 					>
+						{data.vehicle.odometer_unit}
+					</span>
 				</div>
 			</label>
-			<button type="submit" class="btn-primary" disabled={!odometerChanged}
-				>{$_('vehicle.edit.odometer.update')}</button
-			>
+			<button type="submit" class="btn-primary" disabled={!odometerChanged}>
+				{$_('vehicle.edit.odometer.update')}
+			</button>
 		</form>
 	</section>
 
@@ -243,9 +245,9 @@
 		>
 			<div class="form-grid">
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.edit.fields.name')} <span class="req">*</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.edit.fields.name')} <span class="req">*</span>
+					</span>
 					<input
 						name="name"
 						bind:value={name}
@@ -256,9 +258,9 @@
 					{#if form?.errors?.name}<span class="field-err">{form.errors.name[0]}</span>{/if}
 				</label>
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.edit.fields.year')} <span class="req">*</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.edit.fields.year')} <span class="req">*</span>
+					</span>
 					<input
 						name="year"
 						type="number"
@@ -270,9 +272,9 @@
 					{#if form?.errors?.year}<span class="field-err">{form.errors.year[0]}</span>{/if}
 				</label>
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.edit.fields.make')} <span class="req">*</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.edit.fields.make')} <span class="req">*</span>
+					</span>
 					<input
 						name="make"
 						bind:value={make}
@@ -283,9 +285,9 @@
 					{#if form?.errors?.make}<span class="field-err">{form.errors.make[0]}</span>{/if}
 				</label>
 				<label class="field">
-					<span class="field-label"
-						>{$_('vehicle.edit.fields.model')} <span class="req">*</span></span
-					>
+					<span class="field-label">
+						{$_('vehicle.edit.fields.model')} <span class="req">*</span>
+					</span>
 					<input
 						name="model"
 						bind:value={model}
@@ -353,9 +355,9 @@
 				</div>
 			</div>
 
-			<button type="submit" class="btn-primary" disabled={!detailsChanged}
-				>{$_('vehicle.edit.save')}</button
-			>
+			<button type="submit" class="btn-primary" disabled={!detailsChanged}>
+				{$_('vehicle.edit.save')}
+			</button>
 		</form>
 	</section>
 
@@ -379,9 +381,9 @@
 		{#if canConvertDistanceUnit}
 			<div class="settings-divider"></div>
 			<details class="unit-section unit-box">
-				<summary class="settings-title unit-section__summary"
-					>{$_('vehicle.edit.measurementUnit.title')}</summary
-				>
+				<summary class="settings-title unit-section__summary">
+					{$_('vehicle.edit.measurementUnit.title')}
+				</summary>
 				<form
 					method="POST"
 					action="?/convertUnit"
@@ -411,9 +413,10 @@
 								{formatNumber(data.vehicle.current_odometer, locale)}
 								{data.vehicle.odometer_unit}
 								<span aria-hidden="true">→</span>
-								<strong
-									>{formatNumber(convertedCurrentReading, locale)} {selectedDistanceUnit}</strong
-								>
+								<strong>
+									{formatNumber(convertedCurrentReading, locale)}
+									{selectedDistanceUnit}
+								</strong>
 							</div>
 							<p>{$_('vehicle.edit.measurementUnit.summary')}</p>
 						</div>

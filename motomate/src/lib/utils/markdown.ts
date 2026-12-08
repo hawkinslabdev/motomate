@@ -2,7 +2,7 @@ import { Marked, type Tokens } from 'marked';
 
 const SAFE_HREF = /^(?:https?:\/\/|mailto:|tel:|\/|#)/i;
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
 	return value
 		.replace(/&/g, '&amp;')
 		.replace(/</g, '&lt;')

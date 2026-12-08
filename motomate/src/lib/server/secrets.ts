@@ -42,18 +42,21 @@ export function isEncrypted(value: string | undefined | null): boolean {
 // Integration credentials never leave the server: strip them before a user object is exposed.
 export function redactCredentials<T extends { settings?: UserSettings }>(user: T): T {
 	const integrations = user.settings?.integrations;
-	if (!integrations) return user;
+	const webhook = user.settings?.notification_channels?.webhook;
+	if (!integrations && !webhook?.auth_header) return user;
 	const redacted: Integrations = {};
-	if (integrations.s3) {
+	if (integrations?.s3) {
 		const { access_key: _ak, secret_key: _sk, ...rest } = integrations.s3;
 		redacted.s3 = rest;
 	}
-	if (integrations.paperless) {
+	if (integrations?.paperless) {
 		const { token: _token, ...rest } = integrations.paperless;
 		redacted.paperless = rest;
 	}
-	return {
-		...user,
-		settings: { ...(user.settings as UserSettings), integrations: redacted }
-	} as T;
+	const settings: UserSettings = { ...(user.settings as UserSettings), integrations: redacted };
+	if (webhook?.auth_header) {
+		const { auth_header: _header, ...rest } = webhook;
+		settings.notification_channels = { ...settings.notification_channels, webhook: rest };
+	}
+	return { ...user, settings } as T;
 }

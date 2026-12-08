@@ -521,8 +521,10 @@
 									stroke-width="2.5"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									aria-hidden="true"><polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline></svg
+									aria-hidden="true"
 								>
+									<polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline>
+								</svg>
 							{/if}
 						</span>
 						<span class="filter-label">{$_('vehicle.detail.timeline.filter.service')}</span>
@@ -543,8 +545,10 @@
 									stroke-width="2.5"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									aria-hidden="true"><polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline></svg
+									aria-hidden="true"
 								>
+									<polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline>
+								</svg>
 							{/if}
 						</span>
 						<span class="filter-label">{readingFilterLabel}</span>
@@ -565,8 +569,10 @@
 									stroke-width="2.5"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									aria-hidden="true"><polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline></svg
+									aria-hidden="true"
 								>
+									<polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline>
+								</svg>
 							{/if}
 						</span>
 						<span class="filter-label">{$_('vehicle.detail.timeline.filter.notes')}</span>
@@ -587,8 +593,10 @@
 									stroke-width="2.5"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									aria-hidden="true"><polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline></svg
+									aria-hidden="true"
 								>
+									<polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline>
+								</svg>
 							{/if}
 						</span>
 						<span class="filter-label">{$_('vehicle.detail.timeline.filter.travels')}</span>
@@ -610,8 +618,10 @@
 									stroke-width="2.5"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									aria-hidden="true"><polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline></svg
+									aria-hidden="true"
 								>
+									<polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline>
+								</svg>
 							{/if}
 						</span>
 						<span class="filter-label">{$_('vehicle.detail.timeline.filter.finance')}</span>
@@ -632,8 +642,10 @@
 									stroke-width="2.5"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									aria-hidden="true"><polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline></svg
+									aria-hidden="true"
 								>
+									<polyline points="1.5 6.5 4.5 9.5 10.5 2.5"></polyline>
+								</svg>
 							{/if}
 						</span>
 						<span class="filter-label">{$_('vehicle.detail.timeline.filter.reminders')}</span>
@@ -645,8 +657,9 @@
 		<button
 			class="btn-primary"
 			onclick={() => (isMobile ? quickAdd.open(data.vehicle.id) : (menuOpen = !menuOpen))}
-			>+ {$_('vehicle.detail.timeline.add')}</button
 		>
+			+ {$_('vehicle.detail.timeline.add')}
+		</button>
 
 		{#if !isMobile && menuOpen}
 			<div class="add-menu-backdrop" role="presentation" onclick={() => (menuOpen = false)}></div>
@@ -756,9 +769,9 @@
 								</div>
 							{/if}
 						</div>
-						<a href="/vehicles/{data.vehicle.id}/maintenance?log={t.id}" class="upcoming-log-link"
-							>{$_('vehicle.detail.logLink')}</a
-						>
+						<a href="/vehicles/{data.vehicle.id}/maintenance?log={t.id}" class="upcoming-log-link">
+							{$_('vehicle.detail.logLink')}
+						</a>
 					</div>
 				{/each}
 			</div>
@@ -803,18 +816,18 @@
 									<div class="entry-title">
 										{log.notes?.split('\n')[0] ?? $_('vehicle.detail.serviceEntry')}
 										{#if log.notes && log.notes.includes('\n')}<span class="entry-note">
-												· {log.notes.split('\n').slice(1).join(' ')}</span
-											>{/if}
+												· {log.notes.split('\n').slice(1).join(' ')}
+											</span>{/if}
 									</div>
 									<div class="entry-meta">
-										<span class="mono"
-											>{formatMeasurement(log.odometer_at_service, unit, locale)}</span
-										>
+										<span class="mono">
+											{formatMeasurement(log.odometer_at_service, unit, locale)}
+										</span>
 										{#if log.cost_cents}
 											<span class="sep">·</span>
-											<span class="mono cost"
-												>{formatCurrency(log.cost_cents, log.currency, locale)}</span
-											>
+											<span class="mono cost">
+												{formatCurrency(log.cost_cents, log.currency, locale)}
+											</span>
 										{/if}
 										{#if log.remark}
 											<span class="sep">·</span>
@@ -830,9 +843,9 @@
 													title={$_('vehicle.forms.viewDocument')}
 												>
 													<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
-													<span class="doc-chip-name"
-														>{doc.name.length > 24 ? doc.name.slice(0, 24) + '…' : doc.name}</span
-													>
+													<span class="doc-chip-name">
+														{doc.name.length > 24 ? doc.name.slice(0, 24) + '…' : doc.name}
+													</span>
 												</a>
 											{/each}
 										</div>
@@ -845,8 +858,10 @@
 										class:active={entryMenu === log.id}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
-										aria-haspopup="true">⋮</button
+										aria-haspopup="true"
 									>
+										⋮
+									</button>
 									{#if entryMenu === log.id}
 										<div class="entry-menu-dropdown" role="menu">
 											<button
@@ -867,16 +882,20 @@
 														editLog ? formatDateShort(editLog.performed_at, locale) : ''
 													);
 													entryMenu = null;
-												}}>{$_('common.edit')}</button
+												}}
 											>
+												{$_('common.edit')}
+											</button>
 											<button
 												role="menuitem"
 												class="entry-menu-item entry-menu-item--danger"
 												onclick={() => {
 													deletingEntry = { id: log.id, kind: 'service' };
 													entryMenu = null;
-												}}>{$_('common.delete')}</button
+												}}
 											>
+												{$_('common.delete')}
+											</button>
 										</div>
 									{/if}
 								</div>
@@ -899,8 +918,10 @@
 										class:active={entryMenu === log.id}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
-										aria-haspopup="true">⋮</button
+										aria-haspopup="true"
 									>
+										⋮
+									</button>
 									{#if entryMenu === log.id}
 										<div class="entry-menu-dropdown" role="menu">
 											<button
@@ -925,16 +946,20 @@
 														odoLog ? formatDateShort(odoLog.recorded_at, locale) : ''
 													);
 													entryMenu = null;
-												}}>{$_('common.edit')}</button
+												}}
 											>
+												{$_('common.edit')}
+											</button>
 											<button
 												role="menuitem"
 												class="entry-menu-item entry-menu-item--danger"
 												onclick={() => {
 													deletingEntry = { id: log.id, kind: 'odometer' };
 													entryMenu = null;
-												}}>{$_('common.delete')}</button
+												}}
 											>
+												{$_('common.delete')}
+											</button>
 										</div>
 									{/if}
 								</div>
@@ -950,14 +975,14 @@
 								<div class="entry-body">
 									<div class="entry-title">{t.title}</div>
 									<div class="entry-meta">
-										<span class="entry-meta-item"
-											>{$_('travels.entry.days', { values: { n: t.duration_days } })}</span
-										>
+										<span class="entry-meta-item">
+											{$_('travels.entry.days', { values: { n: t.duration_days } })}
+										</span>
 										{#if t.total_expenses_cents != null}
 											<span class="entry-meta-sep">·</span>
-											<span class="entry-meta-item mono"
-												>{formatCurrency(t.total_expenses_cents, t.currency, locale)}</span
-											>
+											<span class="entry-meta-item mono">
+												{formatCurrency(t.total_expenses_cents, t.currency, locale)}
+											</span>
 										{/if}
 									</div>
 								</div>
@@ -968,22 +993,26 @@
 										class:active={entryMenu === t.id}
 										onclick={() => toggleEntryMenu(t.id)}
 										aria-label={$_('common.entryOptions')}
-										aria-haspopup="true">⋮</button
+										aria-haspopup="true"
 									>
+										⋮
+									</button>
 									{#if entryMenu === t.id}
 										<div class="entry-menu-dropdown" role="menu">
 											<a
 												role="menuitem"
 												class="entry-menu-item"
 												href="/vehicles/{data.vehicle.id}/travels?edit={t.id}"
-												>{$_('common.edit')}</a
 											>
+												{$_('common.edit')}
+											</a>
 											<a
 												role="menuitem"
 												class="entry-menu-item entry-menu-item--danger"
 												href="/vehicles/{data.vehicle.id}/travels?delete={t.id}"
-												>{$_('common.delete')}</a
 											>
+												{$_('common.delete')}
+											</a>
 										</div>
 									{/if}
 								</div>
@@ -1003,9 +1032,9 @@
 									<div class="entry-meta">
 										<span>{$_(`finance.categories.${tx.category}`)}</span>
 										<span class="sep">·</span>
-										<span class="mono cost"
-											>{formatCurrency(tx.amount_cents, tx.currency, locale)}</span
-										>
+										<span class="mono cost">
+											{formatCurrency(tx.amount_cents, tx.currency, locale)}
+										</span>
 									</div>
 								</div>
 								<span class="entry-date">{formatDateShort(tx.performed_at, locale)}</span>
@@ -1015,8 +1044,10 @@
 										class:active={entryMenu === tx.id}
 										onclick={() => toggleEntryMenu(tx.id)}
 										aria-label={$_('common.entryOptions')}
-										aria-haspopup="true">⋮</button
+										aria-haspopup="true"
 									>
+										⋮
+									</button>
 									{#if entryMenu === tx.id}
 										<div class="entry-menu-dropdown" role="menu">
 											<button
@@ -1041,16 +1072,20 @@
 															attachments: tx.attachments ?? []
 														}
 													});
-												}}>{$_('common.edit')}</button
+												}}
 											>
+												{$_('common.edit')}
+											</button>
 											<button
 												role="menuitem"
 												class="entry-menu-item entry-menu-item--danger"
 												onclick={() => {
 													deletingEntry = { id: tx.id, kind: 'finance' };
 													entryMenu = null;
-												}}>{$_('common.delete')}</button
+												}}
 											>
+												{$_('common.delete')}
+											</button>
 										</div>
 									{/if}
 								</div>
@@ -1070,14 +1105,14 @@
 										{trackerName ?? $_('vehicle.detail.timeline.reminder.label')}
 									</div>
 									<div class="entry-meta">
-										<span class="entry-meta-item"
-											>{$_('vehicle.detail.timeline.reminder.label')}</span
-										>
+										<span class="entry-meta-item">
+											{$_('vehicle.detail.timeline.reminder.label')}
+										</span>
 										{#if log.odometer_at_service}
 											<span class="entry-meta-sep">·</span>
-											<span class="entry-meta-item mono"
-												>{formatMeasurement(log.odometer_at_service, unit, locale)}</span
-											>
+											<span class="entry-meta-item mono">
+												{formatMeasurement(log.odometer_at_service, unit, locale)}
+											</span>
 										{/if}
 									</div>
 								</div>
@@ -1088,8 +1123,10 @@
 										class:active={entryMenu === log.id}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
-										aria-haspopup="true">⋮</button
+										aria-haspopup="true"
 									>
+										⋮
+									</button>
 									{#if entryMenu === log.id}
 										<div class="entry-menu-dropdown" role="menu">
 											<button
@@ -1098,8 +1135,10 @@
 												onclick={() => {
 													deletingEntry = { id: log.id, kind: 'service' };
 													entryMenu = null;
-												}}>{$_('common.delete')}</button
+												}}
 											>
+												{$_('common.delete')}
+											</button>
 										</div>
 									{/if}
 								</div>
@@ -1121,8 +1160,10 @@
 										class:active={entryMenu === log.id}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
-										aria-haspopup="true">⋮</button
+										aria-haspopup="true"
 									>
+										⋮
+									</button>
 									{#if entryMenu === log.id}
 										<div class="entry-menu-dropdown" role="menu">
 											<button
@@ -1150,16 +1191,20 @@
 														odoLog ? formatDateShort(odoLog.recorded_at, locale) : ''
 													);
 													entryMenu = null;
-												}}>{$_('common.edit')}</button
+												}}
 											>
+												{$_('common.edit')}
+											</button>
 											<button
 												role="menuitem"
 												class="entry-menu-item entry-menu-item--danger"
 												onclick={() => {
 													deletingEntry = { id: log.id, kind: 'odometer' };
 													entryMenu = null;
-												}}>{$_('common.delete')}</button
+												}}
 											>
+												{$_('common.delete')}
+											</button>
 										</div>
 									{/if}
 								</div>

@@ -33,7 +33,7 @@ export const DOC_TYPES = [
 
 export type NotificationChannels = {
 	push?: { enabled: boolean };
-	email?: { enabled: boolean; address?: string };
+	email?: { enabled: boolean; address?: string; verified_address?: string };
 	webhook?: { enabled: boolean; url?: string; auth_header?: string };
 	home_assistant?: { enabled: boolean; webhook_url?: string };
 };

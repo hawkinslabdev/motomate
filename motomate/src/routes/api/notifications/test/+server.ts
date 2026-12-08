@@ -1,4 +1,6 @@
 import type { RequestHandler } from './$types';
+import { getUserById } from '#lib/db/repositories/users.js';
+import { decryptSecret } from '#lib/server/secrets.js';
 
 const TEST_TITLE = 'MotoMate test notification';
 
@@ -12,13 +14,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	const body = (await request.json()) as {
 		channel: string;
-		address?: string;
 		webhookUrl?: string;
 		webhookAuthHeader?: string;
 		haWebhookUrl?: string;
 	};
 	const { channel } = body;
-	const channels = locals.user.settings?.notification_channels ?? {};
+	const channels = (await getUserById(locals.user.id))?.settings?.notification_channels ?? {};
 
 	try {
 		switch (channel) {
@@ -28,16 +29,23 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				break;
 			}
 			case 'email': {
-				const address = body.address || channels.email?.address;
-				if (!address) return Response.json({ ok: false, error: 'No email address configured' });
-				const { dispatchEmail } = await import('#lib/workflow/channels/email.js');
-				await dispatchEmail(address, TEST_TITLE, TEST_BODY);
+				const { dispatchEmail, isEmailConfirmed } = await import('#lib/workflow/channels/email.js');
+				if (!isEmailConfirmed(channels.email)) {
+					return Response.json({
+						ok: false,
+						errorKey: 'settings.notifications.channels.email.unconfirmed'
+					});
+				}
+				await dispatchEmail(channels.email!.address!, TEST_TITLE, TEST_BODY);
 				break;
 			}
 			case 'webhook': {
 				const url = body.webhookUrl || channels.webhook?.url;
 				if (!url) return Response.json({ ok: false, error: 'No webhook URL configured' });
-				const authHeader = body.webhookAuthHeader ?? channels.webhook?.auth_header;
+				// The stored header is sent to the saved URL.
+				const authHeader =
+					body.webhookAuthHeader ||
+					(url === channels.webhook?.url ? decryptSecret(channels.webhook.auth_header) : '');
 				const { dispatchWebhook } = await import('#lib/workflow/channels/webhook.js');
 				await dispatchWebhook(url, authHeader, TEST_TITLE, TEST_BODY, '', {});
 				break;

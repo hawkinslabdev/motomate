@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.7.0
+
+- Added Progressive Web App (PWA) support for home screen/desktop installation without offline mode (#115)
+- Added an Install app option to the account menu on Android, iPhone and iPad
+- Added Home Screen instructions to push notification settings on iPhone and iPad
+- Updated Node.js from v24 to v26.14.0 LTS
+- Updated DiceBear from v10 to v11 (#117)
+- Updated SvelteKit to v3.5 and Svelte to v5.60
+- Fix: require re-entering the Paperless API token when changing the Paperless URL
+- Fix: block webhooks, Home Assistant, Paperless, and S3 from reaching link-local and cloud metadata addresses
+- Fix: escape HTML in GPX waypoint names and descriptions on the travel map
+- Fix: escape HTML in vehicle, task, and document names in notification emails
+- Fix: restrict push notifications to HTTPS browser push endpoints
+- Fix: remove unsubscribed devices from push notification targets
+- Fix: scope notification rules to evaluate only vehicles owned by the creator of that rule
+- Fix: require email confirmation when setting a notification email that differs from the account email
+- Fix: encrypt webhook authorization headers and hide them in notification settings
+- Fix: require re-entering the webhook authorization header when changing the webhook URL
+- Fix: evaluate calendar and expiry rules using the user's local timezone date
+- Fix: resend expiry notifications when a document's expiry date is updated
+- Fix: add missing German, Spanish, French, and Portuguese translations in notification settings
+- Fix: display the next workflow rule run in the user's local timezone and align its cooldown with scheduled checks
+- Fix: open the existing MotoMate window when tapping a notification
+- Fix: load pages from the server and clear old service worker caches
+- Fix: show a warning in notification settings when the browser does not support push
+- Fix: show the correct empty garage text after onboarding
+- Security: Bump various dependencies
+
 ## 0.6.5
 
 - Fix: maintenance notifications are sent once per due or overdue crossing

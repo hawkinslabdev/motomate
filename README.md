@@ -15,8 +15,8 @@ Take control of your **vehicle maintenance** with MotoMate, a self-hosted (maint
 
 We want to make it incredibly simple for riders and vehicle enthusiasts to host their own maintenance journals. Unlike more complex systems such as [LubeLogger](https://lubelogger.com/?ref=github.com/hawkinslabdev/motomate), MotoMate is designed to strip your tracking down to the absolute essentials. 
 
-> [!WARNING]
-> **We need your help!** MotoMate is still _under development_ and you may encounter bugs. Please help improve the project by reporting issues, suggesting missing features, or, preferably, submitting a pull request.
+> [!NOTE]
+> **We need your help!** MotoMate is still *under development* and you may encounter bugs. Step in and help fix or build it by reporting issues, suggesting missing features, or, preferably, submitting a pull request.
 
 View our [**demo-instance here**](https://motomate.mijnmotorparkeren.nl). Want to try it yourself? Then set-up your own instance using the instructions below.
 

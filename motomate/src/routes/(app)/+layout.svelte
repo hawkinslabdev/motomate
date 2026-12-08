@@ -6,6 +6,8 @@
 	import { fade, fly } from 'svelte/transition';
 	import { _, setUserLocale } from '#lib/i18n/index.js';
 	import { formatDateShort } from '#lib/utils/format.js';
+	import { isInstalled, isIos } from '#lib/utils/pwa.js';
+	import { toasts } from '#lib/stores/toasts.svelte.js';
 	import { DEFAULT_ODOMETER_UNIT, isDistanceUnit } from '#lib/utils/measurement.js';
 	import { defaultVehicleEmoji } from '#lib/utils/vehicle-avatar.js';
 	import NotificationBell from '#lib/components/ui/NotificationBell.svelte';
@@ -29,10 +31,13 @@
 		meta: { avatar_emoji?: string; hidden_tabs?: string[] } | null;
 	};
 
-	let { children, data } = $props<{
+	let {
+		children,
+		data
+	}: {
 		children: import('svelte').Snippet;
-		data: { user: any; vehicles: NavVehicle[]; demoMode?: boolean };
-	}>();
+		data: { user: any; vehicles: NavVehicle[]; demoMode?: boolean; unreadCount?: number };
+	} = $props();
 
 	// Initialize i18n with user's locale preference (skip in demo mode as locale is always forced to 'en' server-side)
 	$effect(() => {
@@ -349,6 +354,43 @@
 
 	const onboarding = $derived(page.url.pathname.startsWith('/onboarding'));
 
+	type InstallPromptEvent = Event & { prompt: () => Promise<void> };
+	let installPrompt = $state<InstallPromptEvent | null>(null);
+	let installMode = $state<'prompt' | 'ios' | null>(null);
+
+	$effect(() => {
+		if (isInstalled()) return;
+		if (isIos()) installMode = 'ios';
+		const onPrompt = (e: Event) => {
+			e.preventDefault();
+			installPrompt = e as InstallPromptEvent;
+			installMode = 'prompt';
+		};
+		const early = (window as Window & { __installPrompt?: Event }).__installPrompt;
+		if (early) onPrompt(early);
+		const onInstalled = () => {
+			installPrompt = null;
+			installMode = null;
+		};
+		window.addEventListener('beforeinstallprompt', onPrompt);
+		window.addEventListener('appinstalled', onInstalled);
+		return () => {
+			window.removeEventListener('beforeinstallprompt', onPrompt);
+			window.removeEventListener('appinstalled', onInstalled);
+		};
+	});
+
+	async function installApp() {
+		avatarMenuOpen = false;
+		if (installMode === 'ios') {
+			toasts.info($_('common.installIos'), 0);
+			return;
+		}
+		await installPrompt?.prompt();
+		installPrompt = null;
+		installMode = null;
+	}
+
 	function handleClickOutside(e: MouseEvent) {
 		const path = e.composedPath();
 		const inside = (cls: string) =>
@@ -546,8 +588,10 @@
 											stroke-width="2"
 											stroke-linecap="round"
 											stroke-linejoin="round"
-											aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg
+											aria-hidden="true"
 										>
+											<polyline points="20 6 9 17 4 12"></polyline>
+										</svg>
 
 										{$_('layout.notifications.clearAll')}
 									</button>
@@ -565,8 +609,10 @@
 										stroke-width="2"
 										stroke-linecap="round"
 										stroke-linejoin="round"
-										aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg
+										aria-hidden="true"
 									>
+										<polyline points="9 18 15 12 9 6"></polyline>
+									</svg>
 								</a>
 							</div>
 						</div>
@@ -591,9 +637,9 @@
 						{:else if topnavAvatarUri}
 							<img src={topnavAvatarUri} alt="" class="topnav-avatar-img" />
 						{:else}
-							<span class="topnav-avatar-initials"
-								>{(data.user.email?.[0] ?? '?').toUpperCase()}</span
-							>
+							<span class="topnav-avatar-initials">
+								{(data.user.email?.[0] ?? '?').toUpperCase()}
+							</span>
 						{/if}
 					</button>
 
@@ -603,9 +649,15 @@
 							in:fly={{ y: 8, duration: 150 }}
 							out:fade={{ duration: 100 }}
 						>
-							<a href="/settings" class="avatar-menu-item" onclick={() => (avatarMenuOpen = false)}
-								>{$_('layout.nav.settings')}</a
-							>
+							<a href="/settings" class="avatar-menu-item" onclick={() => (avatarMenuOpen = false)}>
+								{$_('layout.nav.settings')}
+							</a>
+
+							{#if installMode}
+								<button type="button" class="avatar-menu-item" onclick={installApp}>
+									{$_('layout.installApp')}
+								</button>
+							{/if}
 
 							<button
 								type="button"
@@ -613,8 +665,10 @@
 								onclick={() => {
 									avatarMenuOpen = false;
 									logoutConfirmOpen = true;
-								}}>{$_('layout.signOut')}</button
+								}}
 							>
+								{$_('layout.signOut')}
+							</button>
 						</div>
 					{/if}
 				</div>
@@ -758,8 +812,10 @@
 								stroke-width="2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg
+								aria-hidden="true"
 							>
+								<polyline points="9 18 15 12 9 6"></polyline>
+							</svg>
 						</button>
 					{/each}
 				</div>
@@ -778,8 +834,10 @@
 							stroke="currentColor"
 							stroke-width="2"
 							stroke-linecap="round"
-							stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg
+							stroke-linejoin="round"
 						>
+							<polyline points="15 18 9 12 15 6"></polyline>
+						</svg>
 						{$_('common.back')}
 					</button>
 					<p id="quickadd-title" class="sheet-title sheet-title--vehicle">
@@ -828,8 +886,10 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg
+							aria-hidden="true"
 						>
+							<polyline points="9 18 15 12 9 6"></polyline>
+						</svg>
 					</button>
 					<button class="pick-item pick-item--type" onclick={() => quickAddNavigate('odometer')}>
 						<span class="type-icon">
@@ -858,8 +918,10 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg
+							aria-hidden="true"
 						>
+							<polyline points="9 18 15 12 9 6"></polyline>
+						</svg>
 					</button>
 					{#if !selectedVehicle?.meta?.hidden_tabs?.includes('notes')}
 						<button class="pick-item pick-item--type" onclick={() => quickAddNavigate('note')}>
@@ -893,8 +955,10 @@
 								stroke-width="2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg
+								aria-hidden="true"
 							>
+								<polyline points="9 18 15 12 9 6"></polyline>
+							</svg>
 						</button>
 					{/if}
 					{#if !selectedVehicle?.meta?.hidden_tabs?.includes('finance')}
@@ -926,8 +990,10 @@
 								stroke-width="2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg
+								aria-hidden="true"
 							>
+								<polyline points="9 18 15 12 9 6"></polyline>
+							</svg>
 						</button>
 					{/if}
 				</div>

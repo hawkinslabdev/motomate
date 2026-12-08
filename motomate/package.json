@@ -3,6 +3,9 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
+	"engines": {
+		"node": ">=26.14.0"
+	},
 	"scripts": {
 		"copy:scalar": "node -e \"const{cpSync}=require('fs');cpSync('node_modules/@scalar/api-reference/dist/browser/standalone.js','static/scalar.js')\"",
 		"dev": "npm run copy:scalar && vite dev",
@@ -41,7 +44,7 @@
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
 		"svelte": "^5.57.3",
-		"svelte-check": "4.7.6",
+		"svelte-check": "4.7.9",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.73.0",
@@ -50,8 +53,8 @@
 	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "^3.1170.0",
-		"@dicebear/core": "^10.7.0",
-		"@dicebear/styles": "^10.6.0",
+		"@dicebear/core": "^11.2.0",
+		"@dicebear/styles": "^11.2.0",
 		"@fontsource/inter": "^5.3.0",
 		"@fontsource/jetbrains-mono": "^5.3.0",
 		"@lucia-auth/adapter-drizzle": "^1.1.0",
@@ -73,10 +76,10 @@
 		"marked": "^18.2.1",
 		"nodemailer": "^10.6.0",
 		"pdf-lib": "^1.17.1",
-		"pdfkit": "^0.20.2",
+		"pdfkit": "^0.21.0",
 		"svelte-i18n": "^4.0.1",
 		"tiptap-markdown": "^0.9.0",
-		"web-push": "^3.6.7",
+		"web-push": "^4.0.0",
 		"zod": "^4.6.7"
 	},
 	"allowScripts": {

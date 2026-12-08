@@ -1,4 +1,4 @@
-import { assertSafeUrl } from '#lib/server/url-guard.js';
+import { safeFetch } from '#lib/server/url-guard.js';
 
 export async function dispatchWebhook(
 	url: string,
@@ -11,10 +11,8 @@ export async function dispatchWebhook(
 	const headers: Record<string, string> = { 'Content-Type': 'application/json' };
 	if (authHeader) headers['Authorization'] = authHeader;
 
-	await assertSafeUrl(url);
-	const res = await fetch(url, {
+	const res = await safeFetch(url, {
 		method: 'POST',
-		redirect: 'manual',
 		headers,
 		body: JSON.stringify({
 			event: 'motomate_notification',

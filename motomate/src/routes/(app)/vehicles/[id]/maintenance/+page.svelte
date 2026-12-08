@@ -488,11 +488,11 @@
 												: tracker?.template.name) ||
 											$_('maintenance.history.serviceEntry')}
 										{#if isFullService}
-											<span class="tracker-check-status tracker-check-status--full"
-												>{$_('maintenance.fullService.badge', {
+											<span class="tracker-check-status tracker-check-status--full">
+												{$_('maintenance.fullService.badge', {
 													values: { n: (log.serviced_tracker_ids ?? []).length }
-												})}</span
-											>
+												})}
+											</span>
 										{/if}
 									</span>
 									<span class="timeline-meta">
@@ -503,8 +503,8 @@
 										)}
 										{#if log.cost_cents}
 											<span class="timeline-cost">
-												· {formatCurrency(log.cost_cents, log.currency, locale)}</span
-											>
+												· {formatCurrency(log.cost_cents, log.currency, locale)}
+											</span>
 										{/if}
 									</span>
 									<div class="entry-actions" class:entry-actions--open={logMenu === log.id}>
@@ -514,15 +514,19 @@
 											onclick={() => (logMenu = logMenu === log.id ? null : log.id)}
 											aria-label={$_('common.entryOptions')}
 											aria-haspopup="menu"
-											aria-expanded={logMenu === log.id}>⋮</button
+											aria-expanded={logMenu === log.id}
 										>
+											⋮
+										</button>
 										{#if logMenu === log.id}
 											<div class="entry-menu-dropdown" role="menu">
 												<button
 													role="menuitem"
 													class="entry-menu-item"
-													onclick={() => openLogEdit(log)}>{$_('common.edit')}</button
+													onclick={() => openLogEdit(log)}
 												>
+													{$_('common.edit')}
+												</button>
 											</div>
 										{/if}
 									</div>
@@ -537,13 +541,17 @@
 								<tr>
 									<th class="htx-th htx-th--sortable" onclick={() => toggleHistorySort('date')}>
 										{$_('finance.col.date')}{#if historySortField === 'date'}<span
-												class="sort-arrow">{historySortDir === 'asc' ? '↑' : '↓'}</span
-											>{/if}
+												class="sort-arrow"
+											>
+												{historySortDir === 'asc' ? '↑' : '↓'}
+											</span>{/if}
 									</th>
 									<th class="htx-th htx-th--sortable" onclick={() => toggleHistorySort('name')}>
 										{$_('maintenance.history.task')}{#if historySortField === 'name'}<span
-												class="sort-arrow">{historySortDir === 'asc' ? '↑' : '↓'}</span
-											>{/if}
+												class="sort-arrow"
+											>
+												{historySortDir === 'asc' ? '↑' : '↓'}
+											</span>{/if}
 									</th>
 									{#if historyColumnVisible.odometer}
 										<th
@@ -551,15 +559,19 @@
 											onclick={() => toggleHistorySort('odometer')}
 										>
 											{$_('maintenance.history.odometer')}{#if historySortField === 'odometer'}<span
-													class="sort-arrow">{historySortDir === 'asc' ? '↑' : '↓'}</span
-												>{/if}
+													class="sort-arrow"
+												>
+													{historySortDir === 'asc' ? '↑' : '↓'}
+												</span>{/if}
 										</th>
 									{/if}
 									{#if historyColumnVisible.cost}
 										<th class="htx-th htx-th--sortable" onclick={() => toggleHistorySort('cost')}>
 											{$_('maintenance.history.cost')}{#if historySortField === 'cost'}<span
-													class="sort-arrow">{historySortDir === 'asc' ? '↑' : '↓'}</span
-												>{/if}
+													class="sort-arrow"
+												>
+													{historySortDir === 'asc' ? '↑' : '↓'}
+												</span>{/if}
 										</th>
 									{/if}
 									{#if historyColumnVisible.notes}
@@ -601,25 +613,23 @@
 												$_('maintenance.history.serviceEntry')}
 										</td>
 										{#if historyColumnVisible.odometer}
-											<td class="htx-td mono"
-												>{formatMeasurement(
+											<td class="htx-td mono">
+												{formatMeasurement(
 													log.odometer_at_service,
 													data.vehicle.odometer_unit,
 													locale
-												)}</td
-											>
+												)}
+											</td>
 										{/if}
 										{#if historyColumnVisible.cost}
-											<td class="htx-td mono"
-												>{log.cost_cents
-													? formatCurrency(log.cost_cents, log.currency, locale)
-													: ''}</td
-											>
+											<td class="htx-td mono">
+												{log.cost_cents ? formatCurrency(log.cost_cents, log.currency, locale) : ''}
+											</td>
 										{/if}
 										{#if historyColumnVisible.notes}
-											<td class="htx-td htx-td--notes"
-												>{log.notes?.split('\n').slice(1).join(' ') ?? ''}</td
-											>
+											<td class="htx-td htx-td--notes">
+												{log.notes?.split('\n').slice(1).join(' ') ?? ''}
+											</td>
 										{/if}
 										<td class="htx-td htx-td--center">
 											<div class="entry-actions" class:entry-actions--open={logMenu === log.id}>
@@ -628,15 +638,19 @@
 													class:active={logMenu === log.id}
 													onclick={() => (logMenu = logMenu === log.id ? null : log.id)}
 													aria-label={$_('common.entryOptions')}
-													aria-haspopup="true">⋮</button
+													aria-haspopup="true"
 												>
+													⋮
+												</button>
 												{#if logMenu === log.id}
 													<div class="entry-menu-dropdown" role="menu">
 														<button
 															role="menuitem"
 															class="entry-menu-item"
-															onclick={() => openLogEdit(log)}>{$_('common.edit')}</button
+															onclick={() => openLogEdit(log)}
 														>
+															{$_('common.edit')}
+														</button>
 													</div>
 												{/if}
 											</div>
@@ -714,9 +728,9 @@
 
 					{#if trackerMenu === t.id}
 						<div class="tracker-menu-dropdown" role="menu">
-							<button role="menuitem" class="tracker-menu-item" onclick={() => startEditTracker(t)}
-								>{$_('common.edit')}</button
-							>
+							<button role="menuitem" class="tracker-menu-item" onclick={() => startEditTracker(t)}>
+								{$_('common.edit')}
+							</button>
 
 							<button
 								role="menuitem"
@@ -724,8 +738,10 @@
 								onclick={() => {
 									deletingTracker = { id: t.id, name: t.template.name };
 									trackerMenu = null;
-								}}>{$_('common.delete')}</button
+								}}
 							>
+								{$_('common.delete')}
+							</button>
 						</div>
 					{/if}
 				</div>
@@ -784,11 +800,11 @@
 									/>
 								</label>
 								<label class="field">
-									<span class="field-label"
-										>{$_('vehicle.forms.fields.cost', {
+									<span class="field-label">
+										{$_('vehicle.forms.fields.cost', {
 											values: { optional: $_('common.optional') }
-										})}</span
-									>
+										})}
+									</span>
 									<input
 										name="cost"
 										type="number"
@@ -801,11 +817,11 @@
 							</div>
 							{#if otherTrackers.length > 0}
 								<fieldset class="tracker-select">
-									<legend class="field-label"
-										>{$_('vehicle.forms.fields.resetCycle', {
+									<legend class="field-label">
+										{$_('vehicle.forms.fields.resetCycle', {
 											values: { optional: $_('vehicle.forms.fields.checkToReset') }
-										})}</legend
-									>
+										})}
+									</legend>
 									<div class="tracker-checkboxes">
 										{#each otherTrackers as ot}
 											<label class="tracker-checkbox">
@@ -813,13 +829,13 @@
 												<span class="tracker-check-label">
 													<span class="tracker-check-name">{ot.template.name}</span>
 													{#if ot.status === 'due'}
-														<span class="tracker-check-status tracker-check-status--due"
-															>{$_('maintenance.tracker.status.due')}</span
-														>
+														<span class="tracker-check-status tracker-check-status--due">
+															{$_('maintenance.tracker.status.due')}
+														</span>
 													{:else if ot.status === 'overdue'}
-														<span class="tracker-check-status tracker-check-status--overdue"
-															>{$_('maintenance.tracker.status.overdue')}</span
-														>
+														<span class="tracker-check-status tracker-check-status--overdue">
+															{$_('maintenance.tracker.status.overdue')}
+														</span>
 													{/if}
 												</span>
 											</label>
@@ -839,21 +855,23 @@
 								{#if (data as any).demoMode}
 									<p class="demo-form-note">{$_('common.demoNotSaved')}</p>
 								{/if}
-								<button type="submit" class="btn-primary"
-									>{$_('vehicle.forms.submit.service')}</button
-								>
+								<button type="submit" class="btn-primary">
+									{$_('vehicle.forms.submit.service')}
+								</button>
 								<button
 									type="button"
 									class="btn-ghost"
 									onclick={() => {
 										loggingTracker = null;
 										skippingTracker = { id: t.id, name: t.template.name };
-									}}>{$_('maintenance.skip.button')}</button
+									}}
 								>
+									{$_('maintenance.skip.button')}
+								</button>
 
-								<button type="button" class="btn-ghost" onclick={() => (loggingTracker = null)}
-									>{$_('common.cancel')}</button
-								>
+								<button type="button" class="btn-ghost" onclick={() => (loggingTracker = null)}>
+									{$_('common.cancel')}
+								</button>
 							</div>
 						</form>
 					</div>

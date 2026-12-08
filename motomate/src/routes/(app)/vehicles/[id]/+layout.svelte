@@ -289,11 +289,13 @@
 							· {vehicle.license_plate}{/if}
 					</div>
 					<div class="odo-display">
-						<span class="odo-num"
-							>{#each formatNumber(displayOdo, locale).split(/(\D)/) as part}{#if /\D/.test(part)}<span
-										class="odo-sep">{part}</span
-									>{:else}{part}{/if}{/each}</span
-						>
+						<span class="odo-num">
+							{#each formatNumber(displayOdo, locale).split(/(\D)/) as part}{#if /\D/.test(part)}<span
+										class="odo-sep"
+									>
+										{part}
+									</span>{:else}{part}{/if}{/each}
+						</span>
 						<span class="odo-unit">{vehicle.odometer_unit}</span>
 					</div>
 				</div>
@@ -332,10 +334,11 @@
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
-										><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline
-											points="15 3 21 3 21 9"
-										/><line x1="10" y1="14" x2="21" y2="3" /></svg
 									>
+										<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline
+											points="15 3 21 3 21 9"
+										/><line x1="10" y1="14" x2="21" y2="3" />
+									</svg>
 								</a>
 								<a
 									href="/vehicles/{vehicle.id}/documents?highlight={pinnedDoc.id}"
@@ -351,7 +354,8 @@
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
-										><line x1="8" y1="6" x2="21" y2="6" /><line
+									>
+										<line x1="8" y1="6" x2="21" y2="6" /><line
 											x1="8"
 											y1="12"
 											x2="21"
@@ -366,8 +370,8 @@
 											y1="18"
 											x2="3.01"
 											y2="18"
-										/></svg
-									>
+										/>
+									</svg>
 								</a>
 								<button
 									type="button"
@@ -386,10 +390,11 @@
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
-										><path d="M12 20h9" /><path
-											d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
-										/></svg
 									>
+										<path d="M12 20h9" /><path
+											d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+										/>
+									</svg>
 								</button>
 							</div>
 						</div>
@@ -409,10 +414,11 @@
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								aria-hidden="true"
-								><line x1="12" y1="17" x2="12" y2="22" /><path
-									d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"
-								/></svg
 							>
+								<line x1="12" y1="17" x2="12" y2="22" /><path
+									d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"
+								/>
+							</svg>
 							<span>{$_('vehicle.layout.pinnedDoc.pin')}</span>
 						</button>
 					{/if}
@@ -436,10 +442,11 @@
 							stroke-linecap="round"
 							stroke-linejoin="round"
 							aria-hidden="true"
-							><line x1="12" y1="17" x2="12" y2="22" /><path
-								d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"
-							/></svg
 						>
+							<line x1="12" y1="17" x2="12" y2="22" /><path
+								d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"
+							/>
+						</svg>
 					</button>
 
 					{#if showPinPicker}
@@ -470,10 +477,11 @@
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
-										><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline
-											points="15 3 21 3 21 9"
-										/><line x1="10" y1="14" x2="21" y2="3" /></svg
 									>
+										<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline
+											points="15 3 21 3 21 9"
+										/><line x1="10" y1="14" x2="21" y2="3" />
+									</svg>
 									<span>{$_('vehicle.layout.pinnedDoc.openFile')}: {pinLabel}</span>
 								</a>
 								<div class="pin-picker-sep pin-picker-sep--mobile"></div>
@@ -565,9 +573,9 @@
 								>
 									<input type="hidden" name="doc_id" value={pinnedDoc.id} />
 									<label class="pin-label-field">
-										<span class="pin-label-caption"
-											>{$_('vehicle.layout.pinnedDoc.customLabel')}</span
-										>
+										<span class="pin-label-caption">
+											{$_('vehicle.layout.pinnedDoc.customLabel')}
+										</span>
 										<div class="pin-label-input-row">
 											<input
 												type="text"

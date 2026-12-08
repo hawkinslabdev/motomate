@@ -24,8 +24,7 @@ export default defineConfig({
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter(),
-			// CSRF is enforced in hooks.server.ts instead: it covers every method and content type, not
-			// just form posts, and matches on hostname so a TLS-terminating proxy cannot 403 real users.
+			// CSRF is enforced in hooks.server.ts to cover all methods/content types and match by hostname (avoiding proxy 403s).
 			csrf: { trustedOrigins: ['*'] }
 		})
 	],

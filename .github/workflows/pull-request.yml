@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: motomate/.nvmrc
           cache: npm
           cache-dependency-path: motomate/package-lock.json
 

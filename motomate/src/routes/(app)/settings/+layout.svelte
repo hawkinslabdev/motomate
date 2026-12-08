@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { _, waitLocale } from '#lib/i18n/index.js';
-	let { children } = $props<{ children?: import('svelte').Snippet }>();
+	let { children }: { children?: import('svelte').Snippet } = $props();
 
 	$effect(() => {
 		waitLocale();
@@ -82,8 +82,10 @@
 		class="settings-nav-version"
 		class:settings-nav-version--active={page.url.pathname === '/settings/changelog'}
 		data-tooltip={$_('settings.nav.changelog')}
-		onclick={onLinkClick}>v{appVersion}</a
+		onclick={onLinkClick}
 	>
+		v{appVersion}
+	</a>
 {/snippet}
 
 <div class="settings-shell">
@@ -125,8 +127,10 @@
 					stroke-width="2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg
+					aria-hidden="true"
 				>
+					<polyline points="6 9 12 15 18 9"></polyline>
+				</svg>
 			</button>
 
 			{#if navOpen}

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { untrack } from 'svelte';
 	import { _, waitLocale } from '#lib/i18n/index.js';
@@ -7,8 +9,9 @@
 	import { formatDateTime } from '#lib/utils/format.js';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 	import Toggle from '#lib/components/ui/Toggle.svelte';
+	import { pushSupport, type PushSupport } from '#lib/utils/pwa.js';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	const unsaved = guardUnsaved(() => $_('common.unsavedChanges'));
 
@@ -23,7 +26,28 @@
 	let emailAddress = $state(initialChannels.email?.address ?? '');
 	let webhookEnabled = $state(initialChannels.webhook?.enabled ?? false);
 	let webhookUrl = $state(initialChannels.webhook?.url ?? '');
-	let webhookAuth = $state(initialChannels.webhook?.auth_header ?? '');
+	let webhookAuth = $state('');
+	let webhookAuthClear = $state(false);
+	const savedEmail = $derived(data.channels?.email?.address ?? '');
+	const emailPending = $derived(
+		!!savedEmail && emailAddress === savedEmail && !data.emailConfirmed
+	);
+	const emailTestable = $derived(
+		!!savedEmail && emailAddress === savedEmail && data.emailConfirmed
+	);
+	const webhookAuthStored = $derived(data.webhookAuthSet && !webhookAuthClear);
+
+	$effect(() => {
+		const confirmed = page.url.searchParams.get('confirmed');
+		if (confirmed === null) return;
+		untrack(() => {
+			if (confirmed === '1') toasts.success($_('settings.notifications.channels.email.confirmed'));
+			else toasts.error($_('settings.notifications.channels.email.confirmInvalid'));
+			const url = new URL(page.url.href);
+			url.searchParams.delete('confirmed');
+			replaceState(url, page.state);
+		});
+	});
 	let haEnabled = $state(initialChannels.home_assistant?.enabled ?? false);
 	let haUrl = $state(initialChannels.home_assistant?.webhook_url ?? '');
 
@@ -100,7 +124,6 @@ actions:
 		testError[channel] = '';
 		try {
 			const payload: Record<string, string> = { channel };
-			if (channel === 'email') payload.address = emailAddress;
 			if (channel === 'webhook') {
 				payload.webhookUrl = webhookUrl;
 				payload.webhookAuthHeader = webhookAuth;
@@ -116,7 +139,7 @@ actions:
 				testStatus[channel] = 'sent';
 			} else {
 				testStatus[channel] = 'error';
-				testError[channel] = json.error ?? '';
+				testError[channel] = json.errorKey ? $_(json.errorKey) : (json.error ?? '');
 				console.error(`[notifications] ${channel} test failed:`, json.error);
 			}
 		} catch (e) {
@@ -131,8 +154,10 @@ actions:
 
 	// Browser push subscription
 	let pushSubStatus = $state<'idle' | 'subscribing' | 'subscribed' | 'error'>('idle');
+	let push = $state<PushSupport | null>(null);
 
 	$effect(() => {
+		push = pushSupport();
 		if (!('serviceWorker' in navigator)) return;
 		navigator.serviceWorker.ready
 			.then((reg) => reg.pushManager.getSubscription())
@@ -194,9 +219,20 @@ actions:
 		return async ({ result, update }) => {
 			await update({ reset: false });
 			saving = false;
-			if (result.type === 'success') toasts.success($_('settings.notifications.channels.saved'));
-			else if (result.type === 'failure')
-				toasts.error(String(result.data?.error ?? $_('settings.notifications.channels.testError')));
+			if (result.type === 'success') {
+				webhookAuth = '';
+				webhookAuthClear = false;
+				toasts.success(
+					result.data?.confirmationSent
+						? $_('settings.notifications.channels.email.confirmSent', {
+								values: { address: savedEmail }
+							})
+						: $_('settings.notifications.channels.saved')
+				);
+			} else if (result.type === 'failure') {
+				const key = result.data?.errorKey;
+				toasts.error(key ? $_(String(key)) : $_('settings.notifications.channels.invalid'));
+			}
 		};
 	}}
 >
@@ -207,6 +243,7 @@ actions:
 	<input type="hidden" name="webhook_enabled" value={String(webhookEnabled)} />
 	<input type="hidden" name="webhook_url" value={webhookUrl} />
 	<input type="hidden" name="webhook_auth_header" value={webhookAuth} />
+	<input type="hidden" name="webhook_auth_clear" value={String(webhookAuthClear)} />
 	<input type="hidden" name="ha_enabled" value={String(haEnabled)} />
 	<input type="hidden" name="ha_webhook_url" value={haUrl} />
 
@@ -228,6 +265,12 @@ actions:
 					{#if !initVapid}
 						<p class="channel-hint channel-hint--warn">
 							{$_('settings.notifications.channels.push.noVapid')}
+						</p>
+					{:else if push === 'install-first'}
+						<p class="channel-hint channel-hint--warn">{$_('common.pushInstallFirst')}</p>
+					{:else if push === 'unsupported'}
+						<p class="channel-hint channel-hint--warn">
+							{$_('settings.notifications.channels.push.unsupported')}
 						</p>
 					{:else}
 						<button
@@ -273,8 +316,9 @@ actions:
 			<div class="channel-top">
 				<div class="channel-label">
 					<span class="channel-name">{$_('settings.notifications.channels.email.label')}</span>
-					<span class="channel-desc">{$_('settings.notifications.channels.email.description')}</span
-					>
+					<span class="channel-desc">
+						{$_('settings.notifications.channels.email.description')}
+					</span>
 				</div>
 				<Toggle
 					bind:checked={emailEnabled}
@@ -299,11 +343,21 @@ actions:
 						bind:value={emailAddress}
 					/>
 					<p class="channel-hint">{$_('settings.notifications.channels.email.hint')}</p>
+					{#if emailPending}
+						<p class="channel-hint channel-hint--warn">
+							{$_('settings.notifications.channels.email.pending', {
+								values: { address: savedEmail }
+							})}
+						</p>
+						<button type="submit" class="link-btn" formaction="?/resendConfirmation">
+							{$_('settings.notifications.channels.email.resend')}
+						</button>
+					{/if}
 					<button
 						type="button"
 						class="test-btn"
 						onclick={() => sendTest('email')}
-						disabled={testStatus.email === 'sending' || !emailAddress}
+						disabled={testStatus.email === 'sending' || !emailTestable}
 					>
 						{testStatus.email === 'sending'
 							? $_('common.loading')
@@ -325,9 +379,9 @@ actions:
 			<div class="channel-top">
 				<div class="channel-label">
 					<span class="channel-name">{$_('settings.notifications.channels.webhook.label')}</span>
-					<span class="channel-desc"
-						>{$_('settings.notifications.channels.webhook.description')}</span
-					>
+					<span class="channel-desc">
+						{$_('settings.notifications.channels.webhook.description')}
+					</span>
 				</div>
 				<Toggle
 					bind:checked={webhookEnabled}
@@ -353,11 +407,18 @@ actions:
 					<input
 						id="webhook-auth"
 						type="password"
-						autocomplete="off"
+						autocomplete="new-password"
 						class="field-input"
-						placeholder={$_('settings.notifications.channels.webhook.authPlaceholder')}
+						placeholder={webhookAuthStored
+							? $_('settings.integrations.storedPlaceholder')
+							: $_('settings.notifications.channels.webhook.authPlaceholder')}
 						bind:value={webhookAuth}
 					/>
+					{#if webhookAuthStored}
+						<button type="button" class="link-btn" onclick={() => (webhookAuthClear = true)}>
+							{$_('settings.notifications.channels.webhook.authRemove')}
+						</button>
+					{/if}
 					<p class="channel-hint">{$_('settings.notifications.channels.webhook.hint')}</p>
 					<button
 						type="button"
@@ -420,9 +481,9 @@ actions:
 								<svg class="chevron" viewBox="0 0 10 6" aria-hidden="true">
 									<path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
 								</svg>
-								<span class="ha-config-label"
-									>{$_('settings.notifications.channels.ha.configLabel')}</span
-								>
+								<span class="ha-config-label">
+									{$_('settings.notifications.channels.ha.configLabel')}
+								</span>
 							</button>
 							<button
 								type="button"
@@ -499,9 +560,9 @@ actions:
 						}}
 					>
 						<input type="hidden" name="id" value={n.id} />
-						<button type="submit" class="mark-read-btn"
-							>{$_('settings.notifications.markRead')}</button
-						>
+						<button type="submit" class="mark-read-btn">
+							{$_('settings.notifications.markRead')}
+						</button>
 					</form>
 				{/if}
 			</div>
@@ -663,7 +724,8 @@ actions:
 	.collapse-btn--collapsed .chevron {
 		transform: rotate(-90deg);
 	}
-	.copy-btn {
+	.copy-btn,
+	.link-btn {
 		font-size: var(--text-xs);
 		font-weight: 500;
 		color: var(--accent);
@@ -672,8 +734,12 @@ actions:
 		cursor: pointer;
 		padding: 0;
 	}
-	.copy-btn:hover {
+	.copy-btn:hover,
+	.link-btn:hover {
 		text-decoration: underline;
+	}
+	.link-btn {
+		align-self: flex-start;
 	}
 	.ha-config-code {
 		font-family: var(--font-mono, ui-monospace, monospace);

@@ -181,16 +181,20 @@
 				class:tb-btn--active={active.bold}
 				onclick={() => editor?.chain().focus().toggleBold().run()}
 				title={$_('richEditor.bold')}
-				aria-label={$_('richEditor.bold')}>B</button
+				aria-label={$_('richEditor.bold')}
 			>
+				B
+			</button>
 			<button
 				type="button"
 				class="tb-btn tb-italic"
 				class:tb-btn--active={active.italic}
 				onclick={() => editor?.chain().focus().toggleItalic().run()}
 				title={$_('richEditor.italic')}
-				aria-label={$_('richEditor.italic')}>I</button
+				aria-label={$_('richEditor.italic')}
 			>
+				I
+			</button>
 		</div>
 
 		<div class="toolbar-sep" aria-hidden="true"></div>
@@ -202,16 +206,20 @@
 				class:tb-btn--active={active.h2}
 				onclick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
 				title={$_('richEditor.heading2')}
-				aria-label={$_('richEditor.heading2')}>H2</button
+				aria-label={$_('richEditor.heading2')}
 			>
+				H2
+			</button>
 			<button
 				type="button"
 				class="tb-btn"
 				class:tb-btn--active={active.h3}
 				onclick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()}
 				title={$_('richEditor.heading3')}
-				aria-label={$_('richEditor.heading3')}>H3</button
+				aria-label={$_('richEditor.heading3')}
 			>
+				H3
+			</button>
 		</div>
 
 		<div class="toolbar-sep" aria-hidden="true"></div>
@@ -267,8 +275,10 @@
 				class:tb-btn--active={active.codeBlock}
 				onclick={() => editor?.chain().focus().toggleCodeBlock().run()}
 				title={$_('richEditor.codeBlock')}
-				aria-label={$_('richEditor.codeBlock')}>&lt;/&gt;</button
+				aria-label={$_('richEditor.codeBlock')}
 			>
+				&lt;/&gt;
+			</button>
 		</div>
 
 		<div class="toolbar-sep" aria-hidden="true"></div>

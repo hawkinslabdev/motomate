@@ -1,6 +1,8 @@
 import { vi, describe, it, expect } from 'vitest';
 
-vi.mock('#lib/server/url-guard.js', () => ({ assertSafeUrl: vi.fn() }));
+vi.mock('#lib/server/url-guard.js', () => ({
+	safeFetch: (url: string, init?: RequestInit) => fetch(url, init)
+}));
 
 import { GET } from '../../routes/api/spec/+server.js';
 import { dispatchWebhook } from '#lib/workflow/channels/webhook.js';

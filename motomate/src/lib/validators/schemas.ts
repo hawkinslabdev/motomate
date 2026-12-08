@@ -52,14 +52,15 @@ export const NotificationChannelsSchema = z
 		email: z
 			.object({
 				enabled: z.boolean(),
-				address: z.string().email().optional().or(z.literal(''))
+				address: z.string().email().optional().or(z.literal('')),
+				verified_address: z.string().email().optional().or(z.literal(''))
 			})
 			.optional(),
 		webhook: z
 			.object({
 				enabled: z.boolean(),
 				url: z.string().url().optional().or(z.literal('')),
-				auth_header: z.string().max(500).optional()
+				auth_header: z.string().max(1000).optional()
 			})
 			.optional(),
 		home_assistant: z
@@ -385,4 +386,9 @@ export const ApiFinanceTransactionSchema = z.object({
 	performed_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD'),
 	notes: z.string().max(500).optional(),
 	odometer_at_transaction: z.number().int().min(0).optional()
+});
+
+export const PushSubscriptionSchema = z.object({
+	endpoint: z.url({ protocol: /^https$/ }),
+	keys: z.object({ p256dh: z.string().min(1), auth: z.string().min(1) })
 });

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { _ } from '#lib/i18n/index.js';
 
-	let { data } = $props<{ data: { verified: boolean; errorKey?: string } }>();
+	let { data }: { data: { verified: boolean; errorKey?: string } } = $props();
 </script>
 
 <svelte:head><title>{$_('auth.magicLink.title')} &middot; MotoMate</title></svelte:head>
