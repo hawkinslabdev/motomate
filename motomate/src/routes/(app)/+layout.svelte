@@ -363,6 +363,8 @@
 			installPrompt = e as InstallPromptEvent;
 			installMode = 'prompt';
 		};
+		const early = (window as Window & { __installPrompt?: Event }).__installPrompt;
+		if (early) onPrompt(early);
 		const onInstalled = () => {
 			installPrompt = null;
 			installMode = null;

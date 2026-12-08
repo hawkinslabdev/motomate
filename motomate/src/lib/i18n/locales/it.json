@@ -1069,7 +1069,8 @@
 					"subscribe": "Iscrivi questo browser",
 					"subscribed": "Iscritto",
 					"subError": "Iscrizione non riuscita",
-					"noVapid": "Le chiavi VAPID non sono configurate su questo server."
+					"noVapid": "Le chiavi VAPID non sono configurate su questo server.",
+					"unsupported": "Questo browser non supporta le notifiche push. Apri MotoMate in un browser aggiornato o attiva le notifiche via email o webhook."
 				},
 				"email": {
 					"label": "Email",

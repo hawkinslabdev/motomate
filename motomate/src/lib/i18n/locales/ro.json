@@ -1082,7 +1082,8 @@
 					"subscribe": "Abonează acest browser",
 					"subscribed": "Abonat",
 					"subError": "Abonarea a eșuat",
-					"noVapid": "Cheile VAPID nu sunt configurate pe acest server. Solicită administratorului să seteze VAPID_PUBLIC_KEY și VAPID_PRIVATE_KEY."
+					"noVapid": "Cheile VAPID nu sunt configurate pe acest server. Solicită administratorului să seteze VAPID_PUBLIC_KEY și VAPID_PRIVATE_KEY.",
+					"unsupported": "Acest browser nu accepta notificari push. Deschide MotoMate intr-un browser actualizat sau activeaza notificarile prin e-mail sau webhook."
 				},
 				"email": {
 					"label": "Email",

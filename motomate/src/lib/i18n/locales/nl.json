@@ -1069,7 +1069,8 @@
 					"subscribe": "Aanzetten voor deze browser",
 					"subscribed": "Ingeschakeld",
 					"subError": "Inschakelen mislukt",
-					"noVapid": "VAPID keys zijn niet geconfigureerd op deze server."
+					"noVapid": "VAPID keys zijn niet geconfigureerd op deze server.",
+					"unsupported": "Deze browser ondersteunt geen pushmeldingen. Open MotoMate in een recente browser of zet meldingen via e-mail of webhook aan."
 				},
 				"email": {
 					"label": "E-mail",

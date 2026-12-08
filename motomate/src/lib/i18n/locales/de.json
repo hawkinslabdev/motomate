@@ -1069,7 +1069,8 @@
 					"subscribe": "Diesen Browser abonnieren",
 					"subscribed": "Abonniert",
 					"subError": "Abonnement fehlgeschlagen",
-					"noVapid": "VAPID keys are not configured on this server."
+					"noVapid": "VAPID keys are not configured on this server.",
+					"unsupported": "Dieser Browser unterstützt keine Push-Benachrichtigungen. Öffne MotoMate in einem aktuellen Browser oder aktiviere E-Mail- oder Webhook-Benachrichtigungen."
 				},
 				"email": {
 					"label": "Email",

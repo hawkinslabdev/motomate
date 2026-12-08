@@ -154,7 +154,7 @@ actions:
 
 	// Browser push subscription
 	let pushSubStatus = $state<'idle' | 'subscribing' | 'subscribed' | 'error'>('idle');
-	let push = $state<PushSupport>('unsupported');
+	let push = $state<PushSupport | null>(null);
 
 	$effect(() => {
 		push = pushSupport();
@@ -268,6 +268,10 @@ actions:
 						</p>
 					{:else if push === 'install-first'}
 						<p class="channel-hint channel-hint--warn">{$_('common.pushInstallFirst')}</p>
+					{:else if push === 'unsupported'}
+						<p class="channel-hint channel-hint--warn">
+							{$_('settings.notifications.channels.push.unsupported')}
+						</p>
 					{:else}
 						<button
 							type="button"

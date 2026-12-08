@@ -1082,7 +1082,8 @@
 					"subscribe": "Subscribe this browser",
 					"subscribed": "Subscribed",
 					"subError": "Subscription failed",
-					"noVapid": "VAPID keys are not configured on this server. Ask your administrator to set VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY."
+					"noVapid": "VAPID keys are not configured on this server. Ask your administrator to set VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY.",
+					"unsupported": "This browser does not support push notifications. Open MotoMate in a current browser, or turn on email or webhook notifications."
 				},
 				"email": {
 					"label": "Email",

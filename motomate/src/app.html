@@ -29,6 +29,11 @@
 					document.documentElement.dataset.theme = 'dark';
 				}
 			})();
+			// beforeinstallprompt can fire before the app hydrates
+			window.addEventListener('beforeinstallprompt', function (e) {
+				e.preventDefault();
+				window.__installPrompt = e;
+			});
 		</script>
 		%sveltekit.head%
 	</head>
