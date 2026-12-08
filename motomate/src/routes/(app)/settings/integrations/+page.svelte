@@ -54,7 +54,11 @@
 	function announce(result: { type: string; data?: Record<string, unknown> }) {
 		if (result.type === 'failure') {
 			const data = result.data ?? {};
-			toasts.error(String(data.testError ?? $_('settings.integrations.saveFailed')));
+			const fallback =
+				data.error === 'tokenRequired'
+					? $_('settings.integrations.tokenRequired')
+					: $_('settings.integrations.saveFailed');
+			toasts.error(String(data.testError ?? fallback));
 			return;
 		}
 		if (result.type !== 'success') return;

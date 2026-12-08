@@ -5,6 +5,7 @@ import {
 	HeadBucketCommand,
 	PutObjectTaggingCommand
 } from '@aws-sdk/client-s3';
+import { assertSafeUrl, guardedHttpAgent, guardedHttpsAgent } from '#lib/server/url-guard.js';
 
 export type S3Config = {
 	endpoint?: string;
@@ -28,14 +29,16 @@ export function s3ClientConfig(cfg: S3Config) {
 		region: cfg.region || 'eu-west-1',
 		endpoint: cfg.endpoint || undefined,
 		forcePathStyle: !!cfg.endpoint,
-		credentials: { accessKeyId: cfg.access_key, secretAccessKey: cfg.secret_key }
+		credentials: { accessKeyId: cfg.access_key, secretAccessKey: cfg.secret_key },
+		requestHandler: { httpAgent: guardedHttpAgent, httpsAgent: guardedHttpsAgent }
 	};
 }
 
-function client(cfg: S3Config): S3Client {
+async function client(cfg: S3Config): Promise<S3Client> {
 	const fp = fingerprint(cfg);
 	const cached = clients.get(fp);
 	if (cached) return cached;
+	if (cfg.endpoint) await assertSafeUrl(cfg.endpoint);
 	const created = new S3Client(s3ClientConfig(cfg));
 	clients.set(fp, created);
 	return created;
@@ -46,7 +49,9 @@ function signal(): AbortSignal {
 }
 
 export async function s3Put(cfg: S3Config, key: string, body: Buffer, mime: string): Promise<void> {
-	await client(cfg).send(
+	await (
+		await client(cfg)
+	).send(
 		new PutObjectCommand({
 			Bucket: cfg.bucket,
 			Key: key,
@@ -60,7 +65,9 @@ export async function s3Put(cfg: S3Config, key: string, body: Buffer, mime: stri
 
 export async function s3Exists(cfg: S3Config, key: string): Promise<boolean> {
 	try {
-		await client(cfg).send(new HeadObjectCommand({ Bucket: cfg.bucket, Key: key }), {
+		await (
+			await client(cfg)
+		).send(new HeadObjectCommand({ Bucket: cfg.bucket, Key: key }), {
 			abortSignal: signal()
 		});
 		return true;
@@ -71,7 +78,9 @@ export async function s3Exists(cfg: S3Config, key: string): Promise<boolean> {
 
 // Marks the backup copy instead of removing it, so the owner disposes of it with a lifecycle rule
 export async function s3MarkDeleted(cfg: S3Config, key: string): Promise<void> {
-	await client(cfg).send(
+	await (
+		await client(cfg)
+	).send(
 		new PutObjectTaggingCommand({
 			Bucket: cfg.bucket,
 			Key: key,
@@ -87,7 +96,9 @@ export async function s3MarkDeleted(cfg: S3Config, key: string): Promise<void> {
 }
 
 export async function s3Test(cfg: S3Config): Promise<void> {
-	await client(cfg).send(new HeadBucketCommand({ Bucket: cfg.bucket }), {
+	await (
+		await client(cfg)
+	).send(new HeadBucketCommand({ Bucket: cfg.bucket }), {
 		abortSignal: signal()
 	});
 }

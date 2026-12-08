@@ -1,4 +1,4 @@
-import { assertSafeUrl } from '#lib/server/url-guard.js';
+import { safeFetch } from '#lib/server/url-guard.js';
 
 export async function dispatchHomeAssistant(
 	webhookUrl: string,
@@ -7,10 +7,8 @@ export async function dispatchHomeAssistant(
 	vehicleName: string,
 	vars: Record<string, string | number>
 ): Promise<void> {
-	await assertSafeUrl(webhookUrl);
-	const res = await fetch(webhookUrl, {
+	const res = await safeFetch(webhookUrl, {
 		method: 'POST',
-		redirect: 'manual',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({
 			title,

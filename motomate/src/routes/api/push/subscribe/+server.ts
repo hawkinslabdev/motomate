@@ -4,12 +4,16 @@ import { db } from '#lib/db/index.js';
 import { push_subscriptions } from '#lib/db/schema.js';
 import { generateId } from '#lib/utils/id.js';
 import { and, eq } from 'drizzle-orm';
-import { updateUserSettings } from '#lib/db/repositories/users.js';
+import { getUserById, updateUserSettings } from '#lib/db/repositories/users.js';
+import { PushSubscriptionSchema } from '#lib/validators/schemas.js';
+import { assertSafeUrl } from '#lib/server/url-guard.js';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) error(401);
-	const sub = await request.json();
-	if (!sub.endpoint || !sub.keys) error(400, 'Invalid subscription');
+	const parsed = PushSubscriptionSchema.safeParse(await request.json().catch(() => null));
+	if (!parsed.success) error(400, 'Invalid subscription');
+	const sub = parsed.data;
+	await assertSafeUrl(sub.endpoint).catch(() => error(400, 'Invalid subscription'));
 
 	const existing = await db.query.push_subscriptions.findFirst({
 		where: eq(push_subscriptions.endpoint, sub.endpoint)
@@ -30,7 +34,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		keys: sub.keys
 	});
 
-	const channels = locals.user.settings?.notification_channels ?? {};
+	const channels = (await getUserById(locals.user.id))?.settings?.notification_channels ?? {};
 	if (!channels.push?.enabled) {
 		await updateUserSettings(locals.user.id, {
 			notification_channels: { ...channels, push: { enabled: true } }

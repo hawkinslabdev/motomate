@@ -1,4 +1,4 @@
-import { assertSafeUrl } from './url-guard.js';
+import { safeFetch } from './url-guard.js';
 
 export type PaperlessConfig = { url: string; token: string };
 
@@ -62,9 +62,7 @@ export class PaperlessRejection extends Error {
 	}
 }
 
-// User-supplied URL: http(s) only, no redirects, so it cannot be bounced to another host.
-async function base(url: string): Promise<string> {
-	await assertSafeUrl(url);
+function base(url: string): string {
 	return url.replace(/\/+$/, '');
 }
 
@@ -73,9 +71,8 @@ function headers(cfg: PaperlessConfig): Record<string, string> {
 }
 
 export async function paperlessTest(cfg: PaperlessConfig): Promise<void> {
-	const res = await fetch(`${await base(cfg.url)}/api/documents/?page_size=1`, {
+	const res = await safeFetch(`${base(cfg.url)}/api/documents/?page_size=1`, {
 		headers: headers(cfg),
-		redirect: 'manual',
 		signal: AbortSignal.timeout(TIMEOUT_MS)
 	});
 	if (res.status === 401 || res.status === 403) throw new Error('Paperless rejected the API token');
@@ -97,24 +94,25 @@ async function findOrCreateNamed(
 	resource: 'tags' | 'correspondents',
 	name: string
 ): Promise<number> {
-	const url = await base(cfg.url);
+	const url = base(cfg.url);
 	const noun = resource === 'tags' ? 'tag' : 'correspondent';
-	const found = await fetch(`${url}/api/${resource}/?name__iexact=${encodeURIComponent(name)}`, {
-		headers: headers(cfg),
-		redirect: 'manual',
-		signal: AbortSignal.timeout(TIMEOUT_MS)
-	});
+	const found = await safeFetch(
+		`${url}/api/${resource}/?name__iexact=${encodeURIComponent(name)}`,
+		{
+			headers: headers(cfg),
+			signal: AbortSignal.timeout(TIMEOUT_MS)
+		}
+	);
 	if (!found.ok)
 		throw new Error(`Paperless responded with ${found.status} while looking up ${noun}`);
 	const existing = (await found.json()) as NamedEntityList;
 	const match = existing.results.find((t) => t.name.toLowerCase() === name.toLowerCase());
 	if (match) return match.id;
 
-	const created = await fetch(`${url}/api/${resource}/`, {
+	const created = await safeFetch(`${url}/api/${resource}/`, {
 		method: 'POST',
 		headers: { ...headers(cfg), 'Content-Type': 'application/json' },
 		body: JSON.stringify({ name }),
-		redirect: 'manual',
 		signal: AbortSignal.timeout(TIMEOUT_MS)
 	});
 	if (!created.ok)
@@ -149,12 +147,11 @@ export function paperlessResolveCorrespondent(cfg: PaperlessConfig, name: string
 
 // paperless ID of first document matching `query` (or null), located via embedded `${doc.id}__`
 export async function paperlessFindId(cfg: PaperlessConfig, query: string): Promise<number | null> {
-	const url = await base(cfg.url);
-	const res = await fetch(
+	const url = base(cfg.url);
+	const res = await safeFetch(
 		`${url}/api/documents/?original_file_name__icontains=${encodeURIComponent(query)}&page_size=1`,
 		{
 			headers: headers(cfg),
-			redirect: 'manual',
 			signal: AbortSignal.timeout(TIMEOUT_MS)
 		}
 	);
@@ -180,11 +177,10 @@ export async function paperlessUpdateTitle(
 	id: number,
 	title: string
 ): Promise<void> {
-	const res = await fetch(`${await base(cfg.url)}/api/documents/${id}/`, {
+	const res = await safeFetch(`${base(cfg.url)}/api/documents/${id}/`, {
 		method: 'PATCH',
 		headers: { ...headers(cfg), 'Content-Type': 'application/json' },
 		body: JSON.stringify({ title }),
-		redirect: 'manual',
 		signal: AbortSignal.timeout(TIMEOUT_MS)
 	});
 	if (!res.ok) throw new Error(`Paperless responded with ${res.status} while renaming a document`);
@@ -214,11 +210,10 @@ export async function paperlessPost(
 	for (const tagId of file.tags ?? []) form.append('tags', String(tagId));
 	if (file.correspondent !== undefined) form.append('correspondent', String(file.correspondent));
 
-	const res = await fetch(`${await base(cfg.url)}/api/documents/post_document/`, {
+	const res = await safeFetch(`${base(cfg.url)}/api/documents/post_document/`, {
 		method: 'POST',
 		headers: headers(cfg),
 		body: form,
-		redirect: 'manual',
 		signal: AbortSignal.timeout(TIMEOUT_MS)
 	});
 	if (!res.ok) {
