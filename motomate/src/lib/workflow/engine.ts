@@ -2,6 +2,7 @@ import { eq, and, isNull } from 'drizzle-orm';
 import { db } from '#lib/db/index.js';
 import {
 	workflow_rules,
+	users,
 	active_trackers,
 	vehicles,
 	documents,
@@ -17,15 +18,28 @@ import {
 	evaluateMaintenanceTrigger,
 	normalizeWorkflowTrigger
 } from './triggers.js';
-import { getCooldownHours, parseFiredAtMap, cooldownKey, isQuietHour } from './engine-utils.js';
+import {
+	getCooldownHours,
+	parseFiredAtMap,
+	cooldownKey,
+	isQuietHour,
+	localToday,
+	activeCooldowns,
+	isCalendarDay,
+	daysUntilDate,
+	documentCooldownTarget
+} from './engine-utils.js';
 import { formatLocale, formatNumber } from '#lib/utils/format.js';
+import { decryptSecret } from '#lib/server/secrets.js';
+import { isEmailConfirmed } from './channels/email.js';
 
 type TriggerResult = {
 	vars: Record<string, string | number>;
 	trackerId?: string;
 	trackerState?: Record<string, unknown>;
 	trackerStatus?: string;
-	documentId?: string;
+	trackerUpdatedAt?: string;
+	cooldownTarget?: string;
 };
 
 // Normalise old-format actions (array) or new-format (single object)
@@ -87,7 +101,7 @@ async function dispatchNotification(
 	}
 
 	// Email
-	if (channels.email?.enabled && channels.email.address) {
+	if (channels.email?.enabled && isEmailConfirmed(channels.email)) {
 		tasks.push(
 			import('./channels/email.js').then(({ dispatchEmail }) =>
 				dispatchEmail(channels.email!.address!, title, body)
@@ -101,7 +115,7 @@ async function dispatchNotification(
 			import('./channels/webhook.js').then(({ dispatchWebhook }) =>
 				dispatchWebhook(
 					channels.webhook!.url!,
-					channels.webhook!.auth_header,
+					decryptSecret(channels.webhook!.auth_header) || undefined,
 					title,
 					body,
 					vehicleName,
@@ -126,33 +140,33 @@ async function dispatchNotification(
 	}
 }
 
-// One entry per matching tracker or document/date condition; empty means nothing fired
+export async function lastOdometerActivity(vehicle: Vehicle): Promise<string> {
+	const latestLog = await db.query.odometer_logs.findFirst({
+		where: and(eq(odometer_logs.vehicle_id, vehicle.id), eq(odometer_logs.kind, 'odometer')),
+		orderBy: (o, { desc }) => [desc(o.recorded_at), desc(o.created_at)]
+	});
+	return latestLog?.recorded_at ?? vehicle.created_at;
+}
+
+// Returns one entry per matching target. today is midnight UTC of the user's local calendar date.
 async function evalTrigger(
 	trigger: RuleTrigger,
 	vehicle: Vehicle,
-	_userId: string
+	today: Date
 ): Promise<TriggerResult[]> {
-	const today = new Date();
 	const normalizedTrigger = normalizeWorkflowTrigger(trigger);
 
 	switch (normalizedTrigger.kind) {
 		case 'no_odometer_update': {
-			const latestLog = await db.query.odometer_logs.findFirst({
-				where: and(eq(odometer_logs.vehicle_id, vehicle.id), eq(odometer_logs.kind, 'odometer')),
-				orderBy: (o, { desc }) => [desc(o.recorded_at), desc(o.created_at)]
-			});
-			const lastActivity = latestLog?.recorded_at ?? vehicle.created_at;
-			const cutoff = new Date(today.getTime() - normalizedTrigger.days * 86400000);
+			const lastActivity = await lastOdometerActivity(vehicle);
+			const cutoff = new Date(Date.now() - normalizedTrigger.days * 86400000);
 			const stale = new Date(lastActivity) < cutoff;
 			if (!stale) return [];
 			return [{ vars: { vehicle_name: vehicle.name, days: normalizedTrigger.days } }];
 		}
 
 		case 'calendar_date': {
-			const fired =
-				today.getMonth() + 1 === normalizedTrigger.month &&
-				today.getDate() === normalizedTrigger.day;
-			if (!fired) return [];
+			if (!isCalendarDay(today, normalizedTrigger.month, normalizedTrigger.day)) return [];
 			return [{ vars: { vehicle_name: vehicle.name } }];
 		}
 
@@ -163,12 +177,10 @@ async function evalTrigger(
 			const results: TriggerResult[] = [];
 			for (const doc of docs) {
 				if (!doc.expires_at) continue;
-				const daysUntil = Math.ceil(
-					(new Date(doc.expires_at).getTime() - today.getTime()) / 86400000
-				);
+				const daysUntil = daysUntilDate(doc.expires_at, today);
 				if (daysUntil >= 0 && daysUntil <= normalizedTrigger.daysBefore) {
 					results.push({
-						documentId: doc.id,
+						cooldownTarget: documentCooldownTarget(doc.id, doc.expires_at),
 						vars: {
 							vehicle_name: vehicle.name,
 							days_remaining: daysUntil,
@@ -195,7 +207,8 @@ async function evalTrigger(
 				const base = {
 					trackerId: tracker.id,
 					trackerState: tracker.state as Record<string, unknown>,
-					trackerStatus: tracker.status
+					trackerStatus: tracker.status,
+					trackerUpdatedAt: tracker.updated_at
 				};
 
 				if (normalizedTrigger.kind === 'maintenance') {
@@ -239,9 +252,16 @@ async function evalTrigger(
 }
 
 // Main evaluator
-export async function runWorkflowChecks(
-	userId?: string
-): Promise<{ evaluated: number; fired: number }> {
+// ponytail: in-process queue. Multi-process deployments require a DB lock.
+let queue: Promise<unknown> = Promise.resolve();
+
+export function runWorkflowChecks(userId?: string): Promise<{ evaluated: number; fired: number }> {
+	const run = queue.then(() => runChecks(userId));
+	queue = run.catch(() => {});
+	return run;
+}
+
+async function runChecks(userId?: string): Promise<{ evaluated: number; fired: number }> {
 	const rules = await db.query.workflow_rules.findMany({
 		where: userId
 			? and(eq(workflow_rules.user_id, userId), eq(workflow_rules.enabled, true))
@@ -254,16 +274,17 @@ export async function runWorkflowChecks(
 			: isNull(vehicles.archived_at)
 	});
 
-	const vehicleMap = new Map(vehicleList.map((v) => [v.id, v]));
-
 	// Scheduled runs only; skipped rules fire on the first run after quiet hours
 	const quietWindow = process.env.NOTIFY_QUIET_HOURS ?? '22-8';
-	const userList = userId
-		? []
-		: await db.query.users.findMany({ columns: { id: true, timezone: true } });
+	const userList = await db.query.users.findMany({
+		columns: { id: true, timezone: true },
+		where: userId ? eq(users.id, userId) : undefined
+	});
+	const now = new Date();
 	const quietUsers = new Set(
-		userList.filter((u) => isQuietHour(u.timezone, new Date(), quietWindow)).map((u) => u.id)
+		userId ? [] : userList.filter((u) => isQuietHour(u.timezone, now, quietWindow)).map((u) => u.id)
 	);
+	const todayByUser = new Map(userList.map((u) => [u.id, localToday(u.timezone, now)]));
 
 	for (const vehicle of vehicleList) {
 		await recomputeTrackerStatuses(vehicle.id, vehicle.current_odometer);
@@ -274,17 +295,16 @@ export async function runWorkflowChecks(
 
 	for (const rule of rules) {
 		if (quietUsers.has(rule.user_id)) continue;
-		const scopedVehicles = rule.vehicle_id
-			? vehicleMap.has(rule.vehicle_id)
-				? [vehicleMap.get(rule.vehicle_id)!]
-				: []
-			: vehicleList.filter((v) => v.user_id === rule.user_id);
+		const scopedVehicles = vehicleList.filter(
+			(v) => v.user_id === rule.user_id && (!rule.vehicle_id || v.id === rule.vehicle_id)
+		);
 		const excludedVehicleIds = new Set(rule.excluded_vehicle_ids);
 		const ruleVehicles = scopedVehicles.filter((v) => !excludedVehicleIds.has(v.id));
 
 		for (const vehicle of ruleVehicles) {
 			evaluated++;
-			const results = await evalTrigger(rule.trigger, vehicle, rule.user_id);
+			const today = todayByUser.get(rule.user_id) ?? localToday('UTC', now);
+			const results = await evalTrigger(rule.trigger, vehicle, today);
 
 			for (const result of results) {
 				if (result.trackerId) {
@@ -292,7 +312,7 @@ export async function runWorkflowChecks(
 					if (notifiedBy[rule.id]) continue;
 				} else {
 					const firedAtMap = parseFiredAtMap(rule.last_triggered_at);
-					const key = cooldownKey(vehicle.id, result.documentId);
+					const key = cooldownKey(vehicle.id, result.cooldownTarget);
 					const lastFired = firedAtMap[key];
 					if (lastFired) {
 						const hoursSince = (Date.now() - new Date(lastFired).getTime()) / 3_600_000;
@@ -316,12 +336,19 @@ export async function runWorkflowChecks(
 							},
 							updated_at: new Date().toISOString()
 						})
-						.where(eq(active_trackers.id, result.trackerId));
+						.where(
+							and(
+								eq(active_trackers.id, result.trackerId),
+								eq(active_trackers.updated_at, result.trackerUpdatedAt!)
+							)
+						);
 				} else {
-					const now = new Date().toISOString();
-					const currentMap = parseFiredAtMap(rule.last_triggered_at);
-					const key = cooldownKey(vehicle.id, result.documentId);
-					const updatedJson = JSON.stringify({ ...currentMap, [key]: now });
+					const firedAt = new Date().toISOString();
+					const key = cooldownKey(vehicle.id, result.cooldownTarget);
+					const updatedJson = JSON.stringify({
+						...activeCooldowns(rule.last_triggered_at, getCooldownHours(rule.trigger)),
+						[key]: firedAt
+					});
 					rule.last_triggered_at = updatedJson;
 					await db
 						.update(workflow_rules)

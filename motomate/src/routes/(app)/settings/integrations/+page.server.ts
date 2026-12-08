@@ -36,6 +36,11 @@ export const load: PageServerLoad = async ({ locals }) => {
 	};
 };
 
+// The stored token is sent to the saved URL. A changed URL requires the token again.
+function storedTokenBlocked(current: Integrations, url: string): boolean {
+	return !!current.paperless?.token && current.paperless.url !== url;
+}
+
 export const actions: Actions = {
 	saveS3: async ({ request, locals }) => {
 		const data = await request.formData();
@@ -69,12 +74,14 @@ export const actions: Actions = {
 		const data = await request.formData();
 		const current = await currentIntegrations(locals.user!.id);
 		const token = String(data.get('token') ?? '').trim();
+		const url = String(data.get('url') ?? '').trim();
+		if (!token && storedTokenBlocked(current, url)) return fail(400, { error: 'tokenRequired' });
 
 		const raw: Integrations = {
 			...current,
 			paperless: {
 				enabled: data.get('enabled') === 'true',
-				url: String(data.get('url') ?? '').trim(),
+				url,
 				token: token ? encryptSecret(token) : (current.paperless?.token ?? ''),
 				include_reports: data.get('include_reports') === 'on',
 				last_sync_at: current.paperless?.last_sync_at ?? null
@@ -109,10 +116,11 @@ export const actions: Actions = {
 				});
 			} else {
 				const typed = String(data.get('token') ?? '').trim();
-				await paperlessTest({
-					url: String(data.get('url') ?? '').trim(),
-					token: typed || decryptSecret(current.paperless?.token)
-				});
+				const url = String(data.get('url') ?? '').trim();
+				if (!typed && storedTokenBlocked(current, url)) {
+					return fail(400, { testTarget: target, error: 'tokenRequired' });
+				}
+				await paperlessTest({ url, token: typed || decryptSecret(current.paperless?.token) });
 			}
 		} catch (e) {
 			return fail(400, {

@@ -1077,7 +1077,16 @@
 					"addressLabel": "E-mailadres voor meldingen",
 					"addressPlaceholder": "mijn@emailadres.nl",
 					"hint": "Mag een ander adres zijn dan waar je mee inlogt.",
-					"noSmtp": "SMTP is niet geconfigureerd op deze server."
+					"noSmtp": "SMTP is niet geconfigureerd op deze server.",
+					"pending": "{address} is niet bevestigd. Open de link in de bevestigingsmail om meldingen te ontvangen.",
+					"resend": "Link opnieuw versturen",
+					"confirmSent": "Bevestigingslink verstuurd naar {address}",
+					"confirmed": "E-mailadres bevestigd",
+					"confirmInvalid": "Bevestigingslink is ongeldig of verlopen. Verstuur een nieuwe link via de meldingsinstellingen.",
+					"confirmFailed": "Bevestigingsmail niet verstuurd. Probeer het later opnieuw.",
+					"unconfirmed": "Bevestig het adres voordat je een test verstuurt.",
+					"confirmSubject": "Bevestig je MotoMate-meldingsadres",
+					"confirmBody": "Open deze link om MotoMate-meldingen op dit adres te ontvangen:\n\n{{link}}\n\nDe link verloopt na 24 uur. Negeer deze e-mail als je dit niet hebt aangevraagd."
 				},
 				"webhook": {
 					"label": "Webhook",
@@ -1086,7 +1095,10 @@
 					"urlPlaceholder": "https://hooks.voorbeeld.nl/...",
 					"authLabel": "Autorisatie-header",
 					"authPlaceholder": "Bearer token123 (optioneel)",
-					"hint": "Stuurt een POST-request met de gebeurtenis, de titel, de tekst, de voertuignaam en de data."
+					"hint": "Stuurt een POST-request met de gebeurtenis, de titel, de tekst, de voertuignaam en de data.",
+					"authRequired": "Wijzig je de webhook-URL? Vul dan ook de autorisatieheader opnieuw in.",
+					"authTooLong": "Autorisatieheader is langer dan 500 tekens.",
+					"authRemove": "Opgeslagen header verwijderen"
 				},
 				"ha": {
 					"label": "Home Assistant",
@@ -1098,7 +1110,8 @@
 					"configLabel": "Automatisering voorbeeld",
 					"copy": "Kopiëren",
 					"invalidUrl": "URL moet eindigen op /api/webhook/<webhook_id>"
-				}
+				},
+				"invalid": "Kanaalinstellingen zijn ongeldig. Controleer de adressen en URL's."
 			},
 			"inbox": {
 				"title": "Recente meldingen"
@@ -1251,7 +1264,8 @@
 				"resendHint": "Gebruik dit nadat je je paperless-archief hebt geleegd: het negeert wat al verstuurd was."
 			},
 			"saved": "Instellingen opgeslagen",
-			"saveFailed": "Kon de instellingen niet opslaan"
+			"saveFailed": "Kon de instellingen niet opslaan",
+			"tokenRequired": "Wijzig je de Paperless-URL? Vul dan ook het API-token opnieuw in."
 		}
 	},
 	"units": {

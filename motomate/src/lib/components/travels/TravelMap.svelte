@@ -221,6 +221,16 @@
 					}
 				});
 
+				// leaflet-gpx binds waypoint name and desc as raw HTML. Replace the popup before it renders.
+				gpx.on('addpoint', (e: any) => {
+					if (e.point_type !== 'waypoint') return;
+					const text = (tag: string) => e.element.getElementsByTagName(tag)[0]?.textContent ?? '';
+					const box = document.createElement('div');
+					box.append(Object.assign(document.createElement('b'), { textContent: text('name') }));
+					if (text('desc')) box.append(document.createElement('br'), text('desc'));
+					e.point.bindPopup(box);
+				});
+
 				gpx.on('loaded', (e: any) => {
 					const layer = e.target;
 					gpxLayersByUrl.set(file.url, gpx);

@@ -1054,39 +1054,51 @@
 		"notifications": {
 			"title": "Notificações",
 			"markAllRead": "Marcar tudo como lido",
-			"empty": "No notifications yet.",
+			"empty": "Ainda não há notificações.",
 			"markRead": "Marcar como lido",
 			"channels": {
-				"title": "Notification channels",
-				"saveBtn": "Save channels",
-				"saved": "Saved",
-				"testBtn": "Send test",
-				"testSent": "Sent",
-				"testError": "Failed",
+				"title": "Canais de notificação",
+				"saveBtn": "Guardar canais",
+				"saved": "Guardado",
+				"testBtn": "Enviar teste",
+				"testSent": "Enviado",
+				"testError": "Falhou",
 				"push": {
-					"label": "Browser push",
+					"label": "Push do navegador",
 					"description": "Envia notificações push para este navegador quando uma regra é ativada.",
-					"subscribe": "Subscribe this browser",
-					"subscribed": "Subscribed",
-					"subError": "Subscription failed",
+					"subscribe": "Subscrever este navegador",
+					"subscribed": "Subscrito",
+					"subError": "A subscrição falhou",
 					"noVapid": "VAPID keys are not configured on this server."
 				},
 				"email": {
 					"label": "Email",
 					"description": "Envia uma notificação por e-mail para o endereço abaixo.",
-					"addressLabel": "Notification address",
+					"addressLabel": "Endereço de notificação",
 					"addressPlaceholder": "you@example.com",
 					"hint": "Pode ser diferente do e-mail com que inicias sessão.",
-					"noSmtp": "SMTP is not configured on this server."
+					"noSmtp": "SMTP is not configured on this server.",
+					"pending": "{address} não está confirmado. Abre o link do e-mail de confirmação para receber notificações.",
+					"resend": "Enviar link novamente",
+					"confirmSent": "Link de confirmação enviado para {address}",
+					"confirmed": "Endereço de e-mail confirmado",
+					"confirmInvalid": "O link de confirmação é inválido ou expirou. Envia um novo link nas definições de notificações.",
+					"confirmFailed": "E-mail de confirmação não enviado. Tenta novamente mais tarde.",
+					"unconfirmed": "Confirma o endereço antes de enviar um teste.",
+					"confirmSubject": "Confirma o teu endereço de notificações MotoMate",
+					"confirmBody": "Abre este link para receber notificações MotoMate neste endereço:\n\n{{link}}\n\nO link expira em 24 horas. Ignora este e-mail se não o pediste."
 				},
 				"webhook": {
 					"label": "Webhook",
 					"description": "Envia um payload JSON por POST para qualquer URL quando uma regra é ativada.",
 					"urlLabel": "Webhook URL",
 					"urlPlaceholder": "https://hooks.example.com/...",
-					"authLabel": "Authorization header",
-					"authPlaceholder": "Bearer token123 (optional)",
-					"hint": "Envia um pedido POST com o evento, o título, o corpo, o nome do veículo e os dados."
+					"authLabel": "Cabeçalho de autorização",
+					"authPlaceholder": "Bearer token123 (opcional)",
+					"hint": "Envia um pedido POST com o evento, o título, o corpo, o nome do veículo e os dados.",
+					"authRequired": "Alteraste o URL do webhook? Introduz também o cabeçalho de autorização novamente.",
+					"authTooLong": "O cabeçalho de autorização excede 500 caracteres.",
+					"authRemove": "Remover cabeçalho guardado"
 				},
 				"ha": {
 					"label": "Home Assistant",
@@ -1095,13 +1107,14 @@
 					"urlPlaceholder": "http://homeassistant.local:8123/api/webhook/motomate",
 					"hint": "Cola o URL do webhook do HA. Não é necessário token.",
 					"tip": "Dica: para um URL externo do Home Assistant, desative «Acessível apenas a partir da rede».",
-					"configLabel": "Automation example",
-					"copy": "Copy",
+					"configLabel": "Configuração da automação",
+					"copy": "Copiar",
 					"invalidUrl": "O URL tem de terminar em /api/webhook/<webhook_id>"
-				}
+				},
+				"invalid": "As definições do canal são inválidas. Verifica os endereços e os URL."
 			},
 			"inbox": {
-				"title": "Recent notifications"
+				"title": "Notificações recentes"
 			},
 			"seeMore": "Ver todas as {total} notificações",
 			"viewAll": "Ver todas as notificações",
@@ -1251,7 +1264,8 @@
 				"resendHint": "Usa isto depois de esvaziares o teu arquivo paperless: ignora o que já foi enviado."
 			},
 			"saved": "Definições guardadas",
-			"saveFailed": "Não foi possível guardar as definições"
+			"saveFailed": "Não foi possível guardar as definições",
+			"tokenRequired": "Alteraste o URL do Paperless? Introduz também o token da API novamente."
 		}
 	},
 	"units": {

@@ -1,5 +1,7 @@
+ARG NODE_VERSION=26.14.0
+
 # Build stage
-FROM node:24-alpine AS build
+FROM node:${NODE_VERSION}-alpine AS build
 
 ARG BUILD_VERSION
 ENV VITE_APP_VERSION=${BUILD_VERSION}
@@ -31,7 +33,7 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 # Runtime stage
-FROM node:24-alpine AS runtime
+FROM node:${NODE_VERSION}-alpine AS runtime
 
 WORKDIR /app
 
