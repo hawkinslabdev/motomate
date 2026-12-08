@@ -1075,7 +1075,16 @@
 					"addressLabel": "Indirizzo di notifica",
 					"addressPlaceholder": "mio@indirizzo-email.it",
 					"hint": "Separato dall'email di accesso al tuo account.",
-					"noSmtp": "L'SMTP non è configurato su questo server."
+					"noSmtp": "L'SMTP non è configurato su questo server.",
+					"pending": "{address} non è confermato. Apri il link nell email di conferma per ricevere le notifiche.",
+					"resend": "Invia di nuovo il link",
+					"confirmSent": "Link di conferma inviato a {address}",
+					"confirmed": "Indirizzo email confermato",
+					"confirmInvalid": "Il link di conferma non è valido o è scaduto. Invia un nuovo link dalle impostazioni delle notifiche.",
+					"confirmFailed": "Email di conferma non inviata. Riprova più tardi.",
+					"unconfirmed": "Conferma l indirizzo prima di inviare un test.",
+					"confirmSubject": "Conferma il tuo indirizzo per le notifiche MotoMate",
+					"confirmBody": "Apri questo link per ricevere le notifiche MotoMate a questo indirizzo:\n\n{{link}}\n\nIl link scade dopo 24 ore. Ignora questa email se non l hai richiesta."
 				},
 				"webhook": {
 					"label": "Webhook",
@@ -1084,7 +1093,10 @@
 					"urlPlaceholder": "https://hooks.example.com/...",
 					"authLabel": "Intestazione di autorizzazione (Authorization header)",
 					"authPlaceholder": "Bearer token123 (opzionale)",
-					"hint": "Invia una richiesta POST contenente evento, titolo, corpo, nome del veicolo e dati."
+					"hint": "Invia una richiesta POST contenente evento, titolo, corpo, nome del veicolo e dati.",
+					"authRequired": "Cambi l URL del webhook? Inserisci di nuovo anche l header di autorizzazione.",
+					"authTooLong": "L header di autorizzazione supera i 500 caratteri.",
+					"authRemove": "Rimuovi header salvato"
 				},
 				"ha": {
 					"label": "Home Assistant",
@@ -1096,7 +1108,8 @@
 					"configLabel": "Configurazione automazione",
 					"copy": "Copia",
 					"invalidUrl": "L'URL deve terminare con /api/webhook/<webhook_id>"
-				}
+				},
+				"invalid": "Le impostazioni del canale non sono valide. Controlla indirizzi e URL."
 			},
 			"inbox": {
 				"title": "Notifiche recenti"
@@ -1249,7 +1262,8 @@
 				"resendHint": "Usalo dopo aver svuotato il tuo archivio paperless: ignora cio che e gia stato inviato."
 			},
 			"saved": "Impostazioni salvate",
-			"saveFailed": "Impossibile salvare le impostazioni"
+			"saveFailed": "Impossibile salvare le impostazioni",
+			"tokenRequired": "Cambi l URL di Paperless? Inserisci di nuovo anche il token API."
 		}
 	},
 	"units": {

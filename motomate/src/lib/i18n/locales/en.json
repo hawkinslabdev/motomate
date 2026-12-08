@@ -1088,7 +1088,16 @@
 					"addressLabel": "Notification address",
 					"addressPlaceholder": "you@example.com",
 					"hint": "Separate from your account login email.",
-					"noSmtp": "SMTP is not configured on this server. Ask your administrator to set SMTP_HOST."
+					"noSmtp": "SMTP is not configured on this server. Ask your administrator to set SMTP_HOST.",
+					"pending": "{address} is not confirmed. Open the link in the confirmation email to receive notifications.",
+					"resend": "Send link again",
+					"confirmSent": "Confirmation link sent to {address}",
+					"confirmed": "Email address confirmed",
+					"confirmInvalid": "Confirmation link is invalid or expired. Send a new link from the notification settings.",
+					"confirmFailed": "Confirmation email not sent. Try again later.",
+					"unconfirmed": "Confirm the address before sending a test.",
+					"confirmSubject": "Confirm your MotoMate notification address",
+					"confirmBody": "Open this link to receive MotoMate notifications at this address:\n\n{{link}}\n\nThe link expires in 24 hours. Ignore this email if you did not request it."
 				},
 				"webhook": {
 					"label": "Webhook",
@@ -1097,7 +1106,10 @@
 					"urlPlaceholder": "https://hooks.example.com/...",
 					"authLabel": "Authorization header",
 					"authPlaceholder": "Bearer token123 (optional)",
-					"hint": "Sends a POST request with event, title, body, vehicle name, and data."
+					"hint": "Sends a POST request with event, title, body, vehicle name, and data.",
+					"authRequired": "Changing the webhook URL? Enter the authorization header again as well.",
+					"authTooLong": "Authorization header exceeds 500 characters.",
+					"authRemove": "Remove stored header"
 				},
 				"ha": {
 					"label": "Home Assistant",
@@ -1109,7 +1121,8 @@
 					"configLabel": "Automation config",
 					"copy": "Copy",
 					"invalidUrl": "URL must end with /api/webhook/<webhook_id>"
-				}
+				},
+				"invalid": "Channel settings are invalid. Check the addresses and URLs."
 			},
 			"inbox": {
 				"title": "Recent notifications"
@@ -1249,7 +1262,8 @@
 				"resendHint": "Use this after clearing your paperless archive: it ignores what was already sent."
 			},
 			"saved": "Settings saved",
-			"saveFailed": "Could not save the settings"
+			"saveFailed": "Could not save the settings",
+			"tokenRequired": "Changing the Paperless URL? Enter the API token again as well."
 		}
 	},
 	"layout": {
