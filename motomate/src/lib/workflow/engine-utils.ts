@@ -54,3 +54,40 @@ export function isQuietHour(timezone: string, now = new Date(), window = '22-8')
 export function cooldownKey(vehicleId: string, documentId?: string): string {
 	return documentId ? `${vehicleId}/${documentId}` : vehicleId;
 }
+
+// Midnight UTC of the calendar date in timezone; an invalid timezone falls back to UTC.
+export function localToday(timezone: string, now = new Date()): Date {
+	let date: string;
+	try {
+		date = new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(now);
+	} catch {
+		date = now.toISOString().slice(0, 10);
+	}
+	return new Date(`${date}T00:00:00Z`);
+}
+
+// Drops entries older than the cooldown.
+export function activeCooldowns(
+	raw: string | null,
+	cooldownHours: number,
+	now = Date.now()
+): Record<string, string> {
+	return Object.fromEntries(
+		Object.entries(parseFiredAtMap(raw)).filter(
+			([, at]) => (now - Date.parse(at)) / 3_600_000 < cooldownHours
+		)
+	);
+}
+
+export function isCalendarDay(today: Date, month: number, day: number): boolean {
+	return today.getUTCMonth() + 1 === month && today.getUTCDate() === day;
+}
+
+export function daysUntilDate(date: string, today: Date): number {
+	return Math.round((Date.parse(`${date.slice(0, 10)}T00:00:00Z`) - today.getTime()) / 86_400_000);
+}
+
+// A renewed document has a new expiry date and starts a new cooldown.
+export function documentCooldownTarget(documentId: string, expiresAt: string): string {
+	return `${documentId}:${expiresAt}`;
+}

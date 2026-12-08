@@ -11,6 +11,7 @@ vi.mock('#lib/db/index.js', async () => {
 	migrate(db, { migrationsFolder: 'drizzle' });
 	return { db, sqlite };
 });
+vi.mock('$app/env/private', () => new Proxy({ AUTH_SECRET: 'x'.repeat(32) }, { has: () => true }));
 
 import { eq } from 'drizzle-orm';
 import { db, sqlite } from '#lib/db/index.js';
