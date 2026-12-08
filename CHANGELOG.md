@@ -6,6 +6,7 @@
 - Added an Install app option to the account menu on Android, iPhone and iPad
 - Added Home Screen instructions to push notification settings on iPhone and iPad
 - Updated Node.js from v24 to v26.14.0 LTS
+- Updated DiceBear from v10 to v11 (#117)
 - Fix: require re-entering the Paperless API token when changing the Paperless URL
 - Fix: block webhooks, Home Assistant, Paperless, and S3 from reaching link-local and cloud metadata addresses
 - Fix: escape HTML in GPX waypoint names and descriptions on the travel map
