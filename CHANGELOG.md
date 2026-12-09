@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: scale PDF attachments to A4 in maintenance reports (#126)
+
 ## 0.7.1
 
 - Security: Bump various dependencies
