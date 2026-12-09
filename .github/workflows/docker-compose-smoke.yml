@@ -4,11 +4,6 @@ on:
   pull_request:
     branches:
       - main
-    paths:
-      - 'docker-compose.yml'
-      - 'motomate/Dockerfile'
-      - 'motomate/**'
-      - '.github/workflows/docker-compose-smoke.yml'
 
 jobs:
   compose-up:
