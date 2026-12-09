@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- Security: Bump various dependencies
+
 ## 0.7.0
 
 - Added Progressive Web App (PWA) support for home screen/desktop installation without offline mode (#115)
