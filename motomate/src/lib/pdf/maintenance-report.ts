@@ -1,5 +1,5 @@
 import PDFDocumentClass from 'pdfkit';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, degrees } from 'pdf-lib';
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { marked } from 'marked';
@@ -928,11 +928,38 @@ export async function buildMaintenanceReport(opts: MaintenanceReportOptions): Pr
 		const buf = docBuffers.get(id)!;
 		try {
 			const attachDoc = await PDFDocument.load(buf);
-			const pages = await mainDoc.copyPages(attachDoc, attachDoc.getPageIndices());
-			let insertAt = coverIdx + 1;
-			for (const page of pages) {
-				mainDoc.insertPage(insertAt++, page);
-			}
+			const srcPages = attachDoc.getPages().filter((p) => p.node.Contents());
+			const pages = await mainDoc.embedPages(
+				srcPages,
+				srcPages.map((p) => {
+					const c = p.getCropBox();
+					return { left: c.x, bottom: c.y, right: c.x + c.width, top: c.y + c.height };
+				})
+			);
+			const availH = H - 28 - 36;
+			pages.forEach((page, i) => {
+				const target =
+					i === 0 ? mainDoc.getPage(coverIdx) : mainDoc.insertPage(coverIdx + i, [W, H]);
+				const rot = ((srcPages[i].getRotation().angle % 360) + 360) % 360;
+				const sideways = rot === 90 || rot === 270;
+				const s = Math.min(
+					CW / (sideways ? page.height : page.width),
+					availH / (sideways ? page.width : page.height)
+				);
+				const w = page.width * s;
+				const h = page.height * s;
+				const dw = sideways ? h : w;
+				const dh = sideways ? w : h;
+				const bx = ML + (CW - dw) / 2;
+				const by = H - 36 - (availH - dh) / 2 - dh;
+				target.drawPage(page, {
+					x: bx + (rot >= 180 ? dw : 0),
+					y: by + (rot === 90 || rot === 180 ? dh : 0),
+					width: w,
+					height: h,
+					rotate: degrees(-rot)
+				});
+			});
 		} catch {
 			// Corrupted or encrypted PDF: stub page remains with header only
 		}
