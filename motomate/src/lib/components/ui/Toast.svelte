@@ -6,16 +6,46 @@
 <div class="toast-stack" aria-live="polite" aria-atomic="false">
 	{#each toasts.items as toast (toast.id)}
 		<div class="toast toast--{toast.type}" role="status">
-			<span class="toast-icon">
-				{toast.type === 'success' ? '✓' : toast.type === 'error' ? '✕' : 'ℹ'}
-			</span>
+			<svg
+				class="toast-icon"
+				width="16"
+				height="16"
+				viewBox="0 0 16 16"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				{#if toast.type === 'success'}
+					<path d="M3.5 8.5l3 3 6-7" />
+				{:else if toast.type === 'error'}
+					<circle cx="8" cy="8" r="6.25" />
+					<path d="M8 4.75v3.75M8 11.25v0" />
+				{:else}
+					<circle cx="8" cy="8" r="6.25" />
+					<path d="M8 7.25v4M8 4.75v0" />
+				{/if}
+			</svg>
 			<span class="toast-message">{toast.message}</span>
 			<button
 				onclick={() => toasts.remove(toast.id)}
 				aria-label={$_('layout.notifications.dismiss')}
 				class="toast-close"
 			>
-				✕
+				<svg
+					width="14"
+					height="14"
+					viewBox="0 0 16 16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M4 4l8 8M12 4l-8 8" />
+				</svg>
 			</button>
 		</div>
 	{/each}
@@ -45,37 +75,27 @@
 	}
 	.toast {
 		display: flex;
-		align-items: center;
-		gap: 0.625rem;
-		padding: 0.875rem 1rem;
+		align-items: flex-start;
+		gap: var(--space-3);
+		padding: var(--space-3) var(--space-4);
 		border-radius: 10px;
-		border: 1px solid;
+		border: 1px solid var(--border);
 		background: var(--bg);
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-		font-size: 0.9375rem;
-		font-weight: 500;
+		box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.18);
+		font-size: var(--text-sm);
+		line-height: var(--leading-snug);
 		color: var(--text);
-		animation: toast-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+		animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 		pointer-events: auto;
 	}
-	.toast--success {
-		background: color-mix(in srgb, var(--status-ok) 12%, var(--bg));
-		border-color: color-mix(in srgb, var(--status-ok) 40%, transparent);
-	}
 	.toast--error {
-		background: color-mix(in srgb, var(--status-overdue) 12%, var(--bg));
-		border-color: color-mix(in srgb, var(--status-overdue) 40%, transparent);
-	}
-	.toast--info {
-		background: color-mix(in srgb, var(--accent) 12%, var(--bg));
-		border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+		background: color-mix(in srgb, var(--status-overdue) 6%, var(--bg));
+		border-color: color-mix(in srgb, var(--status-overdue) 30%, var(--border));
 	}
 	.toast-icon {
 		flex-shrink: 0;
-		font-size: 1rem;
-	}
-	.toast--success .toast-icon {
-		color: var(--status-ok);
+		margin-top: 0.125rem;
+		color: var(--text-subtle);
 	}
 	.toast--error .toast-icon {
 		color: var(--status-overdue);
@@ -93,20 +113,21 @@
 		cursor: pointer;
 		color: var(--text-subtle);
 		padding: 0.25rem;
-		font-size: 0.75rem;
-		line-height: 1;
+		margin: -0.125rem -0.25rem 0 0;
+		display: flex;
 		border-radius: 4px;
 	}
 	.toast-close:hover {
 		background: var(--bg-muted);
+		color: var(--text);
 	}
 	@keyframes toast-in {
 		from {
-			transform: translateX(1.5rem) scale(0.95);
+			transform: translateX(0.75rem);
 			opacity: 0;
 		}
 		to {
-			transform: translateX(0) scale(1);
+			transform: none;
 			opacity: 1;
 		}
 	}
@@ -117,11 +138,11 @@
 		}
 		@keyframes toast-in-mobile {
 			from {
-				transform: translateY(1rem) scale(0.95);
+				transform: translateY(0.5rem);
 				opacity: 0;
 			}
 			to {
-				transform: translateY(0) scale(1);
+				transform: none;
 				opacity: 1;
 			}
 		}
