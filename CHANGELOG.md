@@ -3,6 +3,8 @@
 ## 0.7.1
 
 - Fix: scale PDF attachments to A4 in maintenance reports (#126)
+- Fix: show an error ID on the error page and log unexpected errors (#124)
+- Fix: replace iOS-native emoji icons in notifications, including the iPhone install prompt
 - Security: Bump various dependencies
 
 ## 0.7.0
