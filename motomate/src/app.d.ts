@@ -12,6 +12,7 @@ declare global {
 		interface Error {
 			message: string;
 			code?: string;
+			errorId?: string;
 		}
 	}
 }

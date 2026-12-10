@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import { stringify } from 'devalue';
 import { locales } from '#lib/i18n/locales.js';
 import { installConsoleFormat } from '../console-format.js';
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { lucia } from '#lib/auth/index.js';
 import { AUTH_SECRET } from '$app/env/private';
 import { PUBLIC_APP_URL, PUBLIC_DEMO_ENABLED } from '$app/env/public';
@@ -350,4 +350,14 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	return response;
+};
+
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+	if (kind !== 'unknown') return;
+	const errorId = crypto.randomUUID().slice(0, 8);
+	console.error(
+		`[MotoMate] Error ${errorId} on ${event.request.method} ${event.route.id ?? event.url.pathname} (500)`,
+		error instanceof Error ? (error.stack ?? error.message) : error
+	);
+	return { errorId };
 };

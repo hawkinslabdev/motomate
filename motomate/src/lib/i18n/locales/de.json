@@ -42,7 +42,8 @@
 		"notFoundBody": "Diese Seite existiert nicht oder wurde verschoben.",
 		"genericTitle": "Etwas ist schiefgelaufen",
 		"genericBody": "Deine Anfrage konnte nicht verarbeitet werden. Versuche es später noch einmal.",
-		"action": "Zurück zu MotoMate"
+		"action": "Zurück zu MotoMate",
+		"errorId": "Fehler-ID:"
 	},
 	"auth": {
 		"tagline": "Erfasst Wartung, Kosten und Dokumente für deine Fahrzeuge.",

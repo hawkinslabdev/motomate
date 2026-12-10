@@ -42,7 +42,8 @@
 		"notFoundBody": "Deze pagina bestaat niet of is verplaatst.",
 		"genericTitle": "Er is iets misgegaan",
 		"genericBody": "Je verzoek kon niet worden verwerkt. Probeer het later opnieuw.",
-		"action": "Terug naar MotoMate"
+		"action": "Terug naar MotoMate",
+		"errorId": "Fout-ID:"
 	},
 	"auth": {
 		"tagline": "Houdt onderhoud, kosten en documenten bij voor je voertuigen.",

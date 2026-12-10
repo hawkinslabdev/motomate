@@ -42,7 +42,8 @@
 		"notFoundBody": "Cette page n’existe pas ou a été déplacée.",
 		"genericTitle": "Une erreur s’est produite",
 		"genericBody": "Votre demande n’a pas pu être traitée. Réessayez plus tard.",
-		"action": "Retour à MotoMate"
+		"action": "Retour à MotoMate",
+		"errorId": "ID de l’erreur :"
 	},
 	"auth": {
 		"tagline": "Enregistre l’entretien, les dépenses et les documents de vos véhicules.",

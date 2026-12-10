@@ -42,7 +42,8 @@
 		"notFoundBody": "Această pagină nu există sau a fost mutată.",
 		"genericTitle": "Ceva nu a mers bine",
 		"genericBody": "Cererea ta nu a putut fi procesată. Încearcă din nou mai târziu.",
-		"action": "Înapoi la MotoMate"
+		"action": "Înapoi la MotoMate",
+		"errorId": "ID eroare:"
 	},
 	"auth": {
 		"tagline": "Înregistrează service-ul, costurile și documentele vehiculelor tale.",

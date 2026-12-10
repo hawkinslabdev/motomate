@@ -42,7 +42,8 @@
 		"notFoundBody": "Esta página não existe ou foi movida.",
 		"genericTitle": "Algo correu mal",
 		"genericBody": "Não foi possível processar o teu pedido. Tenta novamente mais tarde.",
-		"action": "Voltar ao MotoMate"
+		"action": "Voltar ao MotoMate",
+		"errorId": "ID do erro:"
 	},
 	"auth": {
 		"tagline": "Regista manutenção, despesas e documentos dos teus veículos.",

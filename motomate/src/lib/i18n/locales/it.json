@@ -42,7 +42,8 @@
 		"notFoundBody": "Questa pagina non esiste o è stata spostata.",
 		"genericTitle": "Qualcosa è andato storto",
 		"genericBody": "Non è stato possibile elaborare la richiesta. Riprova più tardi.",
-		"action": "Torna a MotoMate"
+		"action": "Torna a MotoMate",
+		"errorId": "ID errore:"
 	},
 	"auth": {
 		"tagline": "Registra manutenzione, spese e documenti dei tuoi veicoli.",
