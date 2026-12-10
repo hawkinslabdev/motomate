@@ -3,7 +3,9 @@
 	import { _ } from '#lib/i18n/index.js';
 	import AuthShell from '#lib/components/auth/AuthShell.svelte';
 
-	const notFound = $derived(page.status === 404);
+	const status = $derived(page.error?.status ?? page.status);
+	const notFound = $derived(status === 404);
+	const errorId = $derived(page.error?.errorId);
 </script>
 
 <svelte:head>
@@ -13,13 +15,18 @@
 </svelte:head>
 
 <AuthShell>
-	<p class="error-status">{page.status}</p>
+	<p class="error-status">{status}</p>
 	<h1 class="page-title">
 		{notFound ? $_('errorPage.notFoundTitle') : $_('errorPage.genericTitle')}
 	</h1>
 	<p class="page-subtitle">
 		{notFound ? $_('errorPage.notFoundBody') : $_('errorPage.genericBody')}
 	</p>
+	{#if errorId}
+		<p class="error-id">
+			{$_('errorPage.errorId')} <code>{errorId}</code>
+		</p>
+	{/if}
 	<a href="/" class="btn-primary">{$_('errorPage.action')}</a>
 </AuthShell>
 
@@ -45,6 +52,20 @@
 		font-size: var(--text-sm);
 		line-height: var(--leading-base);
 		color: var(--text-muted);
+	}
+	.page-subtitle:has(+ .error-id) {
+		margin-bottom: var(--space-3);
+	}
+	.error-id {
+		margin: 0 0 var(--space-5);
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+	.error-id code {
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+		color: var(--text);
+		user-select: all;
 	}
 	.btn-primary {
 		display: inline-flex;

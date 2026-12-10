@@ -42,7 +42,8 @@
 		"notFoundBody": "This page does not exist or has moved.",
 		"genericTitle": "Something went wrong",
 		"genericBody": "Your request could not be processed. Try again later.",
-		"action": "Back to MotoMate"
+		"action": "Back to MotoMate",
+		"errorId": "Error ID:"
 	},
 	"auth": {
 		"tagline": "Logs service, costs and documents for your vehicles.",
