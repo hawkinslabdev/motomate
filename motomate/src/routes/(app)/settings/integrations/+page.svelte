@@ -262,13 +262,16 @@
 				/>
 				<p class="channel-hint">{$_('settings.integrations.paperless.tokenHint')}</p>
 
-				<label
-					class="checkbox-row"
-					data-tooltip={$_('settings.integrations.paperless.includeReportsHint')}
-				>
-					<input type="checkbox" name="include_reports" bind:checked={paperlessReports} />
+				<label class="checkbox-row">
+					<Toggle
+						small
+						bind:checked={paperlessReports}
+						label={$_('settings.integrations.paperless.includeReportsLabel')}
+					/>
 					<span>{$_('settings.integrations.paperless.includeReportsLabel')}</span>
+					{#if paperlessReports}<input type="hidden" name="include_reports" value="on" />{/if}
 				</label>
+				<p class="channel-hint">{$_('settings.integrations.paperless.includeReportsHint')}</p>
 
 				<div class="action-row">
 					<button

@@ -1207,16 +1207,16 @@
 				"description": "AI clients read and log vehicle data with an API key.",
 				"enable": "Enable MCP",
 				"allowDelete": "Allow deletes",
-				"allowDeleteDesc": "AI clients can delete service logs, readings, notes and expenses. This is permanent.",
+				"allowDeleteDesc": "AI clients can delete service logs, readings, notes and expenses. Deleted entries cannot be restored.",
 				"endpoint": "Endpoint",
 				"config": "Client config",
-				"guideLink": "Agent guide",
-				"note": "Read-only keys get read tools.",
+				"guideLink": "View instructions for LLMs",
+				"note": "Keys with read access cannot change data.",
 				"keyAccess": "MCP access",
 				"keyBadge": "MCP",
 				"keyOn": "Enable MCP",
 				"keyOff": "Disable MCP",
-				"oidcNote": "Clients with OAuth support also sign in with {provider}, without an API key."
+				"oidcNote": "Clients with OAuth support sign in with {provider}."
 			}
 		},
 		"integrations": {
@@ -1244,8 +1244,8 @@
 				"urlLabel": "Server URL",
 				"tokenLabel": "API token",
 				"tokenHint": "Create one in paperless-ngx under Settings, then API tokens.",
-				"includeReportsLabel": "Also archive maintenance reports",
-				"includeReportsHint": "Reports MotoMate generated are skipped by default because you can regenerate them. Turn this on to keep them in paperless too."
+				"includeReportsLabel": "Archive maintenance reports",
+				"includeReportsHint": "Sends maintenance reports created by MotoMate to paperless. Off by default."
 			},
 			"sync": {
 				"title": "Sync all",

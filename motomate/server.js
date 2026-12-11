@@ -115,7 +115,7 @@ console.log(`[motomate] Listening on http://localhost:${port}`);
 
 const server = app.listen(port);
 
-// Node as PID 1 ignores SIGTERM without a handler, so `docker stop` would wait and kill
+// Node as PID 1 ignores SIGTERM without a handler.
 for (const signal of ['SIGTERM', 'SIGINT']) {
 	process.on(signal, () => {
 		console.log(`[motomate] ${signal} received, shutting down`);

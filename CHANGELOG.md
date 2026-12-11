@@ -2,7 +2,9 @@
 
 ## 0.8.0
 
-- Added: MCP server at `/api/mcp` for AI clients, which can be enabled per account (and disabled per instance)
+- Added: MCP server for AI clients at `/api/mcp`, enabled per account in Settings, Developer (`MCP_ENABLED=false` disables it per instance)
+- Added: MCP sign-in with the single sign-on provider (`MCP_OIDC=true`)
+- Added: API v1 endpoints for service logs, odometer readings, expenses, notes and documents accept the `from`, `to` and `q` filters
 - Added: due soon warning and session length preferences in Settings, Preferences (#12, #39)
 - Added: insurance as a document type and spending category (#58)
 - Added: swipe down to close sheets on phones (#97)
@@ -10,10 +12,12 @@
 - Minor: onboarding has two steps, a Skip for now option and an optional last oil change
 - Minor: due and overdue tasks show a coloured label next to their name
 - Minor: refreshed dark mode, tooltips, dropdowns, mobile tabs, login on phones and spending totals
+- Minor: MCP access on new API keys and archiving maintenance reports in paperless use switches
+- Minor: error messages close after 10 seconds
 - Fix: onboarding shows save errors and creates tasks with the displayed intervals
 - Fix: note document links display correctly on tablets, and the log form scrolls into view on phones
 - Fix: map tiles load without a referrer warning in Firefox
-- Fix: the container stops on SIGTERM without waiting for a forced kill
+- Fix: the container exits on SIGTERM
 
 ## 0.7.1
 

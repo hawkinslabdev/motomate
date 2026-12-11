@@ -34,6 +34,7 @@
 	} = $props();
 
 	let creating = $state(false);
+	let keyMcp = $state(true);
 	let newToken = $state<string | null>(null);
 	let copied = $state(false);
 	let copiedMcp = $state<'url' | 'config' | null>(null);
@@ -47,6 +48,7 @@
 		if (form?.newToken) {
 			newToken = form.newToken;
 			copied = false;
+			keyMcp = true;
 		}
 		if (form?.revoked || form?.rotated || form?.deleted || form?.restored) {
 			confirmingRevoke = null;
@@ -268,8 +270,9 @@
 			</div>
 			{#if data.mcpAvailable}
 				<label class="check">
-					<input type="checkbox" name="mcp" checked />
+					<Toggle small bind:checked={keyMcp} label={$_('settings.developer.mcp.keyAccess')} />
 					<span>{$_('settings.developer.mcp.keyAccess')}</span>
+					{#if keyMcp}<input type="hidden" name="mcp" value="on" />{/if}
 				</label>
 			{/if}
 			<div class="form-actions">

@@ -1210,13 +1210,13 @@
 				"allowDeleteDesc": "Clienții AI pot șterge service-uri, citiri, notițe și cheltuieli. Acțiunea este definitivă.",
 				"endpoint": "Endpoint",
 				"config": "Configurare client",
-				"guideLink": "Ghid pentru agenți",
-				"note": "Cheile de citire primesc instrumente de citire.",
+				"guideLink": "Vezi instrucțiunile pentru LLM-uri",
+				"note": "Cheile doar pentru citire nu pot modifica datele.",
 				"keyAccess": "Acces MCP",
 				"keyBadge": "MCP",
 				"keyOn": "Activează MCP",
 				"keyOff": "Dezactivează MCP",
-				"oidcNote": "Clienții cu suport OAuth se pot conecta și cu {provider}, fără cheie API."
+				"oidcNote": "Clienții cu suport OAuth se conectează cu {provider}."
 			}
 		},
 		"integrations": {
@@ -1244,8 +1244,8 @@
 				"urlLabel": "URL server",
 				"tokenLabel": "Token API",
 				"tokenHint": "Creeaza unul in paperless-ngx la Setari, apoi Token-uri API.",
-				"includeReportsLabel": "Arhiveaza si rapoartele de intretinere",
-				"includeReportsHint": "Rapoartele generate de MotoMate sunt omise implicit pentru ca le poti regenera. Activeaza aceasta optiune ca sa le pastrezi si in paperless."
+				"includeReportsLabel": "Arhivează rapoartele de întreținere",
+				"includeReportsHint": "Trimite în paperless rapoartele de întreținere create de MotoMate. Dezactivat implicit."
 			},
 			"sync": {
 				"title": "Sincronizeaza tot",
