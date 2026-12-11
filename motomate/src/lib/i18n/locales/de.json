@@ -1201,6 +1201,22 @@
 				"description": "Alle verfügbaren Endpunkte erkunden und testen.",
 				"link": "Dokumentation aufrufen",
 				"specLink": "JSON anzeigen"
+			},
+			"mcp": {
+				"title": "MCP-Server",
+				"description": "KI-Clients lesen und erfassen Fahrzeugdaten mit einem API-Schlüssel.",
+				"enable": "MCP aktivieren",
+				"allowDelete": "Löschen erlauben",
+				"allowDeleteDesc": "KI-Clients können Serviceeinträge, Stände, Notizen und Ausgaben löschen. Das ist endgültig.",
+				"endpoint": "Endpunkt",
+				"config": "Client-Konfiguration",
+				"guideLink": "Agent-Anleitung",
+				"note": "Leseschlüssel erhalten Lese-Tools.",
+				"keyAccess": "MCP-Zugriff",
+				"keyBadge": "MCP",
+				"keyOn": "MCP aktivieren",
+				"keyOff": "MCP deaktivieren",
+				"oidcNote": "Clients mit OAuth-Unterstützung melden sich auch mit {provider} an, ohne API-Schlüssel."
 			}
 		},
 		"integrations": {

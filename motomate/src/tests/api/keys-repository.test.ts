@@ -25,7 +25,8 @@ import {
 	findUserByApiKey,
 	restoreApiKey,
 	deleteApiKey,
-	updateKeyLastUsed
+	updateKeyLastUsed,
+	setApiKeyMcp
 } from '#lib/db/repositories/api-keys.js';
 
 const UID = 'u_api_test';
@@ -53,6 +54,7 @@ beforeAll(() => {
       key_hash text NOT NULL,
       key_prefix text NOT NULL,
       scope text DEFAULT 'read_write' NOT NULL,
+      mcp integer DEFAULT true NOT NULL,
       expires_at text,
       expires_duration_days integer,
       last_used_at text,
@@ -224,6 +226,28 @@ describe('rotateApiKey()', () => {
 
 	it('returns null for non-existent key', async () => {
 		expect(await rotateApiKey(UID, 'nonexistent')).toBeNull();
+	});
+});
+
+describe('setApiKeyMcp()', () => {
+	it('defaults MCP access to on and keeps the flag on rotate', async () => {
+		const { record, plaintext } = await createApiKey(UID, 'mcp-key', 'read');
+		expect(record.mcp).toBe(true);
+		expect((await findUserByApiKey(plaintext))!.mcp).toBe(true);
+		expect(await setApiKeyMcp(UID, record.id, false)).toBe(true);
+		expect((await findUserByApiKey(plaintext))!.mcp).toBe(false);
+		const rotated = await rotateApiKey(UID, record.id);
+		expect(rotated!.record.mcp).toBe(false);
+	});
+
+	it('stores MCP access off when created without it', async () => {
+		const { record } = await createApiKey(UID, 'no-mcp', 'read', undefined, false);
+		expect(record.mcp).toBe(false);
+	});
+
+	it('returns false for wrong owner', async () => {
+		const { record } = await createApiKey(UID, 'mcp-owner', 'read');
+		expect(await setApiKeyMcp('u_other', record.id, false)).toBe(false);
 	});
 });
 

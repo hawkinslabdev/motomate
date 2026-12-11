@@ -12,6 +12,9 @@ import { findUserByApiKey, updateKeyLastUsed } from '#lib/db/repositories/api-ke
 import { redactCredentials } from '#lib/server/secrets.js';
 import { rateLimit } from '#lib/auth/rate-limit.js';
 import { getVehicleById } from '#lib/db/repositories/vehicles.js';
+import { getUserByOidcSub } from '#lib/db/repositories/users.js';
+import { mcpEnabled, mcpOidcEnabled, mcpUnauthorized, publicOrigin } from '#lib/mcp/config.js';
+import { verifyAccessToken } from '#lib/mcp/oidc.js';
 
 installConsoleFormat();
 
@@ -27,7 +30,8 @@ const RATE_LIMITS: Record<string, { max: number; windowMs: number }> = {
 	'/api/export': { max: 5, windowMs: 15 * 60_000 },
 	'/api/v1/me/download': { max: 20, windowMs: 15 * 60_000 },
 	'/api/push/subscribe': { max: 20, windowMs: 15 * 60_000 },
-	'/api/notifications/test': { max: 5, windowMs: 15 * 60_000 }
+	'/api/notifications/test': { max: 5, windowMs: 15 * 60_000 },
+	'/api/mcp': { max: 600, windowMs: 60_000 }
 };
 
 function checkRateLimit(pathname: string, userId: string): Response | null {
@@ -146,7 +150,36 @@ function buildCorsHeaders(requestOrigin: string | null): Record<string, string> 
 	return headers;
 }
 
-const PUBLIC_ROUTES = ['/(app)/auth/logout', '/api/altcha', '/api/download/[token]', '/api/spec'];
+// OIDC access tokens reach /api/mcp and the v1 calls the MCP route makes in-process.
+function acceptsOidcToken(event: Parameters<Handle>[0]['event']): boolean {
+	const { pathname } = event.url;
+	if (pathname !== '/api/mcp' && !(event.isSubRequest && pathname.startsWith('/api/v1/'))) {
+		return false;
+	}
+	return mcpOidcEnabled();
+}
+
+async function findUserByOidcToken(token: string, url: URL) {
+	const sub = await verifyAccessToken(token, `${publicOrigin(url, PUBLIC_APP_URL)}/api/mcp`).catch(
+		(e) => {
+			console.warn('[mcp] OIDC token check failed', e);
+			return null;
+		}
+	);
+	const user = sub ? await getUserByOidcSub(sub) : undefined;
+	if (!user) return null;
+	return { user, keyId: `oidc:${user.id}`, scope: 'read_write' as const, mcp: true };
+}
+
+const PUBLIC_ROUTES = [
+	'/(app)/auth/logout',
+	'/api/altcha',
+	'/api/download/[token]',
+	'/api/spec',
+	'/llms.txt',
+	'/llms-full.txt',
+	'/.well-known/oauth-protected-resource/[...rest]'
+];
 
 function isPublicRoute(routeId: string | null): boolean {
 	return (
@@ -192,13 +225,29 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	// keys skip csrf
 	const authHeader = event.request.headers.get('authorization');
+	const bearer = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+	if (
+		event.url.pathname === '/api/mcp' &&
+		mcpEnabled() &&
+		!bearer?.startsWith('mm_') &&
+		!(bearer && mcpOidcEnabled())
+	) {
+		return mcpUnauthorized(publicOrigin(event.url, PUBLIC_APP_URL));
+	}
 	if (authHeader?.startsWith('Bearer ') && event.url.pathname.startsWith('/api/')) {
 		const token = authHeader.slice(7).trim();
-		if (token.startsWith('mm_')) {
-			const result = await findUserByApiKey(token);
+		const isApiKey = token.startsWith('mm_');
+		if (isApiKey || acceptsOidcToken(event)) {
+			const result = isApiKey
+				? await findUserByApiKey(token)
+				: await findUserByOidcToken(token, event.url);
 			if (result) {
-				// read keys never mutate
-				if (result.scope === 'read' && !SAFE_METHODS.has(event.request.method)) {
+				// read keys never mutate; MCP POSTs are JSON-RPC and gate tools by scope
+				if (
+					result.scope === 'read' &&
+					!SAFE_METHODS.has(event.request.method) &&
+					event.url.pathname !== '/api/mcp'
+				) {
 					return Response.json(
 						{ error: 'Forbidden: read-only key', code: 'FORBIDDEN' },
 						{ status: 403, headers: { 'Access-Control-Allow-Origin': '*' } }
@@ -208,7 +257,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 				event.locals.isApiKeyAuth = true;
 				event.locals.apiKeyId = result.keyId;
 				event.locals.apiKeyScope = result.scope;
-				await updateKeyLastUsed(result.keyId).catch(() => {});
+				event.locals.apiKeyMcp = result.mcp;
+				if (isApiKey) await updateKeyLastUsed(result.keyId).catch(() => {});
 			}
 			// skiip Lucia session validation entirely when Bearer header is present
 			event.locals.session = null;

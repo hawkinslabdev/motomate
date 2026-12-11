@@ -26,6 +26,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@modelcontextprotocol/client": "2.5.0",
 		"@playwright/test": "^1.65.1",
 		"@scalar/api-reference": "^1.80.0",
 		"@sveltejs/adapter-node": "^6.0.3",
@@ -60,6 +61,7 @@
 		"@fontsource/inter": "^5.3.0",
 		"@fontsource/jetbrains-mono": "^5.3.0",
 		"@lucia-auth/adapter-drizzle": "^1.1.0",
+		"@modelcontextprotocol/server": "2.5.0",
 		"@node-rs/argon2": "^2.2.2",
 		"@tiptap/core": "^3.32.1",
 		"@tiptap/extension-link": "^3.32.1",

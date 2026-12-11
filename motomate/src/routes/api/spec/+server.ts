@@ -4,6 +4,29 @@ import { UPCOMING_DAYS, UPCOMING_DISTANCE, UPCOMING_HOURS } from '#lib/api/atten
 
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
+const SEARCH_PARAM = {
+	name: 'q',
+	in: 'query',
+	schema: { type: 'string', maxLength: 200 },
+	description: 'Case-insensitive text search.'
+};
+
+const FILTER_PARAMS = [
+	{
+		name: 'from',
+		in: 'query',
+		schema: { type: 'string', format: 'date' },
+		description: 'Earliest date, YYYY-MM-DD, inclusive.'
+	},
+	{
+		name: 'to',
+		in: 'query',
+		schema: { type: 'string', format: 'date' },
+		description: 'Latest date, YYYY-MM-DD, inclusive.'
+	},
+	SEARCH_PARAM
+];
+
 const spec = {
 	openapi: '3.2.0',
 	info: {
@@ -288,7 +311,8 @@ const spec = {
 						schema: { type: 'integer', default: 50, maximum: 200 },
 						description: 'Max records to return.'
 					},
-					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } }
+					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } },
+					...FILTER_PARAMS
 				],
 				responses: {
 					'200': {
@@ -420,7 +444,8 @@ const spec = {
 				parameters: [
 					{ name: 'id', in: 'path', required: true, schema: { type: 'string' } },
 					{ name: 'limit', in: 'query', schema: { type: 'integer', default: 50, maximum: 200 } },
-					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } }
+					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } },
+					...FILTER_PARAMS
 				],
 				responses: {
 					'200': {
@@ -526,7 +551,8 @@ const spec = {
 				parameters: [
 					{ name: 'id', in: 'path', required: true, schema: { type: 'string' } },
 					{ name: 'limit', in: 'query', schema: { type: 'integer', default: 50, maximum: 200 } },
-					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } }
+					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } },
+					...FILTER_PARAMS
 				],
 				responses: {
 					'200': {
@@ -764,7 +790,8 @@ const spec = {
 						schema: { type: 'string', enum: DOC_TYPES }
 					},
 					{ name: 'limit', in: 'query', schema: { type: 'integer', default: 50, maximum: 200 } },
-					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } }
+					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } },
+					SEARCH_PARAM
 				],
 				responses: {
 					'200': {
@@ -814,7 +841,8 @@ const spec = {
 				parameters: [
 					{ name: 'id', in: 'path', required: true, schema: { type: 'string' } },
 					{ name: 'limit', in: 'query', schema: { type: 'integer', default: 50, maximum: 200 } },
-					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } }
+					{ name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } },
+					...FILTER_PARAMS
 				],
 				responses: {
 					'200': {

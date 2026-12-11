@@ -38,6 +38,36 @@ export function parsePage(url: URL): { limit: number; offset: number } {
 	};
 }
 
+export type ListFilter = { from?: string; to?: string; q?: string };
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function parseFilter(url: URL): ListFilter | Response {
+	const from = url.searchParams.get('from') || undefined;
+	const to = url.searchParams.get('to') || undefined;
+	if ((from && !ISO_DATE.test(from)) || (to && !ISO_DATE.test(to))) {
+		return apiError('from and to must be YYYY-MM-DD', 'VALIDATION_ERROR', 400);
+	}
+	const q = url.searchParams.get('q')?.trim().toLowerCase().slice(0, 200) || undefined;
+	return { from, to, q };
+}
+
+export function applyFilter<T>(
+	items: T[],
+	filter: ListFilter,
+	date: (item: T) => string | null | undefined,
+	text: (item: T) => (string | null | undefined)[]
+): T[] {
+	const { from, to, q } = filter;
+	if (!from && !to && !q) return items;
+	return items.filter((item) => {
+		const d = date(item)?.slice(0, 10) ?? '';
+		if (from && d < from) return false;
+		if (to && d > to) return false;
+		return !q || text(item).some((t) => t?.toLowerCase().includes(q));
+	});
+}
+
 export function userCurrency(user: User): string {
 	return user.settings?.currency ?? 'EUR';
 }

@@ -1201,6 +1201,22 @@
 				"description": "Explorează și testează toate endpoint-urile disponibile.",
 				"link": "Vezi documentația",
 				"specLink": "Vezi JSON"
+			},
+			"mcp": {
+				"title": "Server MCP",
+				"description": "Clienții AI citesc și înregistrează datele vehiculelor cu o cheie API.",
+				"enable": "Activează MCP",
+				"allowDelete": "Permite ștergerea",
+				"allowDeleteDesc": "Clienții AI pot șterge service-uri, citiri, notițe și cheltuieli. Acțiunea este definitivă.",
+				"endpoint": "Endpoint",
+				"config": "Configurare client",
+				"guideLink": "Ghid pentru agenți",
+				"note": "Cheile de citire primesc instrumente de citire.",
+				"keyAccess": "Acces MCP",
+				"keyBadge": "MCP",
+				"keyOn": "Activează MCP",
+				"keyOff": "Dezactivează MCP",
+				"oidcNote": "Clienții cu suport OAuth se pot conecta și cu {provider}, fără cheie API."
 			}
 		},
 		"integrations": {

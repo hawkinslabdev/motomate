@@ -1201,6 +1201,22 @@
 				"description": "Explorez et testez tous les points d accès.",
 				"link": "Voir la documentation",
 				"specLink": "Voir le JSON"
+			},
+			"mcp": {
+				"title": "Serveur MCP",
+				"description": "Les clients IA lisent et enregistrent les données des véhicules avec une clé API.",
+				"enable": "Activer MCP",
+				"allowDelete": "Autoriser les suppressions",
+				"allowDeleteDesc": "Les clients IA peuvent supprimer entretiens, relevés, notes et dépenses. C'est définitif.",
+				"endpoint": "Point de terminaison",
+				"config": "Configuration client",
+				"guideLink": "Guide pour agents",
+				"note": "Les clés en lecture obtiennent les outils de lecture.",
+				"keyAccess": "Accès MCP",
+				"keyBadge": "MCP",
+				"keyOn": "Activer MCP",
+				"keyOff": "Désactiver MCP",
+				"oidcNote": "Les clients compatibles OAuth peuvent aussi se connecter avec {provider}, sans clé API."
 			}
 		},
 		"integrations": {

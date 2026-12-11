@@ -85,6 +85,13 @@
 			"when": 1794916765925,
 			"tag": "0011_backfill_odometer_baseline",
 			"breakpoints": true
+		},
+		{
+			"idx": 12,
+			"version": "6",
+			"when": 1797009944438,
+			"tag": "0012_low_jack_power",
+			"breakpoints": true
 		}
 	]
 }

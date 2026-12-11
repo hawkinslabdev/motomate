@@ -1,7 +1,15 @@
 import type { RequestHandler } from '@sveltejs/kit';
 import { getNotesByVehicle, createNote } from '#lib/db/repositories/notes.js';
 import { apiError, ok, list } from '#lib/api/response.js';
-import { requireAuth, requireWrite, guardVehicle, parseBody, parsePage } from '#lib/api/guards.js';
+import {
+	requireAuth,
+	requireWrite,
+	guardVehicle,
+	parseBody,
+	parsePage,
+	parseFilter,
+	applyFilter
+} from '#lib/api/guards.js';
 import { z } from 'zod';
 
 const CreateNoteSchema = z.object({
@@ -18,7 +26,14 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	if (vehicle instanceof Response) return vehicle;
 
 	const { limit, offset } = parsePage(url);
-	const notes = await getNotesByVehicle(params.id!, locals.user!.id);
+	const filter = parseFilter(url);
+	if (filter instanceof Response) return filter;
+	const notes = applyFilter(
+		await getNotesByVehicle(params.id!, locals.user!.id),
+		filter,
+		(n) => n.created_at,
+		(n) => [n.title, n.content]
+	);
 
 	return list(notes.slice(offset, offset + limit), notes.length);
 };

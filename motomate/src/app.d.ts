@@ -8,6 +8,7 @@ declare global {
 			isApiKeyAuth?: boolean;
 			apiKeyId?: string;
 			apiKeyScope?: import('#lib/db/schema.js').ApiKeyScope;
+			apiKeyMcp?: boolean;
 		}
 		interface Error {
 			message: string;

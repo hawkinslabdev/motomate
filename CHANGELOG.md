@@ -2,6 +2,7 @@
 
 ## 0.8.0
 
+- Added: MCP server at `/api/mcp` for AI clients, which can be enabled per account (and disabled per instance)
 - Added: due soon warning and session length preferences in Settings, Preferences (#12, #39)
 - Added: insurance as a document type and spending category (#58)
 - Added: swipe down to close sheets on phones (#97)
