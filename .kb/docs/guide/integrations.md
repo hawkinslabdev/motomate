@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: "API, Home Assistant, S3, Paperless-ngx and single sign-on"
+description: "API, AI assistants, Home Assistant, S3, Paperless-ngx and single sign-on"
 ---
 
 # Integrations
@@ -16,6 +16,10 @@ curl -H "Authorization: Bearer <key>" https://garage.example.com/api/v1/vehicles
 ```
 
 The API reference is available at `/api/docs` on your installation.
+
+## AI assistants
+
+AI clients such as Claude Code, VS Code and Cursor connect through the MCP server. See [AI assistants (MCP)](ai).
 
 ## Home Assistant
 

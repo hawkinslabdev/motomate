@@ -52,6 +52,14 @@ To create an account with registration closed, use the [account commands](troubl
 
 `BODY_SIZE_LIMIT` is the maximum upload size in bytes. The default is `20971520` (20 MB).
 
+## MCP server
+
+| Variable | Default | Effect |
+|---|---|---|
+| `MCP_ENABLED` | `true` | `false` turns off `/api/mcp`, `/llms.txt`, `/llms-full.txt` and the MCP settings. See [AI assistants (MCP)](ai). |
+| `MCP_OIDC` | `false` | `true` accepts access tokens from the single sign-on provider on `/api/mcp`. See [Sign in with single sign-on](ai#sign-in-with-single-sign-on). |
+| `MCP_OIDC_AUDIENCE` | `OIDC_CLIENT_ID` and `<address>/api/mcp` | Accepted token audiences, separated by commas. |
+
 ## Single sign-on
 
 See [Integrations](integrations#single-sign-on).

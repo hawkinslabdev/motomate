@@ -9,5 +9,6 @@ services:
       - ./wwwroot/favicon.svg:/app/wwwroot/favicon.svg:z
       - ./wwwroot/theme:/app/wwwroot/theme:z
       - ./wwwroot/icons/demo.svg:/app/wwwroot/icons/demo.svg:z
+      - ./wwwroot/images:/app/wwwroot/images:z
     ports:
       - "5993:8080"
