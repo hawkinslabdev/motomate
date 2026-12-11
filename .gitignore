@@ -12,3 +12,4 @@ uploads/*
 *.db
 *.db*
 motomate/[sS][kK]*-lock.json
+[sS][kK]*-lock.json
