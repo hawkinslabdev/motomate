@@ -49,11 +49,17 @@ COPY --from=build /app/server.js ./
 COPY --from=build /app/console-format.js ./
 COPY --from=build /app/migrate.js ./
 COPY --from=build /app/demo-seed.js ./
+COPY --from=build /app/cli.js ./
 COPY --from=build /app/drizzle ./drizzle
 COPY --from=build /app/static/demo-assets ./static/demo-assets
 
+# Account CLI on PATH: docker exec <container> motomate user list
+RUN printf '#!/bin/sh\nexec node /app/cli.js "$@"\n' > /usr/local/bin/motomate && chmod +x /usr/local/bin/motomate
+
+ARG BUILD_VERSION
 # Set environment variables
 ENV NODE_ENV=production
+ENV MOTOMATE_VERSION=${BUILD_VERSION}
 ENV DATABASE_URL=/app/data/motomate.db
 ENV STORAGE_LOCAL_PATH=/app/uploads
 

@@ -57,6 +57,26 @@ After downloading the image and starting the container, the application will be 
 
 Looking for a complete list of environment variables? See the [docker-compose.yml](docker-compose.yml) and [.env.example](motomate/.env.example) example files.
 
+## Account management
+
+The `motomate` command manages accounts from the server shell. It works without SMTP or a signed-in user.
+
+```bash
+docker compose exec motomate motomate user list
+docker compose exec motomate motomate user reset-password you@example.com
+```
+
+| Command | Effect |
+|---|---|
+| `user list` | Lists accounts with creation date, onboarding state and active sessions. |
+| `user create <email>` | Creates an account and prints a generated password once. |
+| `user reset-password <email>` | Sets a generated password, prints it once and signs out all sessions. |
+| `user set-email <email> <new-email>` | Changes the sign-in email. |
+| `user sessions <email>` | Lists active sessions. |
+| `user revoke-sessions <email>` | Signs out all sessions. |
+
+Changes ask for confirmation. Add `--yes` to skip the prompt, `--dry-run` to print the change without writing, and `--json` for machine-readable output. To set a password, pipe it in: `echo 'new-password' | docker compose exec -T motomate motomate user reset-password you@example.com --password-stdin --yes`. Run `motomate help` for all flags and exit codes. Outside Docker, run `npm run cli -- user list` in the `motomate` folder.
+
 ## Integrations
 
 MotoMate exposes a complete OpenAPI interface for custom API integrations. It supports configurable notification handlers for alerts, OIDC authentication, and it connects directly with [S3-compatible](https://github.com/topics/s3) object storage and [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) for automated document backups.

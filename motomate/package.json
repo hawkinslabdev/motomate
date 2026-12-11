@@ -12,6 +12,7 @@
 		"build": "npm run copy:scalar && vite build",
 		"preview": "node server.js",
 		"start": "node server.js",
+		"cli": "node --env-file-if-exists=.env cli.js",
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"db:generate": "drizzle-kit generate",
