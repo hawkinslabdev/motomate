@@ -151,7 +151,7 @@ function buildCorsHeaders(requestOrigin: string | null): Record<string, string> 
 	return headers;
 }
 
-// OIDC access tokens reach /api/mcp and the v1 calls the MCP route makes in-process.
+// Accept OIDC access tokens on /api/mcp and its in-process v1 calls.
 function acceptsOidcToken(event: Parameters<Handle>[0]['event']): boolean {
 	const { pathname } = event.url;
 	if (pathname !== '/api/mcp' && !(event.isSubRequest && pathname.startsWith('/api/v1/'))) {
@@ -241,7 +241,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 				? await findUserByApiKey(token)
 				: await findUserByOidcToken(token, event.url);
 			if (result) {
-				// read keys never mutate; MCP POSTs are JSON-RPC and gate tools by scope
+				// Read keys never mutate. MCP registers tools by scope.
 				if (
 					result.scope === 'read' &&
 					!SAFE_METHODS.has(event.request.method) &&
