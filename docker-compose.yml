@@ -23,6 +23,10 @@ services:
       # - OIDC_NAME=SSO
       # - OIDC_ALLOW_SIGNUP=true
 
+      # Optional. Use when configuring MCP.
+      # - MCP_ENABLED=false
+      # - MCP_OIDC=true
+
       # Very optional. Set both when running behind a complicated reverse proxy setup.
       # - ADDRESS_HEADER=x-forwarded-for
       # - XFF_DEPTH=1
