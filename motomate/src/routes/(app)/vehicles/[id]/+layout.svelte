@@ -24,11 +24,15 @@
 	let popoverEl: HTMLElement | undefined = $state();
 	let showPinPicker = $state(false);
 	let pinSearch = $state('');
+	let pinPickerEl: HTMLDivElement | undefined = $state();
 	let pinSearchEl: HTMLInputElement | undefined = $state();
 
 	$effect(() => {
 		if (showPinPicker) {
-			tick().then(() => pinSearchEl?.focus());
+			tick().then(() => {
+				const target = matchMedia('(pointer: coarse)').matches ? pinPickerEl : pinSearchEl;
+				target?.focus({ preventScroll: true });
+			});
 		} else {
 			pinSearch = '';
 		}
@@ -50,7 +54,7 @@
 
 	function closePinPicker() {
 		showPinPicker = false;
-		pinTrigger?.focus();
+		pinTrigger?.focus({ preventScroll: true });
 	}
 	const docList = $derived(data.docList);
 	const filteredDocList = $derived(
@@ -457,6 +461,7 @@
 							onclick={() => closePinPicker()}
 						></div>
 						<div
+							bind:this={pinPickerEl}
 							class="pin-picker"
 							role="dialog"
 							aria-label={$_('vehicle.layout.pinnedDoc.pin')}
@@ -517,7 +522,7 @@
 										class="pin-search-clear"
 										onclick={() => {
 											pinSearch = '';
-											pinSearchEl?.focus();
+											pinSearchEl?.focus({ preventScroll: true });
 										}}
 										aria-label={$_('vehicle.clearSearch')}
 									>
@@ -1467,7 +1472,7 @@
 		flex: 1;
 		border: none;
 		background: transparent;
-		font-size: var(--text-sm);
+		font-size: max(1rem, 16px);
 		color: var(--text);
 		font-family: var(--font-sans);
 		outline: none;
@@ -1590,7 +1595,7 @@
 		border-radius: 6px;
 		background: var(--bg);
 		color: var(--text);
-		font-size: var(--text-sm);
+		font-size: max(1rem, 16px);
 		font-family: var(--font-sans);
 		outline: none;
 	}

@@ -14,6 +14,7 @@
 - Minor: refreshed dark mode, tooltips, dropdowns, mobile tabs, login on phones and spending totals
 - Minor: MCP access on new API keys and archiving maintenance reports in paperless use switches
 - Minor: error messages close after 10 seconds
+- Fix: prevent zoom on iOS devices when opening the document pin widget
 - Fix: onboarding shows save errors and creates tasks with the displayed intervals
 - Fix: note document links display correctly on tablets, and the log form scrolls into view on phones
 - Fix: map tiles load without a referrer warning in Firefox
