@@ -9,6 +9,8 @@ import {
 	guardVehicle,
 	parseBody,
 	parsePage,
+	parseFilter,
+	applyFilter,
 	userCurrency
 } from '#lib/api/guards.js';
 import { syncOdometer } from '#lib/api/effects.js';
@@ -21,7 +23,14 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	if (vehicle instanceof Response) return vehicle;
 
 	const { limit, offset } = parsePage(url);
-	const all = await getServiceLogsByVehicle(params.id!, locals.user!.id);
+	const filter = parseFilter(url);
+	if (filter instanceof Response) return filter;
+	const all = applyFilter(
+		await getServiceLogsByVehicle(params.id!, locals.user!.id),
+		filter,
+		(l) => l.performed_at,
+		(l) => [l.notes, l.remark]
+	);
 	return list(all.slice(offset, offset + limit), all.length);
 };
 

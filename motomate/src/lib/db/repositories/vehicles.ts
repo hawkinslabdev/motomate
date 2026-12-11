@@ -360,14 +360,15 @@ export async function insertOdometerLog(
 	remark?: string,
 	recordedAt?: string,
 	kind: 'odometer' | 'note' = 'odometer'
-): Promise<void> {
+): Promise<string> {
 	if (odometer < 0) {
 		throw new Error('Odometer cannot be negative');
 	}
 	const vehicle = await getVehicleById(vehicleId, userId);
 	if (!vehicle) throw new Error('Vehicle not found');
+	const id = generateId();
 	await db.insert(odometer_logs).values({
-		id: generateId(),
+		id,
 		vehicle_id: vehicleId,
 		user_id: userId,
 		odometer,
@@ -377,6 +378,7 @@ export async function insertOdometerLog(
 		kind,
 		recorded_at: recordedAt ?? new Date().toISOString().slice(0, 10)
 	});
+	return id;
 }
 
 export async function getOdometerLogs(vehicleId: string, userId: string): Promise<OdometerLog[]> {

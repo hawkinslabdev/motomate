@@ -1201,6 +1201,22 @@
 				"description": "Verken en test alle beschikbare endpoints.",
 				"link": "Documentatie bekijken",
 				"specLink": "Bekijk JSON"
+			},
+			"mcp": {
+				"title": "MCP-server",
+				"description": "AI-clients lezen en registreren voertuiggegevens met een API-sleutel.",
+				"enable": "MCP inschakelen",
+				"allowDelete": "Verwijderen toestaan",
+				"allowDeleteDesc": "AI-clients kunnen onderhoud, standen, notities en uitgaven verwijderen. Dit is definitief.",
+				"endpoint": "Endpoint",
+				"config": "Clientconfiguratie",
+				"guideLink": "Agenthandleiding",
+				"note": "Leessleutels krijgen leestools.",
+				"keyAccess": "MCP-toegang",
+				"keyBadge": "MCP",
+				"keyOn": "MCP inschakelen",
+				"keyOff": "MCP uitschakelen",
+				"oidcNote": "Clients met OAuth-ondersteuning kunnen ook inloggen met {provider}, zonder API-sleutel."
 			}
 		},
 		"integrations": {

@@ -127,6 +127,7 @@ export type UserSettings = {
 	reauth_session?: string | null;
 	page_prefs?: PagePrefs;
 	integrations?: Integrations;
+	mcp?: { enabled: boolean; allow_delete?: boolean };
 };
 
 export type VehicleMeta = {
@@ -621,6 +622,7 @@ export const api_keys = sqliteTable(
 		key_hash: text('key_hash').notNull().unique(),
 		key_prefix: text('key_prefix').notNull(),
 		scope: text('scope').$type<ApiKeyScope>().notNull().default('read_write'),
+		mcp: integer('mcp', { mode: 'boolean' }).notNull().default(true),
 		expires_at: text('expires_at'),
 		expires_duration_days: integer('expires_duration_days'),
 		last_used_at: text('last_used_at'),

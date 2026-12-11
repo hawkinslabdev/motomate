@@ -32,7 +32,13 @@ async function assertBelowKeyLimit(userId: string): Promise<void> {
 	}
 }
 
-function newKeyRow(userId: string, name: string, scope: ApiKeyScope, expiresDays?: number) {
+function newKeyRow(
+	userId: string,
+	name: string,
+	scope: ApiKeyScope,
+	expiresDays?: number,
+	mcp = true
+) {
 	const plaintext = generateToken();
 	const row = {
 		id: generateId(),
@@ -41,6 +47,7 @@ function newKeyRow(userId: string, name: string, scope: ApiKeyScope, expiresDays
 		key_hash: hashToken(plaintext),
 		key_prefix: plaintext.slice(0, PREFIX_LENGTH),
 		scope,
+		mcp,
 		expires_at: expiresDays ? expiresAtFromDays(expiresDays) : undefined,
 		expires_duration_days: expiresDays ?? undefined
 	};
@@ -51,10 +58,11 @@ export async function createApiKey(
 	userId: string,
 	name: string,
 	scope: ApiKeyScope,
-	expiresDays?: number
+	expiresDays?: number,
+	mcp = true
 ): Promise<{ plaintext: string; record: ApiKey }> {
 	await assertBelowKeyLimit(userId);
-	const { plaintext, row } = newKeyRow(userId, name, scope, expiresDays);
+	const { plaintext, row } = newKeyRow(userId, name, scope, expiresDays, mcp);
 	await db.insert(api_keys).values(row);
 	const record = await db.query.api_keys.findFirst({ where: eq(api_keys.id, row.id) });
 	return { plaintext, record: record! };
@@ -91,7 +99,8 @@ export async function rotateApiKey(
 		userId,
 		existing.name,
 		existing.scope,
-		existing.expires_duration_days ?? undefined
+		existing.expires_duration_days ?? undefined,
+		existing.mcp
 	);
 	db.transaction((tx) => {
 		tx.delete(api_keys).where(eq(api_keys.id, keyId)).run();
@@ -103,13 +112,14 @@ export async function rotateApiKey(
 
 export async function findUserByApiKey(
 	token: string
-): Promise<{ user: User; keyId: string; scope: ApiKeyScope } | null> {
+): Promise<{ user: User; keyId: string; scope: ApiKeyScope; mcp: boolean } | null> {
 	const hash = hashToken(token);
 
 	const row = await db
 		.select({
 			keyId: api_keys.id,
 			scope: api_keys.scope,
+			mcp: api_keys.mcp,
 			userId: api_keys.user_id
 		})
 		.from(api_keys)
@@ -127,7 +137,15 @@ export async function findUserByApiKey(
 	const user = await db.query.users.findFirst({ where: eq(users.id, row[0].userId) });
 	if (!user) return null;
 
-	return { user, keyId: row[0].keyId, scope: row[0].scope };
+	return { user, keyId: row[0].keyId, scope: row[0].scope, mcp: row[0].mcp };
+}
+
+export async function setApiKeyMcp(userId: string, keyId: string, mcp: boolean): Promise<boolean> {
+	const result = await db
+		.update(api_keys)
+		.set({ mcp })
+		.where(and(eq(api_keys.id, keyId), eq(api_keys.user_id, userId)));
+	return result.changes > 0;
 }
 
 export async function restoreApiKey(userId: string, keyId: string): Promise<boolean> {

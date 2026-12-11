@@ -113,4 +113,14 @@ console.log(`[motomate] App URL: ${appUrl}`);
 console.log(`[motomate] Configured allowed origins: ${allowedOrigins.join(', ')}`);
 console.log(`[motomate] Listening on http://localhost:${port}`);
 
-app.listen(port);
+const server = app.listen(port);
+
+// Node as PID 1 ignores SIGTERM without a handler, so `docker stop` would wait and kill
+for (const signal of ['SIGTERM', 'SIGINT']) {
+	process.on(signal, () => {
+		console.log(`[motomate] ${signal} received, shutting down`);
+		server.close(() => process.exit(0));
+		server.closeIdleConnections();
+		setTimeout(() => process.exit(0), 5000).unref();
+	});
+}

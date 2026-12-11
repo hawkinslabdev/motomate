@@ -11,6 +11,8 @@ import {
 	guardVehicle,
 	parseBody,
 	parsePage,
+	parseFilter,
+	applyFilter,
 	userCurrency
 } from '#lib/api/guards.js';
 
@@ -22,7 +24,14 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	if (vehicle instanceof Response) return vehicle;
 
 	const { limit, offset } = parsePage(url);
-	const all = await getFinanceTransactionsByVehicle(params.id!, locals.user!.id);
+	const filter = parseFilter(url);
+	if (filter instanceof Response) return filter;
+	const all = applyFilter(
+		await getFinanceTransactionsByVehicle(params.id!, locals.user!.id),
+		filter,
+		(t) => t.performed_at,
+		(t) => [t.notes, t.category]
+	);
 	const total_cents = all.reduce((sum, t) => sum + t.amount_cents, 0);
 
 	return Response.json({ data: all.slice(offset, offset + limit), total: all.length, total_cents });

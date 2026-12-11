@@ -187,7 +187,8 @@ export const UserSettingsSchema = z.object({
 	reauth_until: z.string().max(40).nullable().optional(),
 	reauth_session: z.string().max(255).nullable().optional(),
 	page_prefs: PagePrefsSchema.optional(),
-	integrations: IntegrationsSchema
+	integrations: IntegrationsSchema,
+	mcp: z.object({ enabled: z.boolean(), allow_delete: z.boolean().optional() }).optional()
 });
 
 export const CreateUserSchema = z.object({
@@ -362,6 +363,7 @@ export const UpdateTravelSchema = CreateTravelSchema.partial().omit({ vehicle_id
 export const CreateApiKeySchema = z.object({
 	name: z.string().min(1).max(80).trim(),
 	scope: z.enum(['read', 'read_write']).default('read_write'),
+	mcp: z.boolean().default(true),
 	expires_duration_days: z.preprocess(
 		(v) => (v === '' || v === null || v === undefined ? undefined : Number(v)),
 		z.number().int().positive().optional()

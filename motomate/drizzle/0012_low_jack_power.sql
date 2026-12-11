@@ -1,0 +1,1 @@
+ALTER TABLE `api_keys` ADD `mcp` integer DEFAULT true NOT NULL;

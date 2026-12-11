@@ -11,7 +11,7 @@ import {
 
 import { PUBLIC_APP_URL } from '$app/env/public';
 
-type OidcConfig = {
+export type OidcConfig = {
 	issuer: string;
 	clientId: string;
 	clientSecret: string;
@@ -26,6 +26,7 @@ type OidcDiscovery = {
 	token_endpoint: string;
 	userinfo_endpoint: string;
 	end_session_endpoint?: string;
+	jwks_uri?: string;
 };
 
 const DISCOVERY_TTL = 60 * 60_000;

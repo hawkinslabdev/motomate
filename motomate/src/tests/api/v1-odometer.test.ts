@@ -62,7 +62,7 @@ beforeEach(() => {
 	vi.mocked(recomputeCurrentOdometer).mockResolvedValue(10500);
 	vi.mocked(recomputeTrackerStatuses).mockResolvedValue([]);
 	vi.mocked(getOdometerLogs).mockResolvedValue([mockLog]);
-	vi.mocked(insertOdometerLog).mockResolvedValue(undefined);
+	vi.mocked(insertOdometerLog).mockResolvedValue('o_new');
 	vi.mocked(deleteOdometerLog).mockResolvedValue(undefined);
 });
 
@@ -92,7 +92,7 @@ describe('POST /vehicles/:id/odometer', () => {
 		const res = await addOdo(event(mockUser, { id: 'v_1' }, validBody));
 		expect(res.status).toBe(201);
 		const body = await res.json();
-		expect(body.data.odometer).toBe(10500);
+		expect(body.data).toEqual({ id: 'o_new', odometer: 10500 });
 	});
 
 	it('calls recompute after insertion', async () => {

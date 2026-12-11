@@ -9,6 +9,8 @@ uploads/*
 !CONTRIBUTING.md
 !CHANGELOG.md
 !.kb/**/*.md
+!motomate/src/lib/mcp/guide.md
+!motomate/src/routes/.well-known/
 *.db
 *.db*
 motomate/[sS][kK]*-lock.json

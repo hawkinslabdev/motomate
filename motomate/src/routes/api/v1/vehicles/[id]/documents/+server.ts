@@ -15,9 +15,10 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 
 	const { limit, offset } = parsePage(url);
 	const docType = url.searchParams.get('doc_type') ?? undefined;
+	const search = url.searchParams.get('q')?.trim().slice(0, 200) || undefined;
 	const [docs, total] = await Promise.all([
-		getDocumentsByVehicle(params.id!, locals.user!.id, { limit, offset, docType }),
-		getDocumentsByVehicleTotal(params.id!, locals.user!.id, { docType })
+		getDocumentsByVehicle(params.id!, locals.user!.id, { limit, offset, docType, search }),
+		getDocumentsByVehicleTotal(params.id!, locals.user!.id, { docType, search })
 	]);
 
 	return list(

@@ -7,12 +7,20 @@
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 	import { untrack } from 'svelte';
 	import RowMenu from '#lib/components/ui/RowMenu.svelte';
+	import Toggle from '#lib/components/ui/Toggle.svelte';
+	import { page } from '$app/state';
 
 	let {
 		data,
 		form
 	}: {
-		data: { keys: Omit<ApiKey, 'key_hash'>[]; locale: string };
+		data: {
+			keys: Omit<ApiKey, 'key_hash'>[];
+			locale: string;
+			mcpAvailable: boolean;
+			mcp: { enabled: boolean; allow_delete?: boolean };
+			mcpOidc: string | null;
+		};
 		form: {
 			created?: boolean;
 			revoked?: boolean;
@@ -28,6 +36,7 @@
 	let creating = $state(false);
 	let newToken = $state<string | null>(null);
 	let copied = $state(false);
+	let copiedMcp = $state<'url' | 'config' | null>(null);
 	let confirmingRevoke = $state<string | null>(null);
 	let confirmingRotate = $state<string | null>(null);
 	let confirmingDelete = $state<string | null>(null);
@@ -62,6 +71,35 @@
 		}
 		copied = true;
 	}
+
+	const mcpUrl = $derived(`${page.url.origin}/api/mcp`);
+	const mcpConfig = $derived(
+		JSON.stringify(
+			{
+				mcpServers: {
+					motomate: {
+						type: 'http',
+						url: mcpUrl,
+						headers: { Authorization: 'Bearer mm_...' }
+					}
+				}
+			},
+			null,
+			2
+		)
+	);
+
+	async function copyMcp(kind: 'url' | 'config') {
+		await navigator.clipboard?.writeText(kind === 'url' ? mcpUrl : mcpConfig);
+		copiedMcp = kind;
+	}
+
+	const refresh =
+		() =>
+		async ({ update }: { update: () => Promise<void> }) => {
+			await update();
+			await refreshAll();
+		};
 
 	function keyStatus(key: Omit<ApiKey, 'key_hash'>): 'revoked' | 'expired' | 'due' | 'ok' {
 		if (key.revoked_at) return 'revoked';
@@ -104,6 +142,19 @@
 				}
 			];
 		return [
+			...(data.mcpAvailable
+				? [
+						{
+							label: key.mcp
+								? $_('settings.developer.mcp.keyOff')
+								: $_('settings.developer.mcp.keyOn'),
+							onclick: () =>
+								(
+									document.getElementById(`mcp-${key.id}`) as HTMLFormElement | null
+								)?.requestSubmit()
+						}
+					]
+				: []),
 			{
 				label: $_('settings.developer.apiKeys.rotate'),
 				onclick: () => {
@@ -215,6 +266,12 @@
 					</select>
 				</label>
 			</div>
+			{#if data.mcpAvailable}
+				<label class="check">
+					<input type="checkbox" name="mcp" checked />
+					<span>{$_('settings.developer.mcp.keyAccess')}</span>
+				</label>
+			{/if}
 			<div class="form-actions">
 				<button type="submit" class="btn-primary" disabled={creating}>
 					{creating
@@ -249,6 +306,9 @@
 									? $_('settings.developer.apiKeys.scopeBadgeRead')
 									: $_('settings.developer.apiKeys.scopeBadgeReadWrite')}
 							</span>
+							{#if data.mcpAvailable && key.mcp && !key.revoked_at}
+								<span class="key-scope">{$_('settings.developer.mcp.keyBadge')}</span>
+							{/if}
 						</div>
 						<p class="key-meta-line">
 							<span class="mono">{key.key_prefix}…</span>&nbsp;·
@@ -305,6 +365,12 @@
 							</div>
 						{/if}
 					</div>
+					{#if data.mcpAvailable && !key.revoked_at}
+						<form id="mcp-{key.id}" method="POST" action="?/setKeyMcp" hidden use:enhance={refresh}>
+							<input type="hidden" name="key_id" value={key.id} />
+							<input type="hidden" name="mcp" value={String(!key.mcp)} />
+						</form>
+					{/if}
 					{#if key.revoked_at}
 						<form
 							id="restore-{key.id}"
@@ -346,7 +412,104 @@
 	</div>
 </section>
 
+{#if data.mcpAvailable}
+	<section class="dev-card" aria-labelledby="mcp-title">
+		<form method="POST" action="?/toggleMcp" class="dev-card-head" use:enhance={refresh}>
+			<div class="dev-card-text">
+				<h3 id="mcp-title" class="dev-card-title">{$_('settings.developer.mcp.title')}</h3>
+				<p class="dev-card-desc">{$_('settings.developer.mcp.description')}</p>
+			</div>
+			<input type="hidden" name="enabled" value={String(!data.mcp.enabled)} />
+			<Toggle
+				type="submit"
+				checked={data.mcp.enabled}
+				label={$_('settings.developer.mcp.enable')}
+			/>
+		</form>
+
+		{#if data.mcp.enabled}
+			<form
+				method="POST"
+				action="?/toggleMcpDelete"
+				class="dev-card-head mcp-row"
+				use:enhance={refresh}
+			>
+				<div class="dev-card-text">
+					<span class="dev-card-title">{$_('settings.developer.mcp.allowDelete')}</span>
+					<p class="dev-card-desc">{$_('settings.developer.mcp.allowDeleteDesc')}</p>
+				</div>
+				<input type="hidden" name="allow_delete" value={String(!data.mcp.allow_delete)} />
+				<Toggle
+					type="submit"
+					checked={data.mcp.allow_delete === true}
+					label={$_('settings.developer.mcp.allowDelete')}
+				/>
+			</form>
+
+			<div class="field">
+				<label class="field-label" for="mcp-url">{$_('settings.developer.mcp.endpoint')}</label>
+				<div class="copy-row">
+					<input id="mcp-url" type="text" readonly value={mcpUrl} class="input mono" />
+					<button type="button" class="btn-secondary" onclick={() => copyMcp('url')}>
+						{copiedMcp === 'url'
+							? $_('settings.developer.apiKeys.tokenCopied')
+							: $_('settings.developer.apiKeys.tokenCopyBtn')}
+					</button>
+				</div>
+			</div>
+
+			<div class="field">
+				<span class="field-label">{$_('settings.developer.mcp.config')}</span>
+				<pre class="config mono">{mcpConfig}</pre>
+				<div class="docs-links">
+					<button type="button" class="btn-secondary" onclick={() => copyMcp('config')}>
+						{copiedMcp === 'config'
+							? $_('settings.developer.apiKeys.tokenCopied')
+							: $_('settings.developer.apiKeys.tokenCopyBtn')}
+					</button>
+					<a href="/llms-full.txt" target="_blank" rel="noopener" class="btn-ghost">
+						{$_('settings.developer.mcp.guideLink')}
+					</a>
+				</div>
+			</div>
+
+			<p class="dev-card-desc">{$_('settings.developer.mcp.note')}</p>
+			{#if data.mcpOidc}
+				<p class="dev-card-desc">
+					{$_('settings.developer.mcp.oidcNote', { values: { provider: data.mcpOidc } })}
+				</p>
+			{/if}
+		{/if}
+	</section>
+{/if}
+
 <style>
+	.mcp-row {
+		padding-top: var(--space-4);
+		border-top: 1px solid var(--border);
+	}
+	.copy-row {
+		display: flex;
+		gap: var(--space-2);
+	}
+	.config {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		background: var(--bg-subtle);
+		color: var(--text);
+		font-size: var(--text-sm);
+		overflow-x: auto;
+	}
+	.check {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		font-size: var(--text-sm);
+		color: var(--text);
+	}
+
 	.intro {
 		margin-bottom: var(--space-5);
 	}
