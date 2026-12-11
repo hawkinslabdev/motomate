@@ -255,7 +255,7 @@
 							href="/vehicles/{selectedVehicle.id}"
 							class="vehicle-page-link"
 							aria-label={$_('common.open')}
-							title={$_('common.open')}
+							data-tooltip={$_('common.open')}
 						>
 							<svg
 								width="14"

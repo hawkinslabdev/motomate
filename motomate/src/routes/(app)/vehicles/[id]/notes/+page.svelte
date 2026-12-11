@@ -278,35 +278,37 @@
 					{#each groupNotes as note (note.id)}
 						{@const docs = resolvedDocRefs(note)}
 						<div class="note-card">
-							<div
-								class="note-body"
-								role="button"
-								tabindex="0"
-								onclick={() => openViewNote(note)}
-								onkeydown={(e) => e.key === 'Enter' && openViewNote(note)}
-							>
-								<div class="note-title">
-									{note.title || $_('vehicle.notes.untitled')}
+							<div class="note-main">
+								<div
+									class="note-body"
+									role="button"
+									tabindex="0"
+									onclick={() => openViewNote(note)}
+									onkeydown={(e) => e.key === 'Enter' && openViewNote(note)}
+								>
+									<div class="note-title">
+										{note.title || $_('vehicle.notes.untitled')}
+									</div>
+									{#if noteExcerpt(note.content)}
+										<div class="note-excerpt">{noteExcerpt(note.content)}</div>
+									{/if}
 								</div>
-								{#if noteExcerpt(note.content)}
-									<div class="note-excerpt">{noteExcerpt(note.content)}</div>
+								{#if docs.length > 0}
+									<div class="note-doc-refs">
+										{#each docs as doc}
+											<a
+												href="/api/files?key={doc.storage_key}"
+												target="_blank"
+												rel="noopener noreferrer"
+												class="doc-chip"
+											>
+												<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
+												<span class="doc-chip-name">{doc.title || doc.name}</span>
+											</a>
+										{/each}
+									</div>
 								{/if}
 							</div>
-							{#if docs.length > 0}
-								<div class="note-doc-refs">
-									{#each docs as doc}
-										<a
-											href="/api/files?key={doc.storage_key}"
-											target="_blank"
-											rel="noopener noreferrer"
-											class="doc-chip"
-										>
-											<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
-											<span class="doc-chip-name">{doc.title || doc.name}</span>
-										</a>
-									{/each}
-								</div>
-							{/if}
 							<div class="note-meta">
 								<span class="note-date">{formatDate(note.updated_at)}</span>
 								<RowMenu items={noteMenu(note)} />
@@ -514,9 +516,12 @@
 		border-top: 1px solid var(--border);
 	}
 
-	.note-body {
+	.note-main {
 		flex: 1;
 		min-width: 0;
+	}
+
+	.note-body {
 		cursor: pointer;
 	}
 
@@ -581,7 +586,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		max-width: 120px;
+		max-width: 16rem;
 	}
 
 	.doc-chip:hover .doc-chip-name {

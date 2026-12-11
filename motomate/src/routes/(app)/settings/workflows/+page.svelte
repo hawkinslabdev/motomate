@@ -255,7 +255,7 @@
 							aria-label={editingRuleId === rule.id
 								? $_('settings.workflows.editCancel')
 								: $_('settings.workflows.editBtn')}
-							title={editingRuleId === rule.id
+							data-tooltip={editingRuleId === rule.id
 								? $_('settings.workflows.editCancel')
 								: $_('settings.workflows.editBtn')}
 						>
@@ -296,7 +296,7 @@
 							class="icon-btn"
 							onclick={() => openExcludeVehicles(rule)}
 							aria-label={$_('settings.workflows.excludeVehiclesBtn')}
-							title={$_('settings.workflows.excludeVehiclesBtn')}
+							data-tooltip={$_('settings.workflows.excludeVehiclesBtn')}
 						>
 							<svg
 								width="14"
@@ -321,7 +321,7 @@
 							class="icon-btn icon-btn--danger"
 							onclick={() => (deletingRule = rule)}
 							aria-label={$_('settings.workflows.delete')}
-							title={$_('settings.workflows.delete')}
+							data-tooltip={$_('settings.workflows.delete')}
 						>
 							<svg
 								width="14"
@@ -799,9 +799,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		box-shadow:
-			0 4px 16px rgba(0, 0, 0, 0.1),
-			0 1px 4px rgba(0, 0, 0, 0.06);
+		box-shadow: var(--shadow-pop);
 		padding: var(--space-2) var(--space-3);
 		cursor: default;
 		user-select: text;

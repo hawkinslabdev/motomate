@@ -1,0 +1,116 @@
+{
+  "title": "MotoMate",
+  "titleTemplate": ":title \u00b7 :siteName",
+  "description": "Self-hosted maintenance journal for motorcycles, scooters and other vehicles",
+  "lang": "en",
+  "brand": "MotoMate",
+  "brandImage": "/favicon.svg",
+  "favicon": "/favicon.ico",
+  "lastUpdated": true,
+  "footer": "\u00a9 {year} MotoMate \u00b7 Licensed under [AGPL 3.0](https://github.com/hawkinslabdev/motomate/blob/main/LICENSE). Built with [Bark](https://github.com/hawkinslabdev/bark/).",
+  "editLink": {
+    "pattern": "https://github.com/hawkinslabdev/motomate/edit/main/.kb/docs/:path",
+    "text": "Edit this page on GitHub"
+  },
+  "topNav": [
+    {
+      "text": "Guide",
+      "link": "/guide/"
+    },
+    {
+      "text": "More",
+      "items": [
+        {
+          "text": "Releases",
+          "link": "https://github.com/hawkinslabdev/motomate/releases"
+        },
+        {
+          "text": "Demo",
+          "link": "https://motomate.mijnmotorparkeren.nl"
+        }
+      ]
+    }
+  ],
+  "sidebar": {
+    "/guide/": [
+      {
+        "title": "Get started",
+        "collapsed": false,
+        "items": [
+          {
+            "title": "Introduction",
+            "path": "guide/"
+          },
+          {
+            "title": "Install",
+            "path": "guide/install"
+          },
+          {
+            "title": "Configuration",
+            "path": "guide/configuration"
+          }
+        ]
+      },
+      {
+        "title": "Using the app",
+        "collapsed": false,
+        "items": [
+          {
+            "title": "Vehicles",
+            "path": "guide/vehicles"
+          },
+          {
+            "title": "Maintenance",
+            "path": "guide/maintenance"
+          },
+          {
+            "title": "Documents and spending",
+            "path": "guide/documents-and-spending"
+          },
+          {
+            "title": "Notifications",
+            "path": "guide/notifications"
+          }
+        ]
+      },
+      {
+        "title": "More",
+        "collapsed": false,
+        "items": [
+          {
+            "title": "Integrations",
+            "path": "guide/integrations"
+          },
+          {
+            "title": "Updates and backups",
+            "path": "guide/updates-and-backups"
+          },
+          {
+            "title": "Troubleshooting",
+            "path": "guide/troubleshooting"
+          }
+        ]
+      }
+    ]
+  },
+  "socialLinks": [
+    {
+      "icon": "github",
+      "url": "https://github.com/hawkinslabdev/motomate",
+      "title": "GitHub"
+    },
+    {
+      "icon": "demo",
+      "url": "https://motomate.mijnmotorparkeren.nl",
+      "title": "Demo"
+    }
+  ],
+  "pageControls": {
+    "downloadMarkdown": true,
+    "subscribeRss": false,
+    "editLink": {
+      "label": "Edit on GitHub",
+      "icon": "github"
+    }
+  }
+}

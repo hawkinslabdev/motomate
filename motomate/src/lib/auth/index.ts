@@ -1,4 +1,4 @@
-import { Lucia } from 'lucia';
+import { Lucia, TimeSpan } from 'lucia';
 import { DrizzleSQLiteAdapter } from '@lucia-auth/adapter-drizzle';
 import { db } from '../db/index.js';
 import { sessions, users } from '../db/schema.js';
@@ -8,9 +8,11 @@ export const isSecureCookie =
 	process.env.AUTH_COOKIE_SECURE === 'true' ||
 	(process.env.NODE_ENV === 'production' && process.env.AUTH_COOKIE_SECURE !== 'false');
 
-const adapter = new DrizzleSQLiteAdapter(db, sessions, users);
+export const adapter = new DrizzleSQLiteAdapter(db, sessions, users);
 
+// Lucia refreshes below half of this; hooks.server.ts slides sessions to the user's session_days
 export const lucia = new Lucia(adapter, {
+	sessionExpiresIn: new TimeSpan(1, 'd'),
 	sessionCookie: {
 		attributes: {
 			secure: isSecureCookie,

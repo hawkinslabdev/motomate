@@ -3,10 +3,12 @@ data/*
 uploads/*
 .*/
 !/.github/
+!/.kb/
 *.md
 !README.md
 !CONTRIBUTING.md
 !CHANGELOG.md
+!.kb/**/*.md
 *.db
 *.db*
 motomate/[sS][kK]*-lock.json

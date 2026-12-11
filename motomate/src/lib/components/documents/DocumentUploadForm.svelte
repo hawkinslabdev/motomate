@@ -133,6 +133,7 @@
 			<option value="service" selected>{$_('documents.types.service')}</option>
 			<option value="quotation">{$_('documents.types.quotation')}</option>
 			<option value="papers">{$_('documents.types.papers')}</option>
+			<option value="insurance">{$_('documents.types.insurance')}</option>
 			<option value="photo">{$_('documents.types.photo')}</option>
 			<option value="notes">{$_('documents.types.notes')}</option>
 			<option value="other">{$_('documents.types.other')}</option>

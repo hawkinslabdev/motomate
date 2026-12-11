@@ -68,6 +68,8 @@
 	.view-btn--active {
 		background: var(--bg);
 		color: var(--text);
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 0.05),
+			0 0 0 1px var(--border);
 	}
 </style>

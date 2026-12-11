@@ -6,6 +6,8 @@
 	import { guardUnsaved } from '#lib/utils/unsaved.js';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/locales.js';
 	import { NUMBER_FORMATS, formatLocale, formatNumber } from '#lib/utils/format.js';
+	import { DUE_SOON_WINDOWS } from '#lib/utils/tracker-status.js';
+	import { SESSION_DAYS } from '#lib/utils/session.js';
 	import {
 		DEFAULT_ODOMETER_UNIT,
 		DISTANCE_UNITS,
@@ -256,6 +258,28 @@
 				{#each NUMBER_FORMATS as format (format)}
 					<option value={format} selected={data.user.settings.number_format === format}>
 						{formatNumber(1234.56, formatLocale('en', format))}
+					</option>
+				{/each}
+			</select>
+		</label>
+
+		<label class="field">
+			<span class="field-label">{$_('settings.profile.dueSoonWindow')}</span>
+			<select name="due_soon_window" class="input">
+				{#each DUE_SOON_WINDOWS as w (w)}
+					<option value={w} selected={(data.user.settings.due_soon_window ?? 'balanced') === w}>
+						{$_('settings.profile.dueSoonWindows.' + w)}
+					</option>
+				{/each}
+			</select>
+		</label>
+
+		<label class="field">
+			<span class="field-label">{$_('settings.profile.sessionDays')}</span>
+			<select name="session_days" class="input">
+				{#each SESSION_DAYS as d (d)}
+					<option value={d} selected={(data.user.settings.session_days ?? 30) === d}>
+						{$_('settings.profile.sessionDaysOption', { values: { count: d } })}
 					</option>
 				{/each}
 			</select>
@@ -646,7 +670,7 @@
 		padding: 1.25rem;
 		width: 100%;
 		max-width: 280px;
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+		box-shadow: var(--shadow-pop);
 	}
 	.popover-preview {
 		width: 96px;

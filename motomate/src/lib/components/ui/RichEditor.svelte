@@ -180,7 +180,7 @@
 				class="tb-btn tb-bold"
 				class:tb-btn--active={active.bold}
 				onclick={() => editor?.chain().focus().toggleBold().run()}
-				title={$_('richEditor.bold')}
+				data-tooltip={$_('richEditor.bold')}
 				aria-label={$_('richEditor.bold')}
 			>
 				B
@@ -190,7 +190,7 @@
 				class="tb-btn tb-italic"
 				class:tb-btn--active={active.italic}
 				onclick={() => editor?.chain().focus().toggleItalic().run()}
-				title={$_('richEditor.italic')}
+				data-tooltip={$_('richEditor.italic')}
 				aria-label={$_('richEditor.italic')}
 			>
 				I
@@ -205,7 +205,7 @@
 				class="tb-btn"
 				class:tb-btn--active={active.h2}
 				onclick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
-				title={$_('richEditor.heading2')}
+				data-tooltip={$_('richEditor.heading2')}
 				aria-label={$_('richEditor.heading2')}
 			>
 				H2
@@ -215,7 +215,7 @@
 				class="tb-btn"
 				class:tb-btn--active={active.h3}
 				onclick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()}
-				title={$_('richEditor.heading3')}
+				data-tooltip={$_('richEditor.heading3')}
 				aria-label={$_('richEditor.heading3')}
 			>
 				H3
@@ -230,7 +230,7 @@
 				class="tb-btn"
 				class:tb-btn--active={active.bullet}
 				onclick={() => editor?.chain().focus().toggleBulletList().run()}
-				title={$_('richEditor.bulletList')}
+				data-tooltip={$_('richEditor.bulletList')}
 				aria-label={$_('richEditor.bulletList')}
 			>
 				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -245,7 +245,7 @@
 				class="tb-btn"
 				class:tb-btn--active={active.ordered}
 				onclick={() => editor?.chain().focus().toggleOrderedList().run()}
-				title={$_('richEditor.numberedList')}
+				data-tooltip={$_('richEditor.numberedList')}
 				aria-label={$_('richEditor.numberedList')}
 			>
 				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -260,7 +260,7 @@
 				class="tb-btn"
 				class:tb-btn--active={active.blockquote}
 				onclick={() => editor?.chain().focus().toggleBlockquote().run()}
-				title={$_('richEditor.blockquote')}
+				data-tooltip={$_('richEditor.blockquote')}
 				aria-label={$_('richEditor.blockquote')}
 			>
 				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -274,7 +274,7 @@
 				class="tb-btn tb-mono"
 				class:tb-btn--active={active.codeBlock}
 				onclick={() => editor?.chain().focus().toggleCodeBlock().run()}
-				title={$_('richEditor.codeBlock')}
+				data-tooltip={$_('richEditor.codeBlock')}
 				aria-label={$_('richEditor.codeBlock')}
 			>
 				&lt;/&gt;
@@ -289,7 +289,7 @@
 				class="tb-btn"
 				class:tb-btn--active={active.link || showLinkInput}
 				onclick={openLinkDialog}
-				title={$_('richEditor.link')}
+				data-tooltip={$_('richEditor.link')}
 				aria-label={$_('richEditor.link')}
 			>
 				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -324,7 +324,7 @@
 						if (showDocPicker) setTimeout(() => docSearchEl?.focus(), 0);
 						else docSearch = '';
 					}}
-					title={$_('richEditor.insertDocLink')}
+					data-tooltip={$_('richEditor.insertDocLink')}
 					aria-label={$_('richEditor.insertDocLink')}
 					aria-expanded={showDocPicker}
 				>

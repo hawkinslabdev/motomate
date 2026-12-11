@@ -55,7 +55,7 @@
 		"theme": "Theme",
 		"login": {
 			"title": "Log in",
-			"subtitle": "Enter your email to continue",
+			"subtitle": "Sign in to MotoMate",
 			"email": "Email",
 			"password": "Password",
 			"showPassword": "Show password",
@@ -128,41 +128,29 @@
 			"newEmail": "New email address",
 			"newPassword": "New password",
 			"confirmPassword": "Confirm password",
-			"submit": "Save & continue →",
+			"submit": "Save & continue",
 			"skip": "Skip for now"
 		},
 		"welcome": {
 			"title": "Welcome to MotoMate",
-			"description": "Let's add your first vehicle and set up a maintenance schedule. Takes about a minute.",
-			"submit": "Get started →",
-			"skipWarning": "Remember to update your email and password in Settings → Account before going live.",
-			"nameLabel": "Your name",
-			"namePlaceholder": "e.g. Julian"
+			"skip": "Skip for now"
 		},
 		"type": {
 			"title": "What kind of vehicle?"
 		},
 		"details": {
 			"title": "Tell us about your vehicle",
-			"name": "Nickname",
 			"make": "Make",
 			"model": "Model",
 			"year": "Year",
-			"vin": "VIN",
-			"licensePlate": "License plate",
 			"placeholders": {
-				"name": "e.g. Honda Grom",
 				"make": "e.g. Honda",
-				"model": "e.g. CB500F",
-				"vin": "optional",
-				"licensePlate": "e.g. AB-123 CD"
+				"model": "e.g. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Current odometer reading",
-			"description": "Sets the baseline for km-based maintenance intervals.",
 			"hoursTitle": "Current hour reading",
-			"hoursDescription": "Sets the baseline for hour-based maintenance intervals.",
 			"placeholder": "0"
 		},
 		"presets": {
@@ -180,46 +168,28 @@
 				"cable_check": "Cable & gear check",
 				"battery": "Battery check"
 			},
-			"intervals": {
-				"oil": "every 5 000 km / 12 months",
-				"tire": "monthly check",
-				"chain_lube": "every 500 km",
-				"chain_tension": "every 500 km",
-				"brake": "every 10 000 km / 2 years",
-				"belt": "every 10 000 km / 12 months",
-				"air_filter": "every 6 000–15 000 km / 12–24 months",
-				"cable_check": "annually",
-				"battery": "annually"
-			},
 			"descriptions": {
 				"chain_lube": "Clean and lubricate the chain",
 				"chain_tension": "Check and adjust chain tension"
 			},
-			"hourIntervals": {
-				"oil": "every 15 h",
-				"tire": "every 20 h",
-				"chain_lube": "every 5 h",
-				"chain_tension": "every 10 h",
-				"brake": "every 25 h"
-			}
+			"every": "every {interval}",
+			"months": "{count, plural, =1 {1 month} other {# months}}"
 		},
 		"lastService": {
 			"title": "Last oil change",
-			"description": "Optional: helps calculate when the next service is due.",
 			"date": "Date",
 			"odometer": "Odometer at service",
 			"hoursReading": "Hours at service",
-			"skip": "Skip this step",
 			"setupNote": "Last service (entered during setup)"
 		},
 		"summary": {
-			"title": "You're all set!",
-			"submit": "Open my garage →"
+			"submit": "Create vehicle",
+			"error": "The vehicle could not be saved. Check the details and try again."
 		},
 		"nav": {
 			"back": "← Back",
 			"stepOf": "{step} of {total}",
-			"continueBtn": "Continue →"
+			"continueBtn": "Continue"
 		}
 	},
 	"dashboard": {
@@ -319,7 +289,7 @@
 			},
 			"actions": {
 				"cancel": "Cancel",
-				"submit": "Add vehicle →"
+				"submit": "Add vehicle"
 			}
 		},
 		"detail": {
@@ -534,6 +504,7 @@
 						"catParts": "Parts",
 						"catAccessories": "Accessories",
 						"catAdministrative": "Administrative",
+						"catInsurance": "Insurance",
 						"catFuel": "Fuel",
 						"catOther": "Other",
 						"documentInApp": "This document is available in your MotoMate document library.",
@@ -697,7 +668,7 @@
 				"due": "due",
 				"overdue": "overdue"
 			},
-			"logNow": "Log now →",
+			"logNow": "Log service",
 			"edit": "Edit",
 			"delete": "Delete",
 			"notScheduled": "Not scheduled",
@@ -748,7 +719,8 @@
 			"description": "This defers the tracker by one interval. No service will be logged.",
 			"confirm": "Skip",
 			"cancel": "Cancel"
-		}
+		},
+		"setupHint": "Intervals count from today’s reading. Log a past service to adjust them."
 	},
 	"finance": {
 		"title": "Spending",
@@ -813,6 +785,7 @@
 			"parts": "Parts",
 			"accessories": "Accessories",
 			"administrative": "Administrative",
+			"insurance": "Insurance",
 			"fuel": "Fuel",
 			"other": "Other"
 		},
@@ -887,6 +860,7 @@
 			"service": "Service",
 			"quotation": "Quotation",
 			"papers": "Papers",
+			"insurance": "Insurance",
 			"photo": "Photo",
 			"notes": "Notes",
 			"other": "Other",
@@ -924,6 +898,14 @@
 			"currency": "Currency",
 			"numberFormat": "Number format",
 			"numberFormatAuto": "Automatic",
+			"dueSoonWindow": "Due soon warning",
+			"dueSoonWindows": {
+				"conservative": "Close to the due point",
+				"balanced": "Balanced",
+				"early": "Well in advance"
+			},
+			"sessionDays": "Stay signed in for",
+			"sessionDaysOption": "{count, plural, =1 {1 day} other {# days}}",
 			"odometerUnit": "Odometer unit",
 			"saved": "Preferences saved",
 			"submit": "Save preferences",
@@ -936,7 +918,7 @@
 			"avatarOption": "Avatar option {n}",
 			"avatarShuffle": "Shuffle",
 			"avatarCredits": "Avatar credits",
-			"subtitle": "Profile photo, display name, language, currency, unit and theme.",
+			"subtitle": "Profile photo, display name, language, currency, number format, due soon warning, session length, unit and theme.",
 			"displayName": "Display name",
 			"displayNamePlaceholder": "Your name"
 		},

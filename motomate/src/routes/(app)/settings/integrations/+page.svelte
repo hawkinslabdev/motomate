@@ -570,43 +570,6 @@
 		cursor: default;
 	}
 
-	[data-tooltip] {
-		position: relative;
-	}
-
-	[data-tooltip]::after {
-		content: attr(data-tooltip);
-		position: absolute;
-		bottom: calc(100% + 6px);
-		left: 50%;
-		transform: translateX(-50%);
-		width: max-content;
-		max-width: 16rem;
-		background: var(--text);
-		color: var(--bg);
-		padding: 0.375rem 0.5rem;
-		border-radius: 6px;
-		font-size: var(--text-xs);
-		font-weight: 400;
-		line-height: var(--leading-snug);
-		text-align: left;
-		opacity: 0;
-		pointer-events: none;
-		transition: opacity 0.15s ease;
-		z-index: 100;
-	}
-
-	[data-tooltip]:hover::after,
-	[data-tooltip]:focus-visible::after {
-		opacity: 1;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		[data-tooltip]::after {
-			transition: none;
-		}
-	}
-
 	.error-list {
 		display: flex;
 		flex-direction: column;

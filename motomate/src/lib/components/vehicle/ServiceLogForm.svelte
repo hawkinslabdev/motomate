@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { DOC_TYPES } from '#lib/db/schema.js';
 	import { reveal } from '#lib/utils/reveal.js';
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
@@ -89,14 +90,10 @@
 		attachFile = null;
 	}
 
-	const docTypeEntries = Object.entries({
-		service: 'documents.types.service',
-		quotation: 'documents.types.quotation',
-		papers: 'documents.types.papers',
-		photo: 'documents.types.photo',
-		notes: 'documents.types.notes',
-		other: 'documents.types.other'
-	});
+	const docTypeEntries = DOC_TYPES.filter((t) => t !== 'route').map((t) => [
+		t,
+		'documents.types.' + t
+	]);
 
 	const docMap = $derived(new Map(allDocs.map((d) => [d.id, d])));
 

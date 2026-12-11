@@ -1,4 +1,6 @@
 import { NUMBER_FORMATS } from '#lib/utils/format.js';
+import { DUE_SOON_WINDOWS } from '#lib/utils/tracker-status.js';
+import { SESSION_DAYS } from '#lib/utils/session.js';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { updateUserSettings } from '#lib/db/repositories/users.js';
@@ -43,6 +45,13 @@ export const actions: Actions = {
 		if ('locale' in data) patch.locale = String(data.locale);
 		if ('number_format' in data)
 			patch.number_format = NUMBER_FORMATS.find((f) => f === data.number_format) ?? null;
+		if ('due_soon_window' in data)
+			patch.due_soon_window =
+				DUE_SOON_WINDOWS.find((w) => w === data.due_soon_window) ?? 'balanced';
+		if ('session_days' in data) {
+			const days = Number(data.session_days);
+			patch.session_days = SESSION_DAYS.find((d) => d === days);
+		}
 		if ('display_name' in data) patch.display_name = String(data.display_name).trim() || null;
 		await updateUserSettings(locals.user!.id, patch);
 		return { savedPrefs: true };

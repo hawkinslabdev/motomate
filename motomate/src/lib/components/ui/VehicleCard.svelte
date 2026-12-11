@@ -80,7 +80,7 @@
 			class="favorite-btn"
 			class:favorite-btn--active={isFavorite}
 			onclick={handleFavoriteClick}
-			title={isFavorite ? $_('vehicles.unfavorite') : $_('vehicles.favorite')}
+			data-tooltip={isFavorite ? $_('vehicles.unfavorite') : $_('vehicles.favorite')}
 			aria-label={isFavorite ? $_('vehicles.unfavorite') : $_('vehicles.favorite')}
 			type="button"
 		>

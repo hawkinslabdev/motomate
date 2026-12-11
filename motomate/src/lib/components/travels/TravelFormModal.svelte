@@ -300,7 +300,7 @@
 													aria-label={$_('common.downloadNamed', {
 														values: { name: existingDoc.name }
 													})}
-													title={$_('common.download')}
+													data-tooltip={$_('common.download')}
 												>
 													<svg
 														width="14"
@@ -338,7 +338,7 @@
 											type="button"
 											class="exclude-toggle"
 											class:exclude-toggle--excluded={excludedDays.includes(i)}
-											title={excludedDays.includes(i)
+											data-tooltip={excludedDays.includes(i)
 												? $_('travels.map.showDay')
 												: $_('travels.map.hideDay')}
 											onclick={() => toggleExcludedDay(i)}
@@ -402,7 +402,7 @@
 											type="button"
 											class="exclude-toggle"
 											class:exclude-toggle--excluded={excludedDays.includes(i)}
-											title={excludedDays.includes(i)
+											data-tooltip={excludedDays.includes(i)
 												? $_('travels.map.showDay')
 												: $_('travels.map.hideDay')}
 											onclick={() => toggleExcludedDay(i)}
@@ -469,7 +469,7 @@
 											type="button"
 											class="exclude-toggle"
 											class:exclude-toggle--excluded={excludedDays.includes(i)}
-											title={excludedDays.includes(i)
+											data-tooltip={excludedDays.includes(i)
 												? $_('travels.map.showDay')
 												: $_('travels.map.hideDay')}
 											onclick={() => toggleExcludedDay(i)}

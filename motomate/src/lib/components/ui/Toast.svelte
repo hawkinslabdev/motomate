@@ -81,7 +81,7 @@
 		border-radius: 10px;
 		border: 1px solid var(--border);
 		background: var(--bg);
-		box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.18);
+		box-shadow: var(--shadow-pop);
 		font-size: var(--text-sm);
 		line-height: var(--leading-snug);
 		color: var(--text);

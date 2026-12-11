@@ -15,7 +15,7 @@ describe('workflow trigger normalization', () => {
 			threshold: 500,
 			legacyType: 'odometer_upcoming'
 		});
-		// basis is intentionally absent — resolved at evaluation time from vehicle/tracker
+		// basis is intentionally absent: resolved at evaluation time from vehicle/tracker
 		expect((normalized as { basis?: unknown }).basis).toBeUndefined();
 	});
 

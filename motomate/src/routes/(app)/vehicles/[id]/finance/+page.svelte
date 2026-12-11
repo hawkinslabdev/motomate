@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { FINANCE_CATEGORIES } from '#lib/db/schema.js';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import type { PageData } from './$types';
 	import type { MoneyTotal } from '#lib/utils/money.js';
@@ -279,14 +280,9 @@
 	const hasPurchasePrice = $derived(data.purchasePriceCents > 0);
 	const hasSoldPrice = $derived(data.soldPriceCents !== null && data.soldPriceCents !== undefined);
 
-	const categoryOptions = $derived([
-		{ value: 'maintenance', label: $_('finance.categories.maintenance') },
-		{ value: 'parts', label: $_('finance.categories.parts') },
-		{ value: 'accessories', label: $_('finance.categories.accessories') },
-		{ value: 'administrative', label: $_('finance.categories.administrative') },
-		{ value: 'fuel', label: $_('finance.categories.fuel') },
-		{ value: 'other', label: $_('finance.categories.other') }
-	]);
+	const categoryOptions = $derived(
+		FINANCE_CATEGORIES.map((value) => ({ value, label: $_('finance.categories.' + value) }))
+	);
 
 	// Format helpers
 	function formatYear(year: number) {
@@ -1000,43 +996,32 @@
 
 	/* Investment grid */
 	.investment-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-		gap: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-5) var(--space-7);
+		padding-bottom: var(--space-5);
+		border-bottom: 1px solid var(--border);
 	}
 	.invest-card {
 		display: flex;
 		flex-direction: column;
-		background: var(--bg-subtle);
-		border: 1px solid var(--border);
-		border-radius: 10px;
-		padding: 1.25rem;
-		text-align: center;
-	}
-	.invest-card--hint {
-		border-style: dashed;
-	}
-	.invest-card--profit-loss {
-		border-width: 2px;
+		gap: var(--space-1);
+		min-width: 0;
 	}
 	.invest-label {
 		font-size: var(--text-sm);
 		color: var(--text-muted);
-		margin-bottom: 0.5rem;
 	}
 	.invest-amount {
-		flex: 1;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		margin-bottom: var(--space-2);
-		font-size: var(--text-2xl);
+		align-items: flex-start;
+		font-size: var(--text-xl);
 		font-weight: 600;
 		font-family: var(--font-mono);
 		font-variant-numeric: tabular-nums;
-		color: var(--status-ok);
-		line-height: 1;
+		color: var(--text);
+		line-height: var(--leading-tight);
 	}
 	.money-stack {
 		display: inline-flex;
@@ -1049,7 +1034,7 @@
 		line-height: 1.35;
 	}
 	.invest-amount .money-stack {
-		align-items: center;
+		align-items: flex-start;
 	}
 	.money-eyebrow {
 		display: block;
@@ -1061,13 +1046,11 @@
 	.invest-amount--neutral {
 		color: var(--text);
 	}
-	.invest-amount--total {
-		color: var(--text);
-		font-size: var(--text-3xl);
-	}
-	.invest-amount--hint {
+	.invest-amount.invest-amount--hint {
 		color: var(--text-subtle);
-		font-size: var(--text-lg);
+		font-family: var(--font-sans);
+		font-size: var(--text-base);
+		font-weight: 500;
 	}
 	.invest-amount--profit {
 		color: var(--status-ok);
@@ -1075,15 +1058,11 @@
 	.invest-amount--loss {
 		color: var(--status-overdue);
 	}
-	.invest-meta {
-		font-size: var(--text-xs);
-		color: var(--text-subtle);
-		margin-top: 0.5rem;
-	}
+	.invest-meta,
 	.invest-hint {
 		font-size: var(--text-xs);
 		color: var(--text-subtle);
-		margin: 0.5rem 0 0;
+		margin: 0;
 	}
 
 	/* Inline edit form */
@@ -1120,9 +1099,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border);
 		border-radius: 10px;
-		box-shadow:
-			0 4px 16px rgba(0, 0, 0, 0.1),
-			0 1px 4px rgba(0, 0, 0, 0.06);
+		box-shadow: var(--shadow-pop);
 		z-index: 300;
 		min-width: 160px;
 		padding: var(--space-2);
@@ -1333,7 +1310,7 @@
 		border-radius: 8px;
 		padding: 0.25rem;
 		min-width: 120px;
-		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 20;
 	}
 	.entry-menu-item {

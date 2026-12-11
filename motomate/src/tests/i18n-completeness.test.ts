@@ -62,7 +62,7 @@ describe('i18n completeness', () => {
 
 	it.each(codes)('%s uses no em dash', (code) => {
 		const offenders = [...flat[code].entries()]
-			.filter(([, value]) => value.includes('—'))
+			.filter(([, value]) => value.includes('\u2014'))
 			.map(([key]) => key);
 		expect(offenders).toEqual([]);
 	});

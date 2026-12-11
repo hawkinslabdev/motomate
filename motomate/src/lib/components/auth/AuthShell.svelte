@@ -297,8 +297,8 @@
 
 <style>
 	.auth-shell {
-		--hero-bg: #2563eb;
-		--hero-glow: #3b82f6;
+		--hero-bg: #1d4ed8;
+		--hero-glow: #2563eb;
 		--hero-ink: #ffffff;
 		--hero-ink-soft: color-mix(in srgb, #ffffff 90%, var(--hero-bg));
 		position: relative;
@@ -310,8 +310,8 @@
 		background-color: var(--bg);
 	}
 	:global([data-theme='dark']) .auth-shell {
-		--hero-bg: #1e40af;
-		--hero-glow: #2563eb;
+		--hero-bg: #172554;
+		--hero-glow: #1e3a8a;
 	}
 
 	.auth-hero {
@@ -508,33 +508,6 @@
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
 	}
-	.theme-toggle[data-tooltip] {
-		position: relative;
-	}
-	.theme-toggle[data-tooltip]::after {
-		content: attr(data-tooltip);
-		position: absolute;
-		top: calc(100% + 6px);
-		left: 50%;
-		transform: translateX(-50%);
-		background: var(--text);
-		color: var(--bg);
-		padding: 0.375rem 0.5rem;
-		border-radius: 6px;
-		font-size: var(--text-xs);
-		font-weight: 400;
-		line-height: var(--leading-snug);
-		white-space: nowrap;
-		opacity: 0;
-		pointer-events: none;
-		transition: opacity 0.15s ease;
-		z-index: 100;
-	}
-	.theme-toggle[data-tooltip]:hover::after {
-		opacity: 1;
-		pointer-events: auto;
-	}
-	.theme-toggle[aria-expanded='true']::after,
 	.tips-hidden .theme-toggle[data-tooltip]::after {
 		display: none;
 	}
@@ -577,7 +550,7 @@
 		border-radius: 10px;
 		padding: 0.375rem;
 		min-width: 15rem;
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 50;
 		display: flex;
 		flex-direction: column;
@@ -691,12 +664,6 @@
 		background-color: var(--bg-muted);
 	}
 
-	@media (hover: none) {
-		.theme-toggle[data-tooltip]::after {
-			display: none;
-		}
-	}
-
 	@media (pointer: coarse) {
 		.theme-toggle {
 			min-width: 44px;
@@ -725,8 +692,10 @@
 		}
 		.auth-hero {
 			gap: 0;
-			padding: var(--space-4);
-			border-radius: 16px;
+			padding: var(--space-4) var(--space-4) 0;
+			border-radius: 0;
+			background: none;
+			color: var(--text);
 		}
 		.hero-brand {
 			min-height: 44px;
@@ -737,6 +706,7 @@
 			width: 32px;
 			height: 32px;
 			border-radius: 9px;
+			box-shadow: none;
 		}
 		.hero-copy,
 		.hero-road {
@@ -751,14 +721,6 @@
 			right: calc(max(0.5rem, env(safe-area-inset-right)) + var(--space-4));
 			gap: var(--space-2);
 			z-index: 2;
-		}
-		.auth-tools .theme-toggle {
-			color: var(--hero-ink);
-			border-color: color-mix(in srgb, #ffffff 35%, transparent);
-			background: color-mix(in srgb, #ffffff 10%, transparent);
-		}
-		.auth-tools .theme-toggle:hover {
-			background: color-mix(in srgb, #ffffff 20%, transparent);
 		}
 		.auth-card {
 			max-width: 420px;

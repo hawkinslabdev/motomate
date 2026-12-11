@@ -12,6 +12,7 @@
 		"build": "npm run copy:scalar && vite build",
 		"preview": "node server.js",
 		"start": "node server.js",
+		"cli": "node --env-file-if-exists=.env cli.js",
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"db:generate": "drizzle-kit generate",
@@ -20,7 +21,8 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"format-fix": "prettier --write . && eslint . --fix",
-		"test": "svelte-kit sync && vitest run"
+		"test": "svelte-kit sync && vitest run",
+		"db:seed-demo": "node --env-file-if-exists=.env scripts/seed-dev.js"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

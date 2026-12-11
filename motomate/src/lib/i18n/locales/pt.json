@@ -55,7 +55,7 @@
 		"theme": "Tema",
 		"login": {
 			"title": "Iniciar sessão",
-			"subtitle": "Introduz o teu e-mail para continuar",
+			"subtitle": "Inicia sessão no MotoMate",
 			"email": "E-mail",
 			"password": "Palavra-passe",
 			"showPassword": "Mostrar palavra-passe",
@@ -128,42 +128,30 @@
 			"newEmail": "Novo endereço de e-mail",
 			"newPassword": "Nova palavra-passe",
 			"confirmPassword": "Confirmar palavra-passe",
-			"submit": "Guardar e continuar →",
+			"submit": "Guardar e continuar",
 			"skip": "Saltar por agora"
 		},
 		"welcome": {
 			"title": "Bem-vindo ao MotoMate",
-			"description": "Vamos adicionar o teu primeiro veículo e configurar um plano de manutenção. Leva cerca de um minuto.",
-			"submit": "Começar →",
-			"skipWarning": "Lembra-te de atualizar o teu e-mail e palavra-passe em Definições → Conta antes de ir para produção.",
-			"nameLabel": "O teu nome",
-			"namePlaceholder": "Ex. João"
+			"skip": "Saltar por agora"
 		},
 		"type": {
 			"title": "Que tipo de veículo?"
 		},
 		"details": {
 			"title": "Fale-nos do seu veículo",
-			"name": "Alcunha",
 			"make": "Marca",
 			"model": "Modelo",
 			"year": "Ano",
-			"vin": "VIN",
-			"licensePlate": "Matrícula",
 			"placeholders": {
-				"name": "ex. Honda Grom",
 				"make": "ex. Honda",
-				"model": "ex. CB500F",
-				"vin": "opcional",
-				"licensePlate": "ex. AB-123 CD"
+				"model": "ex. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Leitura atual do odómetro",
-			"description": "Define a base para intervalos de manutenção baseados em km.",
 			"placeholder": "0",
-			"hoursTitle": "Leitura de horas atual",
-			"hoursDescription": "Define a base para os intervalos de manutenção baseados em horas."
+			"hoursTitle": "Leitura de horas atual"
 		},
 		"presets": {
 			"title": "Que tarefas de manutenção?",
@@ -179,47 +167,29 @@
 				"cable_check": "Cabos e câmbios",
 				"battery": "Verificação da bateria"
 			},
-			"intervals": {
-				"oil": "a cada 5.000 km / 12 meses",
-				"tire": "verificação mensal",
-				"chain_lube": "a cada 500 km",
-				"chain_tension": "a cada 500 km",
-				"brake": "a cada 10.000 km / 2 anos",
-				"belt": "a cada 10.000 km / 12 meses",
-				"air_filter": "a cada 6.000–15.000 km / 12–24 meses",
-				"cable_check": "anualmente",
-				"battery": "anualmente"
-			},
 			"descriptions": {
 				"chain_lube": "Limpar e lubrificar a corrente",
 				"chain_tension": "Verificar e ajustar a tensão da corrente"
 			},
 			"hoursEmpty": "Veículos por horas começam sem predefinições de distância. Podes adicionar intervalos por horas em Manutenção após a configuração.",
-			"hourIntervals": {
-				"oil": "a cada 15 h",
-				"tire": "a cada 20 h",
-				"chain_lube": "a cada 5 h",
-				"chain_tension": "a cada 10 h",
-				"brake": "a cada 25 h"
-			}
+			"every": "a cada {interval}",
+			"months": "{count, plural, =1 {1 mês} other {# meses}}"
 		},
 		"lastService": {
 			"title": "Última troca de óleo",
-			"description": "Opcional: ajuda a calcular quando a próxima manutenção é devida.",
 			"date": "Data",
 			"odometer": "Odómetro na manutenção",
-			"skip": "Saltar este passo",
 			"setupNote": "Último serviço (inserido durante a configuração)",
 			"hoursReading": "Horas no serviço"
 		},
 		"summary": {
-			"title": "Está tudo pronto!",
-			"submit": "Abrir a minha garage →"
+			"submit": "Criar veículo",
+			"error": "Não foi possível guardar o veículo. Verifique os dados e tente novamente."
 		},
 		"nav": {
 			"back": "← Voltar",
 			"stepOf": "{step} de {total}",
-			"continueBtn": "Continuar →"
+			"continueBtn": "Continuar"
 		}
 	},
 	"dashboard": {
@@ -452,7 +422,7 @@
 			},
 			"actions": {
 				"cancel": "Cancelar",
-				"submit": "Adicionar veículo →"
+				"submit": "Adicionar veículo"
 			}
 		},
 		"edit": {
@@ -555,6 +525,7 @@
 						"catParts": "Pecas",
 						"catAccessories": "Acessórios",
 						"catAdministrative": "Administrativo",
+						"catInsurance": "Seguro",
 						"catFuel": "Combustível",
 						"catOther": "Outros",
 						"documentInApp": "Este documento está disponível na tua biblioteca de documentos MotoMate.",
@@ -693,7 +664,7 @@
 				"due": "devido",
 				"overdue": "em atraso"
 			},
-			"logNow": "Registar agora →",
+			"logNow": "Registar serviço",
 			"edit": "Editar",
 			"delete": "Eliminar",
 			"every": "A cada {interval}",
@@ -748,7 +719,8 @@
 			"description": "Isto adia o rastreador por um intervalo. Nenhum serviço será registado.",
 			"confirm": "Ignorar",
 			"cancel": "Cancelar"
-		}
+		},
+		"setupHint": "Os intervalos contam a partir da leitura atual. Registe um serviço anterior para os ajustar."
 	},
 	"finance": {
 		"title": "Despesas",
@@ -813,6 +785,7 @@
 			"parts": "Peças",
 			"accessories": "Acessórios",
 			"administrative": "Administrativo",
+			"insurance": "Seguro",
 			"fuel": "Combustível",
 			"other": "Outro"
 		},
@@ -887,6 +860,7 @@
 			"service": "Serviço",
 			"quotation": "Cotação",
 			"papers": "Papéis",
+			"insurance": "Seguro",
 			"photo": "Foto",
 			"notes": "Notas",
 			"other": "Outro",
@@ -911,6 +885,14 @@
 			"currency": "Moeda",
 			"numberFormat": "Formato numérico",
 			"numberFormatAuto": "Automático",
+			"dueSoonWindow": "Aviso de vencimento próximo",
+			"dueSoonWindows": {
+				"conservative": "Pouco antes do vencimento",
+				"balanced": "Equilibrado",
+				"early": "Com bastante antecedência"
+			},
+			"sessionDays": "Manter sessão iniciada durante",
+			"sessionDaysOption": "{count, plural, =1 {1 dia} other {# dias}}",
 			"odometerUnit": "Unidade do odómetro",
 			"saved": "Preferências guardadas",
 			"submit": "Guardar preferências",
@@ -923,7 +905,7 @@
 			"avatarOption": "Opção de avatar {n}",
 			"avatarShuffle": "Misturar",
 			"avatarCredits": "Créditos dos avatares",
-			"subtitle": "Foto de perfil, nome de exibição, idioma, moeda, unidade e tema.",
+			"subtitle": "Foto de perfil, nome de exibição, idioma, moeda, formato numérico, aviso de vencimento, duração da sessão, unidade e tema.",
 			"displayName": "Nome de exibição",
 			"displayNamePlaceholder": "O teu nome"
 		},

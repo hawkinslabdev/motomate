@@ -1,0 +1,59 @@
+/* Colours from motomate/src/app.css; html:root outranks the generated theme blocks. */
+html:root:not([data-theme='dark']) {
+	--bg-color: #ffffff;
+	--sidebar-bg: #fafaf9;
+	--search-bg: #f4f3f1;
+	--code-bg: #f4f3f1;
+	--text-color: #111827;
+	--text-muted: #6b7280;
+	--border: #e5e7eb;
+	--accent: #2563eb;
+	--accent-alt: #1d4ed8;
+	--accent-light: #eff6ff;
+	--selection: #dbeafe;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:root:not([data-theme='light']) {
+		--bg-color: #0a0a0a;
+		--sidebar-bg: #111111;
+		--search-bg: #1a1a1a;
+		--code-bg: #1a1a1a;
+		--text-color: #ededed;
+		--text-muted: #a1a1aa;
+		--border: #262626;
+		--accent: #60a5fa;
+		--accent-alt: #93c5fd;
+		--accent-light: #1e3a5f;
+		--selection: #1e3a5f;
+	}
+}
+
+html:root[data-theme='dark'] {
+	--bg-color: #0a0a0a;
+	--sidebar-bg: #111111;
+	--search-bg: #1a1a1a;
+	--code-bg: #1a1a1a;
+	--text-color: #ededed;
+	--text-muted: #a1a1aa;
+	--border: #262626;
+	--accent: #60a5fa;
+	--accent-alt: #93c5fd;
+	--accent-light: #1e3a5f;
+	--selection: #1e3a5f;
+}
+
+code,
+pre,
+kbd,
+table td {
+	font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+strong,
+b {
+	font-weight: 600;
+}

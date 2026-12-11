@@ -16,13 +16,16 @@ export const FINANCE_CATEGORIES = [
 	'parts',
 	'accessories',
 	'administrative',
+	'insurance',
 	'fuel',
 	'other'
 ] as const;
+export type FinanceCategory = (typeof FINANCE_CATEGORIES)[number];
 export const DOC_TYPES = [
 	'service',
 	'quotation',
 	'papers',
+	'insurance',
 	'photo',
 	'notes',
 	'other',
@@ -112,6 +115,8 @@ export type UserSettings = {
 	locale: string;
 	number_format?: 'dot' | 'comma' | 'space' | null;
 	detected_number_format?: 'dot' | 'comma' | 'space' | null;
+	due_soon_window?: 'conservative' | 'balanced' | 'early';
+	session_days?: number;
 	display_name?: string | null;
 	notification_channels?: NotificationChannels;
 	favorite_vehicle?: string | null;

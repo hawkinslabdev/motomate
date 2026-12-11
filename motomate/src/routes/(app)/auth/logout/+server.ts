@@ -1,3 +1,4 @@
+import { SESSION_SCOPE_COOKIE } from '#lib/utils/session.js';
 import { lucia, isSecureCookie } from '#lib/auth/index.js';
 import { endSessionUrl, oidcCookie } from '#lib/auth/oidc.js';
 import { REAUTH_CLEARED, isReauthActive } from '#lib/auth/reauth.js';
@@ -19,6 +20,7 @@ export const POST: RequestHandler = async ({ locals, cookies, url }) => {
 		await lucia.invalidateSession(locals.session.id);
 		const blank = lucia.createBlankSessionCookie();
 		cookies.set(blank.name, blank.value, { path: '/', ...blank.attributes });
+		cookies.delete(SESSION_SCOPE_COOKIE, { path: '/' });
 	}
 
 	const target = wasOidc ? await endSessionUrl(url, idToken) : null;

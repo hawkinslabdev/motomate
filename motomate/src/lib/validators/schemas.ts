@@ -7,6 +7,7 @@ import {
 } from '../db/schema.js';
 import { DEFAULT_ODOMETER_UNIT, DISTANCE_UNITS, MEASUREMENT_UNITS } from '../utils/measurement.js';
 import { NUMBER_FORMATS } from '../utils/format.js';
+import { DUE_SOON_WINDOWS } from '../utils/tracker-status.js';
 
 const MeasurementUnitSchema = z.enum(MEASUREMENT_UNITS);
 const DistanceUnitSchema = z.enum(DISTANCE_UNITS);
@@ -174,6 +175,8 @@ export const UserSettingsSchema = z.object({
 	odometer_unit: DistanceUnitSchema.default(DEFAULT_ODOMETER_UNIT),
 	locale: z.string().default('en'),
 	number_format: z.enum(NUMBER_FORMATS).nullable().optional(),
+	due_soon_window: z.enum(DUE_SOON_WINDOWS).optional(),
+	session_days: z.number().int().min(1).max(365).optional(),
 	detected_number_format: z.enum(NUMBER_FORMATS).nullable().optional(),
 	display_name: z.string().min(1).max(80).trim().nullable().optional(),
 	notification_channels: NotificationChannelsSchema,

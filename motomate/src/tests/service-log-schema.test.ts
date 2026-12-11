@@ -10,7 +10,7 @@ const base = {
 	parts_used: []
 };
 
-describe('CreateServiceLogSchema — serviced_tracker_ids', () => {
+describe('CreateServiceLogSchema: serviced_tracker_ids', () => {
 	it('defaults to empty array when omitted', () => {
 		const parsed = CreateServiceLogSchema.parse(base);
 		expect(parsed.serviced_tracker_ids).toEqual([]);

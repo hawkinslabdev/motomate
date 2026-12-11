@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { DOC_TYPES } from '#lib/db/schema.js';
 	import { reveal } from '#lib/utils/reveal.js';
 	import { enhance } from '$app/forms';
 	import { untrack } from 'svelte';
@@ -70,14 +71,10 @@
 	let editAttachType = $state(untrack(() => 'service'));
 	let editShowLink = $state(false);
 
-	const docTypeEntries = Object.entries({
-		service: 'documents.types.service',
-		quotation: 'documents.types.quotation',
-		papers: 'documents.types.papers',
-		photo: 'documents.types.photo',
-		notes: 'documents.types.notes',
-		other: 'documents.types.other'
-	});
+	const docTypeEntries = DOC_TYPES.filter((t) => t !== 'route').map((t) => [
+		t,
+		'documents.types.' + t
+	]);
 
 	function handleEditAttachPick(e: Event) {
 		const input = e.target as HTMLInputElement;

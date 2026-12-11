@@ -436,9 +436,6 @@
 		font-family: var(--font-sans);
 		font-variant-numeric: tabular-nums;
 	}
-	.cost {
-		color: var(--status-ok);
-	}
 	.date {
 		flex-shrink: 0;
 		color: var(--text-subtle);

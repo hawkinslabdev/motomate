@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.0
+
+- Added: due soon warning and session length preferences in Settings, Preferences (#12, #39)
+- Added: insurance as a document type and spending category (#58)
+- Added: swipe down to close sheets on phones (#97)
+- Added: `motomate` command for account management from the server shell: list, create, reset password, change email and sign out sessions
+- Minor: onboarding has two steps, a Skip for now option and an optional last oil change
+- Minor: due and overdue tasks show a coloured label next to their name
+- Minor: refreshed dark mode, tooltips, dropdowns, mobile tabs, login on phones and spending totals
+- Fix: onboarding shows save errors and creates tasks with the displayed intervals
+- Fix: note document links display correctly on tablets, and the log form scrolls into view on phones
+- Fix: map tiles load without a referrer warning in Firefox
+
 ## 0.7.1
 
 - Fix: scale PDF attachments to A4 in maintenance reports (#126)

@@ -108,7 +108,7 @@
 							class="input-action"
 							href={stepUpHref}
 							data-sveltekit-reload
-							title={stepUpLabel}
+							data-tooltip={stepUpLabel}
 							aria-label={stepUpLabel}
 						>
 							<svg
@@ -512,9 +512,9 @@
 		gap: var(--space-3);
 		padding: var(--space-4);
 		margin-bottom: var(--space-4);
-		border-left: 3px solid var(--status-due);
+		border: 1px solid color-mix(in srgb, var(--status-due) 35%, var(--border));
 		background: color-mix(in srgb, var(--status-due) 6%, var(--bg));
-		border-radius: 0 8px 8px 0;
+		border-radius: 8px;
 	}
 	.proof-text {
 		margin: 0;

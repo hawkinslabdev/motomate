@@ -3,7 +3,7 @@
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import { untrack, tick } from 'svelte';
 	import { enhance } from '$app/forms';
-	import { beforeNavigate, goto } from '$app/navigation';
+	import { beforeNavigate, goto, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import TrackerCard from '#lib/components/ui/TrackerCard.svelte';
@@ -48,6 +48,14 @@
 	);
 
 	let loggingTracker = $state<string | null>(null);
+	let setupHint = $state(untrack(() => page.url.searchParams.has('setup')));
+
+	function closeSetupHint() {
+		setupHint = false;
+		const url = new URL(page.url.href);
+		url.searchParams.delete('setup');
+		replaceState(url, {});
+	}
 	let recentlyLoggedId = $state<string | null>(null);
 
 	$effect(() => {
@@ -329,7 +337,7 @@
 		<button
 			class="btn-primary"
 			disabled={viewMode === 'history'}
-			title={viewMode === 'history' ? $_('maintenance.addTask.historyDisabled') : ''}
+			data-tooltip={viewMode === 'history' ? $_('maintenance.addTask.historyDisabled') : undefined}
 			onclick={() =>
 				sheet.openSheet(AddTrackerForm, $_('maintenance.addTask.button'), {
 					vehicleId: data.vehicle.id,
@@ -685,6 +693,20 @@
 		<div class="tracker-backdrop" role="presentation" onclick={() => (trackerMenu = null)}></div>
 	{/if}
 
+	{#if setupHint}
+		<div class="setup-hint" role="status">
+			<p>{$_('maintenance.setupHint')}</p>
+			<button
+				type="button"
+				class="setup-hint-close"
+				aria-label={$_('common.close')}
+				onclick={closeSetupHint}
+			>
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+			</button>
+		</div>
+	{/if}
+
 	<div class="tracker-list">
 		{#each sortedTrackers as tracker}
 			{@const t = tracker}
@@ -714,6 +736,14 @@
 						onlogclick={(id) => {
 							loggingTracker = loggingTracker === id ? null : id;
 							historyTracker = null;
+							if (loggingTracker === id) {
+								setTimeout(() => {
+									const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+									document
+										.querySelector(`[data-log-form="${id}"]`)
+										?.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' });
+								}, 260);
+							}
 						}}
 						onhistoryclick={(id) => {
 							historyTracker = historyTracker === id ? null : id;
@@ -934,6 +964,48 @@
 <style>
 	/* View toggle */
 
+	.setup-hint {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		margin-bottom: var(--space-4);
+		padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+		border-radius: 10px;
+	}
+	.setup-hint p {
+		flex: 1;
+		margin: 0;
+		padding-top: 0.125rem;
+		font-size: var(--text-sm);
+		line-height: var(--leading-base);
+		color: var(--text-muted);
+	}
+	.setup-hint-close {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 32px;
+		height: 32px;
+		border: none;
+		border-radius: 8px;
+		background: none;
+		color: var(--text-subtle);
+		cursor: pointer;
+	}
+	.setup-hint-close:hover {
+		background: var(--bg-muted);
+		color: var(--text);
+	}
+	.setup-hint-close svg {
+		width: 14px;
+		height: 14px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+	}
 	.tracker-list {
 		display: flex;
 		flex-direction: column;
@@ -966,7 +1038,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border-strong);
 		border-radius: 8px;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 30;
 		min-width: 120px;
 		padding: 0.25rem;
@@ -1020,6 +1092,7 @@
 	/* Inline edit form (appears below entry) - matches vehicle detail page */
 	/* Log form */
 	.log-form {
+		scroll-margin-bottom: calc(5rem + env(safe-area-inset-bottom));
 		padding: 1.25rem;
 		background: var(--bg-subtle);
 		border-top: 1px solid var(--border);
@@ -1335,7 +1408,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border-strong);
 		border-radius: 8px;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 30;
 		min-width: 120px;
 		padding: 0.25rem;

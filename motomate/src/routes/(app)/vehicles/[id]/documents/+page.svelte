@@ -147,6 +147,7 @@
 		service: $_('documents.types.service'),
 		quotation: $_('documents.types.quotation'),
 		papers: $_('documents.types.papers'),
+		insurance: $_('documents.types.insurance'),
 		photo: $_('documents.types.photo'),
 		notes: $_('documents.types.notes'),
 		other: $_('documents.types.other'),

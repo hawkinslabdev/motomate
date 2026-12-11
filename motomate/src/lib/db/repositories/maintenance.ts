@@ -1,8 +1,9 @@
 import { eq, and } from 'drizzle-orm';
 import { addMonths, parseISO, formatISO } from 'date-fns';
 import { db, sqlite } from '../index.js';
-import { task_templates, active_trackers, vehicles, service_logs } from '../schema.js';
+import { task_templates, active_trackers, vehicles, service_logs, users } from '../schema.js';
 import { CreateTaskTemplateSchema } from '../../validators/schemas.js';
+import { DUE_SOON_WINDOWS } from '../../utils/tracker-status.js';
 import { getVehicleById, resolveVehicleDistanceMeasurement } from './vehicles.js';
 import type {
 	InsertTaskTemplate,
@@ -418,7 +419,10 @@ const HOUR_PRESET_TEMPLATES_BY_TYPE = {
 
 // Backwards compat
 
-function getPresetsForType(type: string, measurementUnit: MeasurementUnit = DEFAULT_ODOMETER_UNIT) {
+export function getPresetsForType(
+	type: string,
+	measurementUnit: MeasurementUnit = DEFAULT_ODOMETER_UNIT
+) {
 	if (measurementUnit === 'h') {
 		return (
 			HOUR_PRESET_TEMPLATES_BY_TYPE[type as keyof typeof HOUR_PRESET_TEMPLATES_BY_TYPE] ??
@@ -917,6 +921,15 @@ export async function deleteTracker(
 }
 
 // recalculates vehicle trackers in a single transaction and returns them to avoid extra reads
+const DUE_SOON: Record<
+	(typeof DUE_SOON_WINDOWS)[number],
+	{ factor: number; maxDistance: number; maxDays: number }
+> = {
+	conservative: { factor: 0.1, maxDistance: 250, maxDays: 7 },
+	balanced: { factor: 0.2, maxDistance: 500, maxDays: 14 },
+	early: { factor: 0.3, maxDistance: 1000, maxDays: 30 }
+};
+
 export async function recomputeTrackerStatuses(
 	vehicleId: string,
 	currentOdometer: number
@@ -933,6 +946,13 @@ export async function recomputeTrackerStatuses(
 		where: eq(active_trackers.vehicle_id, vehicleId),
 		with: { template: true }
 	});
+	const owner = vehicle
+		? await db.query.users.findFirst({
+				where: eq(users.id, vehicle.user_id),
+				columns: { settings: true }
+			})
+		: undefined;
+	const dueSoon = DUE_SOON[owner?.settings?.due_soon_window ?? 'balanced'];
 	const today = new Date().toISOString().slice(0, 10);
 	const now = new Date().toISOString();
 
@@ -1000,23 +1020,27 @@ export async function recomputeTrackerStatuses(
 		if (kmOverdue || dateOverdue) {
 			status = 'overdue';
 		} else {
-			// TODO: expose DUE_SOON_FACTOR as a user setting in profile settings page
-			const DUE_SOON_FACTOR = 0.2;
 			const intervalMeasurement = interval.interval_measurement ?? template.interval_km;
 			// Min window is unit-aware: 50 for km/mi (meaningful look-ahead), 1 for hours
 			const minWindow = interval.basis === 'duration' ? 1 : 50;
 			const kmWindow = intervalMeasurement
-				? Math.min(500, Math.max(minWindow, Math.round(intervalMeasurement * DUE_SOON_FACTOR)))
+				? Math.min(
+						dueSoon.maxDistance,
+						Math.max(minWindow, Math.round(intervalMeasurement * dueSoon.factor))
+					)
 				: interval.basis === 'duration'
 					? 1
-					: 500;
+					: dueSoon.maxDistance;
 			const kmDueSoon =
 				nextDueMeasurementValue != null &&
 				areMeasurementsComparable(vehicleMeasurement, nextDueMeasurementValue) &&
 				vehicleMeasurement.value >= nextDueMeasurementValue.value - kmWindow;
 			const dayWindow = template.interval_months
-				? Math.min(14, Math.max(3, Math.round(template.interval_months * 30 * DUE_SOON_FACTOR)))
-				: 7;
+				? Math.min(
+						dueSoon.maxDays,
+						Math.max(3, Math.round(template.interval_months * 30 * dueSoon.factor))
+					)
+				: dueSoon.maxDays / 2;
 			const dateDueSoon =
 				nextDueAt !== null &&
 				new Date(nextDueAt).getTime() - Date.now() < dayWindow * 24 * 60 * 60 * 1000;

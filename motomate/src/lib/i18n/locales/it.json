@@ -55,7 +55,7 @@
 		"theme": "Tema",
 		"login": {
 			"title": "Accedi",
-			"subtitle": "Inserisci la tua email per continuare",
+			"subtitle": "Accedi a MotoMate",
 			"email": "Email",
 			"password": "Password",
 			"showPassword": "Mostra password",
@@ -128,42 +128,30 @@
 			"newEmail": "Nuovo indirizzo email",
 			"newPassword": "Nuova password",
 			"confirmPassword": "Conferma password",
-			"submit": "Salva e continua →",
+			"submit": "Salva e continua",
 			"skip": "Salta per ora"
 		},
 		"welcome": {
 			"title": "Benvenuto su MotoMate",
-			"description": "Aggiungiamo il tuo primo veicolo e impostiamo un programma di manutenzione. Richiede circa un minuto.",
-			"submit": "Inizia →",
-			"skipWarning": "Ricorda di aggiornare la tua email e password in Impostazioni → Account prima di attivarti.",
-			"nameLabel": "Il tuo nome",
-			"namePlaceholder": "Es. Marco"
+			"skip": "Salta per ora"
 		},
 		"type": {
 			"title": "Che tipo di veicolo?"
 		},
 		"details": {
 			"title": "Raccontaci del tuo veicolo",
-			"name": "Nome",
 			"make": "Marca",
 			"model": "Modello",
 			"year": "Anno",
-			"vin": "Telaio",
-			"licensePlate": "Targa",
 			"placeholders": {
-				"name": "es. Honda Grom",
 				"make": "es. Honda",
-				"model": "es. CB500F",
-				"vin": "opzionale",
-				"licensePlate": "es. AB-123 CD"
+				"model": "es. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Lettura attuale del contachilometri",
-			"description": "Imposta la base per gli intervalli di manutenzione basati sui km.",
 			"placeholder": "0",
-			"hoursTitle": "Lettura oraria attuale",
-			"hoursDescription": "Imposta la base per gli intervalli di manutenzione basati sulle ore."
+			"hoursTitle": "Lettura oraria attuale"
 		},
 		"presets": {
 			"title": "Quali attività di manutenzione?",
@@ -179,47 +167,29 @@
 				"cable_check": "Cavi e deragliatori",
 				"battery": "Controllo batteria"
 			},
-			"intervals": {
-				"oil": "ogni 5.000 km / 12 mesi",
-				"tire": "controllo mensile",
-				"chain_lube": "ogni 500 km",
-				"chain_tension": "ogni 500 km",
-				"brake": "ogni 10.000 km / 2 anni",
-				"belt": "ogni 10.000 km / 12 mesi",
-				"air_filter": "ogni 6.000–15.000 km / 12–24 mesi",
-				"cable_check": "annualmente",
-				"battery": "annualmente"
-			},
 			"descriptions": {
 				"chain_lube": "Pulire e lubrificare la catena",
 				"chain_tension": "Controllare e regolare la tensione della catena"
 			},
 			"hoursEmpty": "I veicoli a ore partono senza preset di distanza. Puoi aggiungere intervalli orari da Manutenzione dopo la configurazione.",
-			"hourIntervals": {
-				"oil": "ogni 15 h",
-				"tire": "ogni 20 h",
-				"chain_lube": "ogni 5 h",
-				"chain_tension": "ogni 10 h",
-				"brake": "ogni 25 h"
-			}
+			"every": "ogni {interval}",
+			"months": "{count, plural, =1 {1 mese} other {# mesi}}"
 		},
 		"lastService": {
 			"title": "Ultimo cambio olio",
-			"description": "Facoltativo. Aiuta a calcolare quando è previsto il prossimo intervento.",
 			"date": "Data",
 			"odometer": "Contachilometri al servizio",
-			"skip": "Salta questo passaggio",
 			"setupNote": "Ultimo servizio (inserito durante la configurazione)",
 			"hoursReading": "Ore al servizio"
 		},
 		"summary": {
-			"title": "Sei pronto!",
-			"submit": "Apri il mio garage →"
+			"submit": "Crea veicolo",
+			"error": "Impossibile salvare il veicolo. Controlla i dati e riprova."
 		},
 		"nav": {
 			"back": "← Indietro",
 			"stepOf": "{step} di {total}",
-			"continueBtn": "Continua →"
+			"continueBtn": "Continua"
 		}
 	},
 	"dashboard": {
@@ -452,7 +422,7 @@
 			},
 			"actions": {
 				"cancel": "Annulla",
-				"submit": "Aggiungi veicolo →"
+				"submit": "Aggiungi veicolo"
 			}
 		},
 		"edit": {
@@ -555,6 +525,7 @@
 						"catParts": "Ricambi",
 						"catAccessories": "Accessori",
 						"catAdministrative": "Amministrativo",
+						"catInsurance": "Assicurazione",
 						"catFuel": "Carburante",
 						"catOther": "Altro",
 						"documentInApp": "Questo documento e disponibile nella tua libreria documenti MotoMate.",
@@ -693,7 +664,7 @@
 				"due": "dovuto",
 				"overdue": "in ritardo"
 			},
-			"logNow": "Registra ora →",
+			"logNow": "Registra intervento",
 			"edit": "Modifica",
 			"delete": "Elimina",
 			"every": "Ogni {interval}",
@@ -748,7 +719,8 @@
 			"description": "Questo posticipa il tracker di un intervallo. Non verrà registrato alcun servizio.",
 			"confirm": "Salta",
 			"cancel": "Annulla"
-		}
+		},
+		"setupHint": "Gli intervalli partono dalla lettura attuale. Registra un intervento passato per correggerli."
 	},
 	"finance": {
 		"title": "Spese",
@@ -813,6 +785,7 @@
 			"parts": "Ricambi",
 			"accessories": "Accessori",
 			"administrative": "Amministrativo",
+			"insurance": "Assicurazione",
 			"fuel": "Carburante",
 			"other": "Altro"
 		},
@@ -887,6 +860,7 @@
 			"service": "Servizio",
 			"quotation": "Preventivo",
 			"papers": "Carta",
+			"insurance": "Assicurazione",
 			"photo": "Foto",
 			"notes": "Note",
 			"other": "Altro",
@@ -911,6 +885,14 @@
 			"currency": "Valuta",
 			"numberFormat": "Formato numerico",
 			"numberFormatAuto": "Automatico",
+			"dueSoonWindow": "Avviso di scadenza vicina",
+			"dueSoonWindows": {
+				"conservative": "Poco prima della scadenza",
+				"balanced": "Bilanciato",
+				"early": "Con largo anticipo"
+			},
+			"sessionDays": "Resta connesso per",
+			"sessionDaysOption": "{count, plural, =1 {1 giorno} other {# giorni}}",
 			"odometerUnit": "Unità contachilometri",
 			"saved": "Preferenze salvate",
 			"submit": "Salva preferenze",
@@ -923,7 +905,7 @@
 			"avatarOption": "Opzione avatar {n}",
 			"avatarShuffle": "Mescola",
 			"avatarCredits": "Crediti avatar",
-			"subtitle": "Foto profilo, nome visualizzato, lingua, valuta, unità e tema.",
+			"subtitle": "Foto profilo, nome visualizzato, lingua, valuta, formato numeri, avviso di scadenza, durata sessione, unità e tema.",
 			"displayName": "Nome visualizzato",
 			"displayNamePlaceholder": "Il tuo nome"
 		},

@@ -55,7 +55,7 @@
 		"theme": "Temă",
 		"login": {
 			"title": "Autentificare",
-			"subtitle": "Introdu adresa de email pentru a continua",
+			"subtitle": "Conectează-te la MotoMate",
 			"email": "Email",
 			"password": "Parolă",
 			"showPassword": "Afișează parola",
@@ -128,41 +128,29 @@
 			"newEmail": "Adresă nouă de email",
 			"newPassword": "Parolă nouă",
 			"confirmPassword": "Confirmă parola",
-			"submit": "Salvează și continuă →",
+			"submit": "Salvează și continuă",
 			"skip": "Omite momentan"
 		},
 		"welcome": {
 			"title": "Bun venit la MotoMate",
-			"description": "Hai să adăugăm primul tău vehicul și să configurăm un program de întreținere. Durează aproximativ un minut.",
-			"submit": "Să începem →",
-			"skipWarning": "Nu uita să îți actualizezi emailul și parola în Setări → Cont înainte de lansarea în producție.",
-			"nameLabel": "Numele tău",
-			"namePlaceholder": "de ex. Andrei"
+			"skip": "Sari peste acum"
 		},
 		"type": {
 			"title": "Ce fel de vehicul este?"
 		},
 		"details": {
 			"title": "Spune-ne despre vehiculul tău",
-			"name": "Pseudonim / Nume",
 			"make": "Marcă",
 			"model": "Model",
 			"year": "An",
-			"vin": "VIN (Serie șasiu)",
-			"licensePlate": "Număr înmatriculare",
 			"placeholders": {
-				"name": "de ex. Honda mea",
 				"make": "de ex. Honda",
-				"model": "de ex. CB500F",
-				"vin": "opțional",
-				"licensePlate": "de ex. B-123-AAA"
+				"model": "de ex. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Citirea curentă a odometrului",
-			"description": "Setează valoarea de bază pentru intervalele de întreținere calculate în km.",
 			"hoursTitle": "Citirea curentă a orelor de funcționare",
-			"hoursDescription": "Setează valoarea de bază pentru intervalele de întreținere calculate în ore.",
 			"placeholder": "0"
 		},
 		"presets": {
@@ -180,46 +168,28 @@
 				"cable_check": "Verificare cabluri și manete",
 				"battery": "Verificare baterie"
 			},
-			"intervals": {
-				"oil": "la fiecare 5.000 km / 12 luni",
-				"tire": "verificare lunară",
-				"chain_lube": "la fiecare 500 km",
-				"chain_tension": "la fiecare 500 km",
-				"brake": "la fiecare 10.000 km / 2 ani",
-				"belt": "la fiecare 10.000 km / 12 luni",
-				"air_filter": "la fiecare 6.000–15.000 km / 12–24 luni",
-				"cable_check": "anual",
-				"battery": "anual"
-			},
 			"descriptions": {
 				"chain_lube": "Curățarea și lubrifierea lanțului",
 				"chain_tension": "Verificarea și reglarea tensiunii lanțului"
 			},
-			"hourIntervals": {
-				"oil": "la fiecare 15 h",
-				"tire": "la fiecare 20 h",
-				"chain_lube": "la fiecare 5 h",
-				"chain_tension": "la fiecare 10 h",
-				"brake": "la fiecare 25 h"
-			}
+			"every": "la fiecare {interval}",
+			"months": "{count, plural, =1 {1 lună} other {# luni}}"
 		},
 		"lastService": {
 			"title": "Ultimul schimb de ulei",
-			"description": "Opțional: ajută la calcularea momentului în care este scadent următorul service.",
 			"date": "Dată",
 			"odometer": "Odometru la momentul reviziei",
 			"hoursReading": "Ore de funcționare la revizie",
-			"skip": "Omite acest pas",
 			"setupNote": "Ultimul service (introdus în timpul configurării)"
 		},
 		"summary": {
-			"title": "Totul este pregătit!",
-			"submit": "Deschide garajul meu →"
+			"submit": "Creează vehiculul",
+			"error": "Vehiculul nu a putut fi salvat. Verifică datele și încearcă din nou."
 		},
 		"nav": {
 			"back": "← Înapoi",
 			"stepOf": "{step} din {total}",
-			"continueBtn": "Continuă →"
+			"continueBtn": "Continuă"
 		}
 	},
 	"dashboard": {
@@ -319,7 +289,7 @@
 			},
 			"actions": {
 				"cancel": "Anulează",
-				"submit": "Adaugă vehicul →"
+				"submit": "Adaugă vehicul"
 			}
 		},
 		"detail": {
@@ -534,6 +504,7 @@
 						"catParts": "Piese",
 						"catAccessories": "Accesorii",
 						"catAdministrative": "Administrative",
+						"catInsurance": "Asigurare",
 						"catFuel": "Combustibil",
 						"catOther": "Altele",
 						"documentInApp": "Acest document este disponibil în biblioteca ta de documente MotoMate.",
@@ -697,7 +668,7 @@
 				"due": "scadent",
 				"overdue": "depășit"
 			},
-			"logNow": "Înregistrează acum →",
+			"logNow": "Înregistrează service",
 			"edit": "Editează",
 			"delete": "Șterge",
 			"notScheduled": "Neprogramat",
@@ -748,7 +719,8 @@
 			"description": "Această acțiune amână monitorizarea cu un interval. Nu va fi înregistrat niciun service.",
 			"confirm": "Omite",
 			"cancel": "Anulează"
-		}
+		},
+		"setupHint": "Intervalele se calculează de la citirea de azi. Înregistrează un service anterior pentru a le ajusta."
 	},
 	"finance": {
 		"title": "Cheltuieli",
@@ -813,6 +785,7 @@
 			"parts": "Piese",
 			"accessories": "Accesorii",
 			"administrative": "Administrative",
+			"insurance": "Asigurare",
 			"fuel": "Combustibil",
 			"other": "Altele"
 		},
@@ -880,6 +853,7 @@
 			"service": "Service",
 			"quotation": "Deviz / Ofertă preț",
 			"papers": "Acte / Documente",
+			"insurance": "Asigurare",
 			"photo": "Fotografie",
 			"notes": "Note",
 			"other": "Altul",
@@ -924,6 +898,14 @@
 			"currency": "Monedă",
 			"numberFormat": "Format numeric",
 			"numberFormatAuto": "Automat",
+			"dueSoonWindow": "Avertizare scadență apropiată",
+			"dueSoonWindows": {
+				"conservative": "Chiar înainte de scadență",
+				"balanced": "Echilibrat",
+				"early": "Din timp"
+			},
+			"sessionDays": "Rămâi conectat timp de",
+			"sessionDaysOption": "{count, plural, =1 {1 zi} other {# zile}}",
 			"odometerUnit": "Unitate odometru",
 			"saved": "Preferințe salvate",
 			"submit": "Salvează preferințele",
@@ -936,7 +918,7 @@
 			"avatarOption": "Opțiunea de avatar {n}",
 			"avatarShuffle": "Amestecă",
 			"avatarCredits": "Credite avatare",
-			"subtitle": "Fotografie de profil, nume afișat, limbă, monedă, unitate și temă.",
+			"subtitle": "Fotografie de profil, nume afișat, limbă, monedă, format numeric, avertizare scadență, durata sesiunii, unitate și temă.",
 			"displayName": "Nume afișat",
 			"displayNamePlaceholder": "Numele tău"
 		},

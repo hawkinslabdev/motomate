@@ -202,7 +202,7 @@
 					/>
 					<span
 						class="input-suffix"
-						title="{vehicleUnitTitle} · {$_('vehicle.edit.measurementUnit.locked')}"
+						data-tooltip="{vehicleUnitTitle} · {$_('vehicle.edit.measurementUnit.locked')}"
 						aria-hidden="true"
 					>
 						{data.vehicle.odometer_unit}

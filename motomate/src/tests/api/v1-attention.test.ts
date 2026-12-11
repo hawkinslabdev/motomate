@@ -213,7 +213,7 @@ describe('GET /vehicles/:id/attention (single vehicle)', () => {
 	});
 });
 
-describe('GET /vehicles/:id/attention — hour-based vehicle (h)', () => {
+describe('GET /vehicles/:id/attention: hour-based vehicle (h)', () => {
 	const hVehicle = { id: 'v_h', user_id: 'u_1', name: 'KTM 500', odometer_unit: 'h' } as any;
 
 	const hOverdueTracker = {
@@ -305,14 +305,14 @@ describe('GET /vehicles/:id/attention — hour-based vehicle (h)', () => {
 		expect(body.data.due[0]).not.toHaveProperty('due_in_km');
 	});
 
-	it('upcoming threshold is 10h not 500 for h vehicle — near tracker included', async () => {
+	it('upcoming threshold is 10h not 500 for h vehicle: near tracker included', async () => {
 		vi.mocked(getTrackersByVehicle).mockResolvedValue([hNearTracker]);
 		const body = await (await vehicleAttention(event(mockUser, { id: 'v_h' }))).json();
 		expect(body.data.upcoming).toHaveLength(1);
 		expect(body.data.upcoming[0].due_in).toBe(8);
 	});
 
-	it('upcoming threshold is 10h — tracker at 101h not included when 100h current', async () => {
+	it('upcoming threshold is 10h: tracker at 101h not included when 100h current', async () => {
 		const veryFarHTracker = { ...hNearTracker, next_due_odometer: 115 };
 		vi.mocked(getTrackersByVehicle).mockResolvedValue([veryFarHTracker]);
 		const body = await (await vehicleAttention(event(mockUser, { id: 'v_h' }))).json();
