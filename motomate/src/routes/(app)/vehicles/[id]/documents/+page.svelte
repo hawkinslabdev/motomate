@@ -106,7 +106,7 @@
 		if (shallow && type === 'goto') return;
 
 		if (_restoreFocusEl) {
-			(_restoreFocusEl as HTMLInputElement).focus();
+			_restoreFocusEl.focus({ preventScroll: true });
 			if (_restoreCursorPos !== null) {
 				(_restoreFocusEl as HTMLInputElement).setSelectionRange?.(
 					_restoreCursorPos,
@@ -255,14 +255,17 @@
 		return titleOverrides[doc.id] || doc.title || doc.name;
 	}
 
-	// After navigation, so SvelteKit's own scroll reset does not cancel ours
-	afterNavigate(({ shallow, type }) => {
-		if (shallow && type === 'goto') return;
-		if (!highlightId) return;
+	afterNavigate(({ shallow, type, from, to }) => {
+		if (shallow || type === 'popstate' || !highlightId) return;
+		if (
+			from?.url.pathname === to?.url.pathname &&
+			from?.url.searchParams.get('highlight') === highlightId
+		)
+			return;
 		tick().then(() => {
 			document
 				.getElementById(`doc-${highlightId}`)
-				?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+				?.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
 		});
 	});
 
@@ -392,7 +395,7 @@
 	<EmptyState title={$_('documents.empty.title')} description={$_('documents.empty.description')} />
 {:else if viewMode === 'table'}
 	<div class="doc-list">
-		{#each data.docs as doc}
+		{#each data.docs as doc (doc.id)}
 			<div
 				id="doc-{doc.id}"
 				class="doc-row"
@@ -481,11 +484,11 @@
 	</div>
 {:else}
 	<div class="timeline">
-		{#each Object.entries(timelineDocs()) as [month, docs]}
+		{#each Object.entries(timelineDocs()) as [month, docs] (month)}
 			<div class="timeline-month">
 				<div class="month-label">{month}</div>
 				<div class="month-divider"></div>
-				{#each docs as doc}
+				{#each docs as doc (doc.id)}
 					<div
 						id="doc-{doc.id}"
 						class="timeline-entry"
@@ -907,11 +910,12 @@
 			grid-column: 1 / -1;
 		}
 		.doc-row {
-			align-items: flex-start;
-			flex-wrap: wrap;
+			gap: var(--space-2);
 		}
-		.doc-info {
-			flex-basis: calc(100% - 3rem);
+		.doc-name,
+		.entry-title {
+			white-space: normal;
+			overflow-wrap: anywhere;
 		}
 	}
 	.month-label::first-letter {

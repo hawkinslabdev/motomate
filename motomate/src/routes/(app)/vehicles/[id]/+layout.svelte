@@ -153,7 +153,7 @@
 
 	function closeTabMenu(refocus = false) {
 		tabMenuOpen = false;
-		if (refocus) tabMenuBtn?.focus();
+		if (refocus) tabMenuBtn?.focus({ preventScroll: true });
 	}
 
 	function handleTabMenuWindowClick(e: MouseEvent) {
@@ -177,11 +177,12 @@
 	$effect(() => {
 		void activeTabId;
 		tick().then(() => {
-			tabsEl?.querySelector('.vtab--active')?.scrollIntoView({
-				block: 'nearest',
-				inline: 'nearest',
-				behavior: 'smooth'
-			});
+			const active = tabsEl?.querySelector('.vtab--active');
+			if (!tabsEl || !active) return;
+			const { left, right } = tabsEl.getBoundingClientRect();
+			const tab = active.getBoundingClientRect();
+			if (tab.left < left) tabsEl.scrollBy({ left: tab.left - left });
+			else if (tab.right > right) tabsEl.scrollBy({ left: tab.right - right });
 		});
 	});
 
