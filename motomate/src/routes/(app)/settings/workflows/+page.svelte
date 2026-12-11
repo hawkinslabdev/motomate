@@ -1011,4 +1011,7 @@
 		font-size: var(--text-sm);
 		color: var(--text);
 	}
+	.exclude-row .toggle-btn::after {
+		content: none;
+	}
 </style>

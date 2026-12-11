@@ -12,7 +12,7 @@ class ToastStore {
 
 	add(message: string, type: ToastType = 'info', duration?: number) {
 		const id = Math.random().toString(36).slice(2);
-		const defaultDuration = type === 'success' ? 5000 : type === 'info' ? 4000 : 0;
+		const defaultDuration = type === 'error' ? 10_000 : type === 'success' ? 5000 : 4000;
 		const resolved = duration ?? defaultDuration;
 		this.items = [...this.items, { id, type, message, duration: resolved }];
 		if (resolved !== 0) {

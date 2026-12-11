@@ -1210,13 +1210,13 @@
 				"allowDeleteDesc": "KI-Clients können Serviceeinträge, Stände, Notizen und Ausgaben löschen. Das ist endgültig.",
 				"endpoint": "Endpunkt",
 				"config": "Client-Konfiguration",
-				"guideLink": "Agent-Anleitung",
-				"note": "Leseschlüssel erhalten Lese-Tools.",
+				"guideLink": "Anleitung für LLMs ansehen",
+				"note": "Schlüssel mit Leserechten können keine Daten ändern.",
 				"keyAccess": "MCP-Zugriff",
 				"keyBadge": "MCP",
 				"keyOn": "MCP aktivieren",
 				"keyOff": "MCP deaktivieren",
-				"oidcNote": "Clients mit OAuth-Unterstützung melden sich auch mit {provider} an, ohne API-Schlüssel."
+				"oidcNote": "Clients mit OAuth-Unterstützung melden sich mit {provider} an."
 			}
 		},
 		"integrations": {
@@ -1244,8 +1244,8 @@
 				"urlLabel": "Server-URL",
 				"tokenLabel": "API-Token",
 				"tokenHint": "Lege eines in paperless-ngx unter Einstellungen, dann API-Token an.",
-				"includeReportsLabel": "Wartungsberichte ebenfalls archivieren",
-				"includeReportsHint": "Von MotoMate erzeugte Berichte werden standardmäßig übersprungen, da du sie neu erzeugen kannst. Aktiviere dies, um sie auch in paperless zu behalten."
+				"includeReportsLabel": "Wartungsberichte archivieren",
+				"includeReportsHint": "Sendet von MotoMate erstellte Wartungsberichte an paperless. Standardmäßig aus."
 			},
 			"sync": {
 				"title": "Alles synchronisieren",

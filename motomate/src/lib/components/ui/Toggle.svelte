@@ -2,8 +2,9 @@
 	let {
 		checked = $bindable(false),
 		label,
-		type = 'button'
-	}: { checked?: boolean; label: string; type?: 'button' | 'submit' } = $props();
+		type = 'button',
+		small = false
+	}: { checked?: boolean; label: string; type?: 'button' | 'submit'; small?: boolean } = $props();
 </script>
 
 <button
@@ -11,6 +12,7 @@
 	role="switch"
 	class="toggle-btn"
 	class:toggle-btn--on={checked}
+	class:toggle-btn--sm={small}
 	aria-checked={checked}
 	aria-label={label}
 	onclick={() => {

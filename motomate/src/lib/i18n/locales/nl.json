@@ -1164,7 +1164,7 @@
 				"expiry30": "30 dagen",
 				"expiry90": "90 dagen (aanbevolen)",
 				"expiry365": "1 jaar",
-				"expiryNone": "Nooit verlopen",
+				"expiryNone": "Verloopt niet",
 				"prefix": "Sleutel",
 				"expires": "Verloopt",
 				"neverExpires": "Verloopt nooit",
@@ -1191,7 +1191,7 @@
 				"deleteKey": "Verwijderen",
 				"deleteKeyConfirm": "Verwijdering bevestigen",
 				"restoreKey": "Herstellen",
-				"errorNameTaken": "Die naam is al in gebruik.",
+				"errorNameTaken": "De gekozen naam is al in gebruik.",
 				"expiresOn": "Verloopt {date}",
 				"expiredOn": "Verlopen {date}",
 				"newKey": "Nieuwe sleutel"
@@ -1210,13 +1210,13 @@
 				"allowDeleteDesc": "AI-clients kunnen onderhoud, standen, notities en uitgaven verwijderen. Dit is definitief.",
 				"endpoint": "Endpoint",
 				"config": "Clientconfiguratie",
-				"guideLink": "Agenthandleiding",
-				"note": "Leessleutels krijgen leestools.",
+				"guideLink": "Bekijk instructies voor LLM's",
+				"note": "Sleutels met leesrechten kunnen geen gegevens wijzigen.",
 				"keyAccess": "MCP-toegang",
 				"keyBadge": "MCP",
 				"keyOn": "MCP inschakelen",
 				"keyOff": "MCP uitschakelen",
-				"oidcNote": "Clients met OAuth-ondersteuning kunnen ook inloggen met {provider}, zonder API-sleutel."
+				"oidcNote": "Clients met OAuth-ondersteuning loggen in met {provider}."
 			}
 		},
 		"integrations": {
@@ -1244,8 +1244,8 @@
 				"urlLabel": "Server-URL",
 				"tokenLabel": "API-token",
 				"tokenHint": "Maak er een aan in paperless-ngx onder Instellingen, daarna API-tokens.",
-				"includeReportsLabel": "Onderhoudsrapporten ook archiveren",
-				"includeReportsHint": "Rapporten die MotoMate genereert worden standaard overgeslagen, je kunt ze opnieuw maken. Zet dit aan om ze ook in paperless te bewaren."
+				"includeReportsLabel": "Onderhoudsrapporten archiveren",
+				"includeReportsHint": "Stuurt onderhoudsrapporten van MotoMate naar paperless. Staat standaard uit."
 			},
 			"sync": {
 				"title": "Alles synchroniseren",

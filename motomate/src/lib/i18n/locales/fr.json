@@ -1210,13 +1210,13 @@
 				"allowDeleteDesc": "Les clients IA peuvent supprimer entretiens, relevés, notes et dépenses. C'est définitif.",
 				"endpoint": "Point de terminaison",
 				"config": "Configuration client",
-				"guideLink": "Guide pour agents",
-				"note": "Les clés en lecture obtiennent les outils de lecture.",
+				"guideLink": "Voir les instructions pour les LLM",
+				"note": "Les clés en lecture seule ne peuvent pas modifier les données.",
 				"keyAccess": "Accès MCP",
 				"keyBadge": "MCP",
 				"keyOn": "Activer MCP",
 				"keyOff": "Désactiver MCP",
-				"oidcNote": "Les clients compatibles OAuth peuvent aussi se connecter avec {provider}, sans clé API."
+				"oidcNote": "Les clients compatibles OAuth se connectent avec {provider}."
 			}
 		},
 		"integrations": {
@@ -1244,8 +1244,8 @@
 				"urlLabel": "URL du serveur",
 				"tokenLabel": "Jeton API",
 				"tokenHint": "Creez-en un dans paperless-ngx sous Parametres, puis Jetons API.",
-				"includeReportsLabel": "Archiver aussi les rapports d entretien",
-				"includeReportsHint": "Les rapports generes par MotoMate sont ignores par defaut car vous pouvez les regenerer. Activez ceci pour les conserver aussi dans paperless."
+				"includeReportsLabel": "Archiver les rapports d'entretien",
+				"includeReportsHint": "Envoie à paperless les rapports d'entretien créés par MotoMate. Désactivé par défaut."
 			},
 			"sync": {
 				"title": "Tout synchroniser",

@@ -465,6 +465,18 @@ button[disabled] {
 .toggle-btn--on .toggle-thumb {
 	transform: translateX(1rem);
 }
+.toggle-btn--sm {
+	width: 1.75rem;
+	height: 1rem;
+	margin-top: 0;
+}
+.toggle-btn--sm .toggle-thumb {
+	width: calc(1rem - 4px);
+	height: calc(1rem - 4px);
+}
+.toggle-btn--sm.toggle-btn--on .toggle-thumb {
+	transform: translateX(0.75rem);
+}
 
 /* Small text links get a taller tap area on touch screens */
 @media (pointer: coarse) {

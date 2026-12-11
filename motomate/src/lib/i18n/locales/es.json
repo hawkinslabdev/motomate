@@ -1210,13 +1210,13 @@
 				"allowDeleteDesc": "Los clientes de IA pueden eliminar servicios, lecturas, notas y gastos. Es permanente.",
 				"endpoint": "Endpoint",
 				"config": "Configuración del cliente",
-				"guideLink": "Guía para agentes",
-				"note": "Las claves de lectura obtienen herramientas de lectura.",
+				"guideLink": "Ver instrucciones para LLM",
+				"note": "Las claves de solo lectura no pueden modificar datos.",
 				"keyAccess": "Acceso MCP",
 				"keyBadge": "MCP",
 				"keyOn": "Activar MCP",
 				"keyOff": "Desactivar MCP",
-				"oidcNote": "Los clientes compatibles con OAuth también pueden iniciar sesión con {provider}, sin clave API."
+				"oidcNote": "Los clientes compatibles con OAuth inician sesión con {provider}."
 			}
 		},
 		"integrations": {
@@ -1244,8 +1244,8 @@
 				"urlLabel": "URL del servidor",
 				"tokenLabel": "Token de API",
 				"tokenHint": "Crea uno en paperless-ngx en Ajustes y luego Tokens de API.",
-				"includeReportsLabel": "Archivar tambien los informes de mantenimiento",
-				"includeReportsHint": "Los informes generados por MotoMate se omiten por defecto porque puedes volver a generarlos. Activa esto para conservarlos tambien en paperless."
+				"includeReportsLabel": "Archivar informes de mantenimiento",
+				"includeReportsHint": "Envía a paperless los informes de mantenimiento creados por MotoMate. Desactivado de forma predeterminada."
 			},
 			"sync": {
 				"title": "Sincronizar todo",
