@@ -14,11 +14,11 @@ The MCP server is off for every account by default.
 1. Go to **Settings**, **Developer**.
 2. Turn on **MCP server**.
 
-![MCP server switch off](/images/mcp-off.png)
+![MCP server switch off](/images/mcp-off.webp){width="576" height="84"}
 
 The card then contains the **Allow deletes** switch, the endpoint address and a client configuration.
 
-![MCP server switch on, with Allow deletes, endpoint and client configuration](/images/mcp-on.png)
+![MCP server switch on, with Allow deletes, endpoint and client configuration](/images/mcp-on.webp){width="576" height="685"}
 
 ## Create an API key
 
@@ -27,7 +27,7 @@ The card then contains the **Allow deletes** switch, the endpoint address and a 
 3. Keep **MCP access** checked.
 4. Select **Create key** and copy the key.
 
-![New API key form with MCP access checked](/images/mcp-key-create.png)
+![New API key form with MCP access on](/images/mcp-key-create.webp){width="526" height="295"}
 
 Keys with MCP access have an **MCP** label. To change MCP access of an existing key, open the key menu and select **Enable MCP** or **Disable MCP**.
 
