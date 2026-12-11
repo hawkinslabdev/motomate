@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 describe('FormData multi-checkbox reading', () => {
-	it('Object.fromEntries drops duplicate keys — the original bug', () => {
+	it('Object.fromEntries drops duplicate keys: the original bug', () => {
 		const fd = new FormData();
 		fd.append('reset_trackers', 'tracker-a');
 		fd.append('reset_trackers', 'tracker-b');
@@ -10,7 +10,7 @@ describe('FormData multi-checkbox reading', () => {
 		expect(raw.reset_trackers).toBe('tracker-c');
 	});
 
-	it('getAll() captures all values — the fix', () => {
+	it('getAll() captures all values: the fix', () => {
 		const fd = new FormData();
 		fd.append('reset_trackers', 'tracker-a');
 		fd.append('reset_trackers', 'tracker-b');

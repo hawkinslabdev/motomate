@@ -134,6 +134,11 @@
 		<div class="tracker-info">
 			<div class="tracker-name">
 				{tracker.template.name}
+				{#if tracker.status === 'due' || tracker.status === 'overdue'}
+					<span class="status-label status-label--{tracker.status}">
+						{$_('maintenance.tracker.status.' + tracker.status)}
+					</span>
+				{/if}
 				{#if tracker.reminder_only}
 					<span class="reminder-badge">{$_('maintenance.tracker.reminderBadge')}</span>
 				{/if}
@@ -143,12 +148,10 @@
 					<span>{$_('maintenance.tracker.every', { values: { interval } })}</span>
 				{/if}
 				{#if !forecastMode && (tracker.next_due_measurement || tracker.next_due_odometer || tracker.next_due_at)}
-					{#if interval}<span class="meta-sep">·</span>{/if}
 					<span>{$_('maintenance.tracker.next', { values: { info: nextInfo() } })}</span>
 				{/if}
 				{#if forecastMode}
 					{#if forecastData?.odometer}
-						<span class="meta-sep">·</span>
 						<span class="forecast-info">
 							{$_('maintenance.forecast.estimated')}
 							{formatMeasurement(forecastData.odometer, tl(vehicleUnit), locale)}
@@ -174,7 +177,6 @@
 							{/if}
 						</span>
 					{:else if forecastDateEstimate}
-						<span class="meta-sep">·</span>
 						<span class="forecast-info">
 							{$_('maintenance.forecast.estimatedDate', { values: { date: forecastDateEstimate } })}
 						</span>
@@ -276,10 +278,8 @@
 <style>
 	.tracker-card {
 		position: relative;
-		border-left: 3px solid var(--border);
 		padding: 1rem 0.5rem 1rem 1.25rem;
 		background: var(--bg);
-		transition: border-left-color 0.15s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 	.tracker-card::before {
 		content: '';
@@ -299,12 +299,6 @@
 	.tracker-card:hover::before {
 		opacity: 1;
 	}
-	.tracker-card--due {
-		border-left-color: var(--status-due);
-	}
-	.tracker-card--overdue {
-		border-left-color: var(--status-overdue);
-	}
 	/* Log success flash; border animates directly (3px strip, cheap), tint via ::after opacity */
 	.tracker-card::after {
 		content: '';
@@ -314,20 +308,8 @@
 		opacity: 0;
 		pointer-events: none;
 	}
-	.tracker-card--logged {
-		animation: log-success-border 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-	}
 	.tracker-card--logged::after {
 		animation: log-success-fade 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-	}
-	@keyframes log-success-border {
-		0%,
-		55% {
-			border-left-color: var(--status-ok);
-		}
-		100% {
-			border-left-color: var(--border);
-		}
 	}
 	@keyframes log-success-fade {
 		0% {
@@ -360,6 +342,10 @@
 	}
 
 	.tracker-name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.5rem;
 		font-size: var(--text-lg);
 		font-weight: 500;
 		color: var(--text);
@@ -367,6 +353,16 @@
 	}
 	.tracker-card:has(.history-btn:hover) .tracker-name {
 		color: var(--accent);
+	}
+	.status-label {
+		font-size: var(--text-sm);
+		font-weight: 500;
+	}
+	.status-label--due {
+		color: var(--status-due);
+	}
+	.status-label--overdue {
+		color: var(--status-overdue);
 	}
 	.reminder-badge {
 		display: inline-block;
@@ -389,7 +385,9 @@
 		flex-wrap: wrap;
 		gap: 0.25rem;
 	}
-	.meta-sep {
+	.tracker-meta > span:not(:last-child)::after {
+		content: '·';
+		margin-left: 0.25rem;
 		color: var(--text-subtle);
 	}
 	.tracker-last {
@@ -462,6 +460,10 @@
 	.tracker-card--overdue .log-btn {
 		color: var(--status-overdue);
 		border-color: color-mix(in srgb, var(--status-overdue) 50%, var(--border));
+	}
+	.tracker-card .log-btn.log-btn--active {
+		color: var(--text-muted);
+		border-color: var(--border-strong);
 	}
 	.tracker-card--due .log-btn:hover {
 		border-color: var(--status-due);

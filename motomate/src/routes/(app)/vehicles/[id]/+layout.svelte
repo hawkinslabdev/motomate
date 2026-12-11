@@ -200,8 +200,8 @@
 		'🛻',
 		'🚲',
 		'🏎️',
-		'🚓',
-		'🚑',
+		'🛺',
+		'🚐',
 		'🔧',
 		'🛠️',
 		'⛽',
@@ -941,7 +941,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border);
 		border-radius: 14px;
-		box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 50;
 	}
 	.tab-menu-title {
@@ -1204,7 +1204,7 @@
 		padding: 1.25rem;
 		width: 100%;
 		max-width: 320px;
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+		box-shadow: var(--shadow-pop);
 	}
 	.popover-header {
 		font-size: var(--text-base);

@@ -1,6 +1,6 @@
 export const SESSION_DAYS = [1, 7, 30, 90] as const;
 
-// Marks a login without "remember me" so sliding expiry keeps the cookie browser-scoped
+// Marks a login without "remember me": sliding expiry sets a browser-session cookie.
 export const SESSION_SCOPE_COOKIE = 'session_scope';
 
 const DAY_MS = 24 * 60 * 60 * 1000;

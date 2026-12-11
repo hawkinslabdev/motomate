@@ -138,9 +138,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border);
 		border-radius: 10px;
-		box-shadow:
-			0 4px 16px rgba(0, 0, 0, 0.1),
-			0 1px 4px rgba(0, 0, 0, 0.06);
+		box-shadow: var(--shadow-pop);
 		z-index: 200;
 		min-width: 160px;
 		padding: var(--space-2);

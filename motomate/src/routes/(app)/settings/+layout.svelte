@@ -334,7 +334,7 @@
 			border: 1px solid var(--border);
 			border-radius: 14px;
 			padding: 0.4rem;
-			box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+			box-shadow: var(--shadow-pop);
 			z-index: 30;
 		}
 		.settings-nav-dropdown .settings-nav-link {

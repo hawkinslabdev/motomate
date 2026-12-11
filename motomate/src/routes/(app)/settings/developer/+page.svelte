@@ -409,24 +409,16 @@
 		display: flex;
 		align-items: flex-start;
 		gap: var(--space-3);
-		padding: 0.875rem 0 0.875rem 0.875rem;
-		margin-left: calc(-0.875rem - 3px);
-		border-left: 3px solid transparent;
+		padding: 0.875rem 0;
 		position: relative;
 	}
 	.key-entry::before {
 		content: '';
 		position: absolute;
 		top: 0;
-		left: 0.875rem;
+		left: 0;
 		right: 0;
 		border-top: 1px solid var(--border);
-	}
-	.key-entry--due {
-		border-left-color: var(--status-due);
-	}
-	.key-entry--overdue {
-		border-left-color: var(--status-overdue);
 	}
 	.key-main {
 		flex: 1;

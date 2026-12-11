@@ -55,7 +55,7 @@
 		"theme": "Thème",
 		"login": {
 			"title": "Connexion",
-			"subtitle": "Entrez votre adresse e-mail pour continuer",
+			"subtitle": "Connectez-vous à MotoMate",
 			"email": "E-mail",
 			"password": "Mot de passe",
 			"showPassword": "Afficher le mot de passe",
@@ -128,42 +128,30 @@
 			"newEmail": "Nouvelle adresse e-mail",
 			"newPassword": "Nouveau mot de passe",
 			"confirmPassword": "Confirmer le mot de passe",
-			"submit": "Enregistrer et continuer →",
+			"submit": "Enregistrer et continuer",
 			"skip": "Passer pour l'instant"
 		},
 		"welcome": {
 			"title": "Bienvenue sur MotoMate",
-			"description": "Ajoutons votre premier véhicule et configurons un programme d'entretien. Prend environ une minute.",
-			"submit": "Commencer →",
-			"skipWarning": "N'oubliez pas de mettre à jour votre e-mail et mot de passe dans Paramètres → Compte avant de mettre en service.",
-			"nameLabel": "Votre prénom",
-			"namePlaceholder": "Ex. Marie"
+			"skip": "Passer pour l’instant"
 		},
 		"type": {
 			"title": "Quel type de véhicule ?"
 		},
 		"details": {
 			"title": "Parlez-nous de votre véhicule",
-			"name": "Surnom",
 			"make": "Marque",
 			"model": "Modèle",
 			"year": "Année",
-			"vin": "NIV",
-			"licensePlate": "Plaque d'immatriculation",
 			"placeholders": {
-				"name": "ex. Honda Grom",
 				"make": "ex. Honda",
-				"model": "ex. CB500F",
-				"vin": "optionnel",
-				"licensePlate": "ex. AB-123 CD"
+				"model": "ex. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Kilométrage actuel",
-			"description": "Définit la base pour les intervalles d'entretien basés sur les kilomètres.",
 			"placeholder": "0",
-			"hoursTitle": "Relevé horaire actuel",
-			"hoursDescription": "Définit la base pour les intervalles de maintenance basés sur les heures."
+			"hoursTitle": "Relevé horaire actuel"
 		},
 		"presets": {
 			"title": "Quelles tâches d'entretien ?",
@@ -179,47 +167,29 @@
 				"cable_check": "Câbles et dérailleurs",
 				"battery": "Vérification batterie"
 			},
-			"intervals": {
-				"oil": "tous les 5 000 km / 12 mois",
-				"tire": "vérification mensuelle",
-				"chain_lube": "tous les 500 km",
-				"chain_tension": "tous les 500 km",
-				"brake": "tous les 10 000 km / 2 ans",
-				"belt": "tous les 10 000 km / 12 mois",
-				"air_filter": "tous les 6 000–15 000 km / 12–24 mois",
-				"cable_check": "annuellement",
-				"battery": "annuellement"
-			},
 			"descriptions": {
 				"chain_lube": "Nettoyer et graisser la chaîne",
 				"chain_tension": "Vérifier et ajuster la tension de la chaîne"
 			},
 			"hoursEmpty": "Les véhicules horaires démarrent sans préréglages de distance. Vous pouvez ajouter des intervalles horaires depuis Maintenance après la configuration.",
-			"hourIntervals": {
-				"oil": "toutes les 15 h",
-				"tire": "toutes les 20 h",
-				"chain_lube": "toutes les 5 h",
-				"chain_tension": "toutes les 10 h",
-				"brake": "toutes les 25 h"
-			}
+			"every": "tous les {interval}",
+			"months": "{count, plural, =1 {1 mois} other {# mois}}"
 		},
 		"lastService": {
 			"title": "Dernière vidange",
-			"description": "Optionnel: aide à calculer quand le prochain entretien est dû.",
 			"date": "Date",
 			"odometer": "Kilométrage à l'entretien",
-			"skip": "Passer cette étape",
 			"setupNote": "Dernier entretien (saisi lors de la configuration)",
 			"hoursReading": "Heures lors du service"
 		},
 		"summary": {
-			"title": "Vous êtes prêt !",
-			"submit": "Ouvrir mon garage →"
+			"submit": "Créer le véhicule",
+			"error": "Le véhicule n’a pas pu être enregistré. Vérifiez les informations et réessayez."
 		},
 		"nav": {
 			"back": "← Retour",
 			"stepOf": "{step} sur {total}",
-			"continueBtn": "Continuer →"
+			"continueBtn": "Continuer"
 		}
 	},
 	"dashboard": {
@@ -452,7 +422,7 @@
 			},
 			"actions": {
 				"cancel": "Annuler",
-				"submit": "Ajouter un véhicule →"
+				"submit": "Ajouter un véhicule"
 			}
 		},
 		"edit": {
@@ -694,7 +664,7 @@
 				"due": "dû",
 				"overdue": "en retard"
 			},
-			"logNow": "Enregistrer maintenant →",
+			"logNow": "Noter l’entretien",
 			"edit": "Modifier",
 			"delete": "Supprimer",
 			"every": "Tous les {interval}",
@@ -749,7 +719,8 @@
 			"description": "Cela reporte le tracker d'un intervalle. Aucune entrée de service ne sera enregistrée.",
 			"confirm": "Ignorer",
 			"cancel": "Annuler"
-		}
+		},
+		"setupHint": "Les intervalles partent du relevé actuel. Notez un entretien passé pour les ajuster."
 	},
 	"finance": {
 		"title": "Dépenses",

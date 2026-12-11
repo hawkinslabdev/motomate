@@ -36,7 +36,7 @@ describe('daysDiff', () => {
 	});
 });
 
-describe('categorizeTrackers — km vehicle', () => {
+describe('categorizeTrackers: km vehicle', () => {
 	it('overdue tracker: populates overdue_by in km', () => {
 		const tracker: MinTracker = {
 			id: 't1',
@@ -91,7 +91,7 @@ describe('categorizeTrackers — km vehicle', () => {
 	});
 });
 
-describe('categorizeTrackers — mi vehicle', () => {
+describe('categorizeTrackers: mi vehicle', () => {
 	it('upcoming threshold is 500 mi same as km', () => {
 		const tracker: MinTracker = {
 			id: 't1',
@@ -106,7 +106,7 @@ describe('categorizeTrackers — mi vehicle', () => {
 	});
 });
 
-describe('categorizeTrackers — h vehicle', () => {
+describe('categorizeTrackers: h vehicle', () => {
 	it('overdue_by is in hours', () => {
 		const tracker: MinTracker = {
 			id: 't1',
@@ -167,7 +167,7 @@ describe('categorizeTrackers — h vehicle', () => {
 	});
 });
 
-describe('categorizeTrackers — date-based', () => {
+describe('categorizeTrackers: date-based', () => {
 	it('overdue_by_days populated when past due date', () => {
 		const tracker: MinTracker = {
 			id: 't1',
@@ -219,7 +219,7 @@ describe('categorizeTrackers — date-based', () => {
 	});
 });
 
-describe('categorizeTrackers — edge cases', () => {
+describe('categorizeTrackers: edge cases', () => {
 	it('reminder_only trackers excluded from all categories', () => {
 		const tracker: MinTracker = {
 			id: 't1',

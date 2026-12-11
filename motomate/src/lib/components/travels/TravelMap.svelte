@@ -204,7 +204,7 @@
 					async: true,
 					polyline_options: {
 						color: getColor(file.travelId),
-						weight: 3,
+						weight: 4,
 						opacity: getOpacity(file.travelId)
 					},
 					markers: {
@@ -263,11 +263,11 @@
 					for (const poly of polys) {
 						poly.on('click', () => onrouteclick(file.travelId));
 						poly.on('mouseover', () => {
-							poly.setStyle?.({ weight: 5 });
+							poly.setStyle?.({ weight: 6 });
 							poly.bringToFront?.();
 						});
 						poly.on('mouseout', () => {
-							poly.setStyle?.({ weight: 3 });
+							poly.setStyle?.({ weight: 4 });
 						});
 					}
 
@@ -460,11 +460,11 @@
 	}
 
 	:global(:root[data-theme='dark'] .leaflet-tile-pane) {
-		filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+		filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.4);
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(:root:not([data-theme='light']) .leaflet-tile-pane) {
-			filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+			filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.4);
 		}
 	}
 	:global(.leaflet-container .leaflet-bar a),
@@ -473,8 +473,14 @@
 		color: var(--text);
 		border-color: var(--border);
 	}
-	:global(.leaflet-container .leaflet-control-attribution) {
+	:global(.leaflet-container.leaflet-container) {
+		background: var(--bg-muted);
+	}
+	:global(.leaflet-container.leaflet-container .leaflet-control-attribution) {
 		background: color-mix(in srgb, var(--bg) 80%, transparent);
 		color: var(--text-muted);
+	}
+	:global(.leaflet-container.leaflet-container .leaflet-control-attribution a) {
+		color: var(--accent);
 	}
 </style>

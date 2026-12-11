@@ -112,7 +112,7 @@
 		color: var(--accent);
 	}
 	.demo-copy-hint {
-		font-size: 0.625rem;
+		font-size: var(--text-xs);
 		color: var(--text-subtle);
 		text-decoration: none;
 	}

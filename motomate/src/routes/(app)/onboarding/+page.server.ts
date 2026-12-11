@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { createVehicle } from '#lib/db/repositories/vehicles.js';
 import {
+	getPresetsForType,
 	seedPresetsForVehicle,
 	updateTrackerAfterService
 } from '#lib/db/repositories/maintenance.js';
@@ -9,6 +10,7 @@ import { createServiceLog } from '#lib/db/repositories/service-logs.js';
 import { markOnboardingDone, updateUserSettings } from '#lib/db/repositories/users.js';
 import { seedPresetRulesForUser } from '#lib/db/repositories/workflow.js';
 import { locales as localeMap } from '#lib/i18n/locales.js';
+import { VEHICLE_TYPES } from '#lib/db/schema.js';
 import {
 	DEFAULT_ODOMETER_UNIT,
 	getMeasurementBasis,
@@ -31,12 +33,30 @@ const localeMessages: Record<string, LocaleMessages> = localeMap;
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (locals.user?.onboarding_done) redirect(302, '/dashboard');
+	const intervals = (unit: 'km' | 'h') =>
+		Object.fromEntries(
+			VEHICLE_TYPES.map((type) => [
+				type,
+				Object.fromEntries(
+					getPresetsForType(type, unit).map((p) => [
+						p.key,
+						[('interval_km' in p ? p.interval_km : null) ?? null, p.interval_months ?? null]
+					])
+				)
+			])
+		);
 	return {
-		defaultOdometerUnit: resolveDistanceUnitPreference(locals.user?.settings?.odometer_unit)
+		defaultOdometerUnit: resolveDistanceUnitPreference(locals.user?.settings?.odometer_unit),
+		presetIntervals: { distance: intervals('km'), hours: intervals('h') }
 	};
 };
 
 export const actions: Actions = {
+	skip: async ({ locals }) => {
+		await markOnboardingDone(locals.user!.id);
+		await seedPresetRulesForUser(locals.user!.id);
+		redirect(302, '/vehicles');
+	},
 	complete: async ({ request, locals }) => {
 		if (locals.user?.onboarding_done) redirect(302, '/dashboard');
 		const data = Object.fromEntries(await request.formData());
@@ -68,7 +88,8 @@ export const actions: Actions = {
 		try {
 			vehicle = await createVehicle(userId, vehicleInput);
 		} catch (e) {
-			return fail(400, { error: String(e) });
+			console.error('Onboarding vehicle create failed', e);
+			return fail(400, { error: true });
 		}
 
 		const categories =
@@ -103,17 +124,15 @@ export const actions: Actions = {
 			lastServiceDate && /^\d{4}-\d{2}-\d{2}$/.test(lastServiceDate) && lastServiceOdo > 0;
 
 		if (hasLastService) {
+			const oil = seeded.find(({ template }) => template.category === 'oil')?.tracker;
 			await createServiceLog(userId, {
 				vehicle_id: vehicle.id,
+				tracker_id: oil?.id,
 				performed_at: lastServiceDate,
 				odometer_at_service: lastServiceOdo,
 				notes: setupNote
 			});
-
-			// Apply last service to all seeded trackers so next_due_odometer = lastServiceOdo + interval_km
-			for (const { tracker } of seeded) {
-				await updateTrackerAfterService(tracker.id, vehicle.id, lastServiceDate, lastServiceOdo);
-			}
+			if (oil) await updateTrackerAfterService(oil.id, vehicle.id, lastServiceDate, lastServiceOdo);
 		}
 
 		const settingsUpdate: { display_name?: string; odometer_unit?: 'km' | 'mi' } = {};
@@ -126,6 +145,6 @@ export const actions: Actions = {
 		}
 		await markOnboardingDone(userId);
 		await seedPresetRulesForUser(userId);
-		redirect(302, `/vehicles/${vehicle.id}`);
+		redirect(302, `/vehicles/${vehicle.id}/maintenance?setup=1`);
 	}
 };

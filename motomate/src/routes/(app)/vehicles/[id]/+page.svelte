@@ -1575,8 +1575,11 @@
 		border-radius: 50%;
 		flex-shrink: 0;
 		background: var(--text-subtle);
-		margin-top: 0.45rem;
-		transition: transform 0.15s ease-out-quart;
+		margin-top: calc((var(--text-base) * var(--leading-snug) - 6px) / 2);
+	}
+	.entry-icon::after {
+		left: -0.25rem;
+		transform: none;
 	}
 	.travel-entry .entry-icon {
 		background: color-mix(in srgb, var(--accent) 75%, transparent);
@@ -1587,12 +1590,6 @@
 	.reminder-entry .entry-icon {
 		background: none;
 		border: 1.5px solid var(--text-subtle);
-	}
-	.timeline-entry:hover .entry-icon {
-		transform: scale(1.35);
-	}
-	.timeline-entry:hover .entry-icon::after {
-		transform: translateX(-50%) scale(calc(1 / 1.35));
 	}
 	.timeline-entry:hover {
 		background: var(--bg-subtle);
@@ -1630,9 +1627,6 @@
 	.sep {
 		color: var(--text-subtle);
 		font-size: var(--text-sm);
-	}
-	.cost {
-		color: var(--status-ok);
 	}
 
 	.odo-entry .entry-title {
@@ -1693,7 +1687,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border-strong);
 		border-radius: 8px;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 30;
 		min-width: 120px;
 		padding: 0.25rem;

@@ -40,11 +40,11 @@
 	}
 	.attention-card--due {
 		background: color-mix(in srgb, var(--status-due) 6%, var(--bg));
-		border-color: color-mix(in srgb, var(--status-due) 20%, var(--border));
+		border-color: color-mix(in srgb, var(--status-due) 35%, var(--border));
 	}
 	.attention-card--overdue {
 		background: color-mix(in srgb, var(--status-overdue) 6%, var(--bg));
-		border-color: color-mix(in srgb, var(--status-overdue) 20%, var(--border));
+		border-color: color-mix(in srgb, var(--status-overdue) 35%, var(--border));
 	}
 	.attention-card--due:hover {
 		background: color-mix(in srgb, var(--status-due) 10%, var(--bg));

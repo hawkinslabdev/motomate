@@ -492,6 +492,7 @@
 
 						<div
 							class="theme-dropdown"
+							role="menu"
 							in:fly={{ y: 8, duration: 150 }}
 							out:fade={{ duration: 100 }}
 						>
@@ -499,6 +500,8 @@
 								<button
 									type="button"
 									class="theme-item"
+									role="menuitemradio"
+									aria-checked={currentTheme === t.id}
 									class:selected={currentTheme === t.id}
 									onclick={() => setTheme(t.id)}
 								>
@@ -506,6 +509,22 @@
 										<t.icon />
 									</span>
 									{$_(t.labelKey)}
+									{#if currentTheme === t.id}
+										<svg
+											class="theme-check"
+											width="14"
+											height="14"
+											viewBox="0 0 14 14"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.75"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M3 7.5l2.5 2.5L11 4.5" />
+										</svg>
+									{/if}
 								</button>
 							{/each}
 						</div>
@@ -700,7 +719,7 @@
 				<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
 				<polyline points="9 22 9 12 15 12 15 22"></polyline>
 			</svg>
-			<span class="tab-label sr-only">{$_('layout.nav.dashboard')}</span>
+			<span class="tab-label">{$_('layout.nav.dashboard')}</span>
 		</a>
 
 		<div class="bottom-tab bottom-tab--fab">
@@ -732,7 +751,6 @@
 		>
 			<svg
 				class="tab-icon"
-				style="width: 27px; height: 27px;"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"
@@ -747,7 +765,7 @@
 				<circle cx="7" cy="17" r="2"></circle>
 				<circle cx="17" cy="17" r="2"></circle>
 			</svg>
-			<span class="tab-label sr-only">{$_('layout.nav.garage')}</span>
+			<span class="tab-label">{$_('layout.nav.garage')}</span>
 		</a>
 	</nav>
 </div>
@@ -1208,7 +1226,7 @@
 		border-radius: 14px;
 		padding: 0.4rem;
 		min-width: 140px;
-		box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 105; /* Above everything */
 		display: flex;
 		flex-direction: column;
@@ -1220,22 +1238,23 @@
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.6rem 0.8rem;
-		border: 3px solid transparent;
+		border: none;
 		background: transparent;
 		color: var(--text);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
-		border-radius: 12px;
+		border-radius: 10px;
 		text-align: left;
 		width: 100%;
 	}
 
-	.theme-item:active,
 	.theme-item.selected {
-		background: color-mix(in srgb, var(--accent) 4%, transparent);
-		border-color: color-mix(in srgb, var(--accent) 15%, transparent);
-		color: var(--text);
+		color: var(--accent);
+	}
+
+	.theme-check {
+		margin-left: auto;
 	}
 
 	.theme-item:hover:not(.selected) {
@@ -1245,7 +1264,7 @@
 	.menu-overlay {
 		position: fixed;
 		inset: 0;
-		background: rgba(0, 0, 0, 0.3);
+		background: transparent;
 		z-index: 104;
 		border: none;
 		cursor: default;
@@ -1313,7 +1332,7 @@
 		border-radius: 14px;
 		padding: 0.4rem;
 		min-width: 160px;
-		box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 		z-index: 105;
 		display: flex;
 		flex-direction: column;
@@ -1372,9 +1391,7 @@
 		border: 1px solid var(--border);
 		border-radius: 12px;
 		width: min(300px, calc(100vw - 2rem));
-		box-shadow:
-			0 2px 8px color-mix(in srgb, var(--text) 5%, transparent),
-			0 8px 24px color-mix(in srgb, var(--text) 7%, transparent);
+		box-shadow: var(--shadow-pop);
 		z-index: 105;
 		overflow: hidden;
 	}
@@ -1644,8 +1661,6 @@
 		background: var(--bg);
 		border-top: 1px solid var(--border);
 		pointer-events: none;
-		mask-image: radial-gradient(circle 40px at 50% 30px, transparent 40px, black 41px);
-		-webkit-mask-image: radial-gradient(circle 40px at 50% 30px, transparent 40px, black 41px);
 	}
 
 	.bottom-tab {
@@ -1679,6 +1694,7 @@
 	.tab-label {
 		line-height: 1;
 		align-self: stretch;
+		text-align: center;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -1686,7 +1702,7 @@
 
 	/* FAB slot */
 	.bottom-tab--fab {
-		flex: 0 0 80px;
+		flex: 0 0 72px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -1694,12 +1710,8 @@
 		z-index: 1;
 	}
 	.fab-btn {
-		position: fixed;
-		left: 50%;
-		bottom: calc(env(safe-area-inset-bottom, 0px) - 14px);
-		transform: translateX(-50%);
-		width: 80px;
-		height: 80px;
+		width: 48px;
+		height: 48px;
 		border-radius: 50%;
 		background: var(--accent);
 		border: none;
@@ -1708,15 +1720,13 @@
 		align-items: center;
 		justify-content: center;
 		color: var(--accent-fg);
-		box-shadow: 0 2px 16px color-mix(in srgb, var(--accent) 45%, transparent);
-		z-index: 55;
 		transition:
 			background 0.15s,
-			box-shadow 0.15s;
+			transform 0.15s;
 	}
 	.fab-btn svg {
-		width: 34px;
-		height: 34px;
+		width: 22px;
+		height: 22px;
 		stroke-width: 2.25;
 		transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 	}
@@ -1724,13 +1734,15 @@
 		transform: rotate(45deg);
 	}
 	.fab-btn:active {
-		transform: translateX(-50%) scale(0.93);
-		box-shadow: 0 1px 6px color-mix(in srgb, var(--accent) 30%, transparent);
+		transform: scale(0.94);
+	}
+	.fab-btn:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
 	}
 	@media (hover: hover) {
 		.fab-btn:hover {
 			background: var(--accent-hover);
-			box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 50%, transparent);
 		}
 	}
 

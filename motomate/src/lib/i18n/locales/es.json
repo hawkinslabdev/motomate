@@ -55,7 +55,7 @@
 		"theme": "Tema",
 		"login": {
 			"title": "Iniciar sesión",
-			"subtitle": "Introduce tu correo electrónico para continuar",
+			"subtitle": "Inicia sesión en MotoMate",
 			"email": "Correo electrónico",
 			"password": "Contraseña",
 			"showPassword": "Mostrar contraseña",
@@ -128,42 +128,30 @@
 			"newEmail": "Nueva dirección de correo electrónico",
 			"newPassword": "Nueva contraseña",
 			"confirmPassword": "Confirmar contraseña",
-			"submit": "Guardar y continuar →",
+			"submit": "Guardar y continuar",
 			"skip": "Omitir por ahora"
 		},
 		"welcome": {
 			"title": "Bienvenido a MotoMate",
-			"description": "Añadamos tu primer vehículo y configuremos un programa de mantenimiento. Toma aproximadamente un minuto.",
-			"submit": "Comenzar →",
-			"skipWarning": "Recuerda actualizar tu correo electrónico y contraseña en Configuración → Cuenta antes de ponerte en marcha.",
-			"nameLabel": "Tu nombre",
-			"namePlaceholder": "Ej. Carlos"
+			"skip": "Omitir por ahora"
 		},
 		"type": {
 			"title": "¿Qué tipo de vehículo?"
 		},
 		"details": {
 			"title": "Cuéntanos sobre tu vehículo",
-			"name": "Apodo",
 			"make": "Marca",
 			"model": "Modelo",
 			"year": "Año",
-			"vin": "VIN",
-			"licensePlate": "Matrícula",
 			"placeholders": {
-				"name": "ej. Honda Grom",
 				"make": "ej. Honda",
-				"model": "ej. CB500F",
-				"vin": "opcional",
-				"licensePlate": "ej. AB-123 CD"
+				"model": "ej. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Lectura actual del odómetro",
-			"description": "Establece la base para los intervalos de mantenimiento basados en kilómetros.",
 			"placeholder": "0",
-			"hoursTitle": "Lectura de horas actual",
-			"hoursDescription": "Establece la base para los intervalos de mantenimiento por horas."
+			"hoursTitle": "Lectura de horas actual"
 		},
 		"presets": {
 			"title": "¿Qué tareas de mantenimiento?",
@@ -179,47 +167,29 @@
 				"cable_check": "Cables y cambios",
 				"battery": "Revisión de batería"
 			},
-			"intervals": {
-				"oil": "cada 5.000 km / 12 meses",
-				"tire": "control mensual",
-				"chain_lube": "cada 500 km",
-				"chain_tension": "cada 500 km",
-				"brake": "cada 10.000 km / 2 años",
-				"belt": "cada 10.000 km / 12 meses",
-				"air_filter": "cada 6.000–15.000 km / 12–24 meses",
-				"cable_check": "anualmente",
-				"battery": "anualmente"
-			},
 			"descriptions": {
 				"chain_lube": "Limpiar y lubricar la cadena",
 				"chain_tension": "Comprobar y ajustar la tensión de la cadena"
 			},
 			"hoursEmpty": "Los vehículos por horas no tienen presets de distancia. Puedes añadir intervalos por horas desde Mantenimiento tras la configuración.",
-			"hourIntervals": {
-				"oil": "cada 15 h",
-				"tire": "cada 20 h",
-				"chain_lube": "cada 5 h",
-				"chain_tension": "cada 10 h",
-				"brake": "cada 25 h"
-			}
+			"every": "cada {interval}",
+			"months": "{count, plural, =1 {1 mes} other {# meses}}"
 		},
 		"lastService": {
 			"title": "Último cambio de aceite",
-			"description": "Opcional: ayuda a calcular cuándo vence el próximo servicio.",
 			"date": "Fecha",
 			"odometer": "Odómetro en servicio",
-			"skip": "Omitir este paso",
 			"setupNote": "Último servicio (ingresado durante la configuración)",
 			"hoursReading": "Horas en el servicio"
 		},
 		"summary": {
-			"title": "¡Ya estás listo!",
-			"submit": "Abrir mi garage →"
+			"submit": "Crear vehículo",
+			"error": "No se pudo guardar el vehículo. Revisa los datos e inténtalo de nuevo."
 		},
 		"nav": {
 			"back": "← Volver",
 			"stepOf": "{step} de {total}",
-			"continueBtn": "Continuar →"
+			"continueBtn": "Continuar"
 		}
 	},
 	"dashboard": {
@@ -452,7 +422,7 @@
 			},
 			"actions": {
 				"cancel": "Cancelar",
-				"submit": "Añadir vehículo →"
+				"submit": "Añadir vehículo"
 			}
 		},
 		"edit": {
@@ -694,7 +664,7 @@
 				"due": "vencido",
 				"overdue": "atrasado"
 			},
-			"logNow": "Registrar ahora →",
+			"logNow": "Registrar servicio",
 			"edit": "Editar",
 			"delete": "Eliminar",
 			"every": "Cada {interval}",
@@ -749,7 +719,8 @@
 			"description": "Esto aplaza el rastreador un intervalo. No se registrará ningún servicio.",
 			"confirm": "Omitir",
 			"cancel": "Cancelar"
-		}
+		},
+		"setupHint": "Los intervalos cuentan desde la lectura actual. Registra un servicio anterior para ajustarlos."
 	},
 	"finance": {
 		"title": "Gastos",

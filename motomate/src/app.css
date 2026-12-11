@@ -10,7 +10,7 @@
 	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-	/* Brand — neutral base, blue accent */
+	/* Brand: neutral base, blue accent */
 	--color-brand-50: oklch(97% 0.01 250);
 	--color-brand-100: oklch(93% 0.03 250);
 	--color-brand-200: oklch(87% 0.06 250);
@@ -37,6 +37,8 @@
 	--bg-muted: #f4f3f1;
 	--border: #e5e7eb;
 	--border-strong: #d1d5db;
+	--select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23676e7b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+	--shadow-pop: 0 8px 24px -6px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.06);
 	--border-input: #d1d5db;
 	--border-input-hover: #868b94;
 	--text: #111827;
@@ -63,14 +65,14 @@
 	--space-10: 4rem;
 
 	/* Type scale */
-	--text-xs: 0.75rem; /* 12px — captions, badges, timestamps */
-	--text-sm: 0.875rem; /* 14px — secondary labels, metadata */
-	--text-base: 1rem; /* 16px — primary body / list item text */
-	--text-md: 1.0625rem; /* 17px — inputs, form labels (slightly larger for field legibility) */
-	--text-lg: 1.125rem; /* 18px — card titles, tracker names */
-	--text-xl: 1.375rem; /* 22px — page sub-headings */
-	--text-2xl: 1.75rem; /* 28px — page titles, vehicle names */
-	--text-3xl: 2.25rem; /* 36px — odometer hero number */
+	--text-xs: 0.75rem; /* 12px: captions, badges, timestamps */
+	--text-sm: 0.875rem; /* 14px: secondary labels, metadata */
+	--text-base: 1rem; /* 16px: primary body / list item text */
+	--text-md: 1.0625rem; /* 17px: inputs, form labels (slightly larger for field legibility) */
+	--text-lg: 1.125rem; /* 18px: card titles, tracker names */
+	--text-xl: 1.375rem; /* 22px: page sub-headings */
+	--text-2xl: 1.75rem; /* 28px: page titles, vehicle names */
+	--text-3xl: 2.25rem; /* 36px: odometer hero number */
 
 	/* Leading (line-height) */
 	--leading-tight: 1.2; /* headings */
@@ -83,6 +85,8 @@
 		--bg-muted: #1a1a1a;
 		--border: #262626;
 		--border-strong: #404040;
+		--select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238e8e97' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+		--shadow-pop: 0 12px 32px -4px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
 		--border-input: #404040;
 		--border-input-hover: #6b6b6b;
 		--text: #ededed;
@@ -106,6 +110,8 @@
 	--bg-muted: #f4f3f1;
 	--border: #e5e7eb;
 	--border-strong: #d1d5db;
+	--select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23676e7b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+	--shadow-pop: 0 8px 24px -6px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.06);
 	--border-input: #d1d5db;
 	--border-input-hover: #868b94;
 	--text: #111827;
@@ -128,6 +134,8 @@
 	--bg-muted: #1a1a1a;
 	--border: #262626;
 	--border-strong: #404040;
+	--select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238e8e97' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+	--shadow-pop: 0 12px 32px -4px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
 	--border-input: #404040;
 	--border-input-hover: #6b6b6b;
 	--text: #ededed;
@@ -203,9 +211,15 @@ altcha-widget {
 html {
 	font-size: 100%;
 	-webkit-text-size-adjust: 100%;
-	background-color: var(--bg);
+	/* Replaces the inline first-paint background from app.html. */
+	background-color: var(--bg) !important;
 	overscroll-behavior-y: none;
 }
+::placeholder {
+	color: var(--text-subtle);
+	opacity: 1;
+}
+
 body {
 	font-family: var(--font-sans);
 	font-size: var(--text-base);
@@ -247,7 +261,17 @@ select {
 	font-size: max(var(--text-md), 16px);
 }
 
-/* Monospace number displays — always tabular alignment */
+select:not([multiple]):not([size]) {
+	appearance: none;
+	background-image: var(--select-chevron);
+	background-repeat: no-repeat;
+	background-position: right 0.75rem center;
+	background-size: 12px;
+	padding-right: 2.25rem;
+	cursor: pointer;
+}
+
+/* Monospace number displays: always tabular alignment */
 .font-mono,
 [class*='mono'] {
 	font-family: var(--font-mono);

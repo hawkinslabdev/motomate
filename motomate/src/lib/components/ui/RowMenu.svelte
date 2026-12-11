@@ -113,7 +113,7 @@
 		background: var(--bg);
 		border: 1px solid var(--border-strong);
 		border-radius: 8px;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-pop);
 	}
 	.row-menu-item {
 		display: block;

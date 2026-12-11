@@ -55,7 +55,7 @@
 		"theme": "Thema",
 		"login": {
 			"title": "Inloggen",
-			"subtitle": "Voer je e-mailadres in om door te gaan",
+			"subtitle": "Log in bij MotoMate",
 			"email": "E-mail",
 			"password": "Wachtwoord",
 			"showPassword": "Wachtwoord tonen",
@@ -128,42 +128,30 @@
 			"newEmail": "Nieuw e-mailadres",
 			"newPassword": "Nieuw wachtwoord",
 			"confirmPassword": "Wachtwoord bevestigen",
-			"submit": "Opslaan & doorgaan →",
+			"submit": "Opslaan & doorgaan",
 			"skip": "Voor nu overslaan"
 		},
 		"welcome": {
 			"title": "Welkom bij MotoMate",
-			"description": "Laten we je eerste voertuig toevoegen en een onderhoudsschema instellen. Duurt ongeveer een minuut.",
-			"submit": "Aan de slag →",
-			"skipWarning": "Vergeet niet om je e-mail en wachtwoord bij te werken in Instellingen → Account voordat je live gaat.",
-			"nameLabel": "Jouw naam",
-			"namePlaceholder": "bijv. Tom"
+			"skip": "Nu overslaan"
 		},
 		"type": {
 			"title": "Welk type voertuig?"
 		},
 		"details": {
 			"title": "Vertel ons over je voertuig",
-			"name": "Bijnaam",
 			"make": "Merk",
 			"model": "Model",
 			"year": "Bouwjaar",
-			"vin": "VIN",
-			"licensePlate": "Kenteken",
 			"placeholders": {
-				"name": "bijv. Honda Grom",
 				"make": "bijv. Honda",
-				"model": "bijv. CB500F",
-				"vin": "optioneel",
-				"licensePlate": "bijv. AB-123 CD"
+				"model": "bijv. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Huidige kilometerstand",
-			"description": "Stelt de basis in voor kilometer-gebaseerde onderhoudsintervallen.",
 			"placeholder": "0",
-			"hoursTitle": "Huidige uurmeterstand",
-			"hoursDescription": "Stelt de basis in voor urengebaseerde onderhoudsintervallen."
+			"hoursTitle": "Huidige uurmeterstand"
 		},
 		"presets": {
 			"title": "Welke onderhoudstaken?",
@@ -179,47 +167,29 @@
 				"cable_check": "Kabels & versnelling",
 				"battery": "Batterijcontrole"
 			},
-			"intervals": {
-				"oil": "elke 5.000 km / 12 maanden",
-				"tire": "maandelijkse controle",
-				"chain_lube": "elke 500 km",
-				"chain_tension": "elke 500 km",
-				"brake": "elke 10.000 km / 2 jaar",
-				"belt": "elke 10.000 km / 12 maanden",
-				"air_filter": "elke 6.000–15.000 km / 12–24 maanden",
-				"cable_check": "jaarlijks",
-				"battery": "jaarlijks"
-			},
 			"descriptions": {
 				"chain_lube": "Ketting reinigen en smeren",
 				"chain_tension": "Kettingspanning controleren en afstellen"
 			},
 			"hoursEmpty": "Urenbasis-voertuigen starten zonder afstandspresets. Je kunt uurintervallen toevoegen via Onderhoud na de installatie.",
-			"hourIntervals": {
-				"oil": "elke 15 u",
-				"tire": "elke 20 u",
-				"chain_lube": "elke 5 u",
-				"chain_tension": "elke 10 u",
-				"brake": "elke 25 u"
-			}
+			"every": "elke {interval}",
+			"months": "{count, plural, =1 {1 maand} other {# maanden}}"
 		},
 		"lastService": {
 			"title": "Laatste olieverversing",
-			"description": "Optioneel: helpt berekenen wanneer de volgende service is.",
 			"date": "Datum",
 			"odometer": "Kilometerstand bij service",
-			"skip": "Deze stap overslaan",
 			"setupNote": "Laatste service (ingevoerd tijdens setup)",
 			"hoursReading": "Uren bij service"
 		},
 		"summary": {
-			"title": "Je bent klaar!",
-			"submit": "Mijn garage openen →"
+			"submit": "Voertuig aanmaken",
+			"error": "Het voertuig kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
 		},
 		"nav": {
 			"back": "← Terug",
 			"stepOf": "{step} van {total}",
-			"continueBtn": "Doorgaan →"
+			"continueBtn": "Doorgaan"
 		}
 	},
 	"dashboard": {
@@ -452,7 +422,7 @@
 			},
 			"actions": {
 				"cancel": "Annuleren",
-				"submit": "Voertuig toevoegen →"
+				"submit": "Voertuig toevoegen"
 			}
 		},
 		"edit": {
@@ -699,7 +669,7 @@
 				"due": "verwacht",
 				"overdue": "achterstallig"
 			},
-			"logNow": "Nu bijwerken →",
+			"logNow": "Onderhoud registreren",
 			"edit": "Bewerken",
 			"delete": "Verwijderen",
 			"reminderBadge": "herinnering"
@@ -749,7 +719,8 @@
 			"description": "Dit stelt de tracker één interval uit. Er wordt geen onderhoudsbeurt geregistreerd.",
 			"confirm": "Overslaan",
 			"cancel": "Annuleren"
-		}
+		},
+		"setupHint": "Intervallen tellen vanaf de huidige stand. Registreer eerder onderhoud om ze bij te stellen."
 	},
 	"finance": {
 		"title": "Uitgaven",

@@ -606,11 +606,9 @@ actions:
 	.channel-card:hover {
 		border-color: var(--border-strong);
 	}
-	.channel-card {
-		border-left-width: 3px;
-	}
 	.channel-card--warn {
-		border-left-color: var(--status-due);
+		border-color: color-mix(in srgb, var(--status-due) 35%, var(--border));
+		background: color-mix(in srgb, var(--status-due) 6%, var(--bg));
 	}
 
 	.channel-top {

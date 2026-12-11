@@ -55,7 +55,7 @@
 		"theme": "Design",
 		"login": {
 			"title": "Anmelden",
-			"subtitle": "Gib deine E-Mail-Adresse ein, um fortzufahren",
+			"subtitle": "Bei MotoMate anmelden",
 			"email": "E-Mail",
 			"password": "Passwort",
 			"showPassword": "Passwort anzeigen",
@@ -128,42 +128,30 @@
 			"newEmail": "Neue E-Mail-Adresse",
 			"newPassword": "Neues Passwort",
 			"confirmPassword": "Passwort bestätigen",
-			"submit": "Speichern & weiter →",
+			"submit": "Speichern & weiter",
 			"skip": "Jetzt überspringen"
 		},
 		"welcome": {
 			"title": "Willkommen bei MotoMate",
-			"description": "Füge dein erstes Fahrzeug hinzu und richte einen Wartungsplan ein. Dauert etwa eine Minute.",
-			"submit": "Loslegen →",
-			"skipWarning": "Denk daran, deine E-Mail und dein Passwort in Einstellungen → Konto zu aktualisieren, bevor du live gehst.",
-			"nameLabel": "Dein Name",
-			"namePlaceholder": "z.B. Max"
+			"skip": "Vorerst überspringen"
 		},
 		"type": {
 			"title": "Welche Fahrzeugart?"
 		},
 		"details": {
 			"title": "Erzähl uns von deinem Fahrzeug",
-			"name": "Spitzname",
 			"make": "Marke",
 			"model": "Modell",
 			"year": "Baujahr",
-			"vin": "FIN",
-			"licensePlate": "Kennzeichen",
 			"placeholders": {
-				"name": "z.B. Honda Grom",
 				"make": "z.B. Honda",
-				"model": "z.B. CB500F",
-				"vin": "optional",
-				"licensePlate": "z.B. AB-123 CD"
+				"model": "z.B. CB500F"
 			}
 		},
 		"odometer": {
 			"title": "Aktueller Kilometerstand",
-			"description": "Legt die Basis für kilometerbasierte Wartungsintervalle fest.",
 			"placeholder": "0",
-			"hoursTitle": "Aktueller Stundenstand",
-			"hoursDescription": "Legt die Basis für stundenbasierte Wartungsintervalle fest."
+			"hoursTitle": "Aktueller Stundenstand"
 		},
 		"presets": {
 			"title": "Welche Wartungsarbeiten?",
@@ -179,47 +167,29 @@
 				"cable_check": "Kabel & Schaltung prüfen",
 				"battery": "Batterie prüfen"
 			},
-			"intervals": {
-				"oil": "alle 5 000 km / 12 Monate",
-				"tire": "monatliche Prüfung",
-				"chain_lube": "alle 500 km",
-				"chain_tension": "alle 500 km",
-				"brake": "alle 10 000 km / 2 Jahre",
-				"belt": "alle 10 000 km / 12 Monate",
-				"air_filter": "alle 6 000–15 000 km / 12–24 Monate",
-				"cable_check": "jährlich",
-				"battery": "jährlich"
-			},
 			"descriptions": {
 				"chain_lube": "Kette reinigen und schmieren",
 				"chain_tension": "Kettenspannung prüfen und einstellen"
 			},
 			"hoursEmpty": "Stundenbasierte Fahrzeuge starten ohne Kilometervorgaben. Du kannst Stundenintervalle nach der Einrichtung unter Wartung hinzufügen.",
-			"hourIntervals": {
-				"oil": "alle 15 Std.",
-				"tire": "alle 20 Std.",
-				"chain_lube": "alle 5 Std.",
-				"chain_tension": "alle 10 Std.",
-				"brake": "alle 25 Std."
-			}
+			"every": "alle {interval}",
+			"months": "{count, plural, =1 {1 Monat} other {# Monate}}"
 		},
 		"lastService": {
 			"title": "Letzter Ölwechsel",
-			"description": "Optional: hilft zu berechnen, wann der nächste Service fällig ist.",
 			"date": "Datum",
 			"odometer": "Kilometerstand beim Service",
-			"skip": "Diesen Schritt überspringen",
 			"setupNote": "Letzter Service (beim Setup eingegeben)",
 			"hoursReading": "Stunden bei Service"
 		},
 		"summary": {
-			"title": "Du bist fertig!",
-			"submit": "Meine Garage öffnen →"
+			"submit": "Fahrzeug anlegen",
+			"error": "Das Fahrzeug konnte nicht gespeichert werden. Prüfe die Angaben und versuche es erneut."
 		},
 		"nav": {
 			"back": "← Zurück",
 			"stepOf": "{step} von {total}",
-			"continueBtn": "Weiter →"
+			"continueBtn": "Weiter"
 		}
 	},
 	"dashboard": {
@@ -452,7 +422,7 @@
 			},
 			"actions": {
 				"cancel": "Abbrechen",
-				"submit": "Fahrzeug hinzufügen →"
+				"submit": "Fahrzeug hinzufügen"
 			}
 		},
 		"edit": {
@@ -694,7 +664,7 @@
 				"due": "fällig",
 				"overdue": "überfällig"
 			},
-			"logNow": "Jetzt protokollieren →",
+			"logNow": "Wartung eintragen",
 			"edit": "Bearbeiten",
 			"delete": "Löschen",
 			"every": "Alle {interval}",
@@ -749,7 +719,8 @@
 			"description": "Dies verschiebt den Tracker um ein Intervall. Es wird kein Serviceeintrag gespeichert.",
 			"confirm": "Überspringen",
 			"cancel": "Abbrechen"
-		}
+		},
+		"setupHint": "Intervalle zählen ab dem heutigen Stand. Trage frühere Wartungen ein, um sie anzupassen."
 	},
 	"finance": {
 		"title": "Ausgaben",
