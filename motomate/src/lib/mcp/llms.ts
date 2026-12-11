@@ -42,13 +42,16 @@ export async function listTools(
 		})
 	);
 	const body = await res.text();
-	const json = body.startsWith('{')
+	const data = body.startsWith('{')
 		? body
 		: body
 				.split('\n')
-				.find((l) => l.startsWith('data: '))!
-				.slice(6);
-	return JSON.parse(json).result.tools;
+				.find((l) => l.startsWith('data: '))
+				?.slice(6);
+	const tools = data ? JSON.parse(data).result?.tools : undefined;
+	if (!Array.isArray(tools))
+		throw new Error(`tools/list failed: ${res.status} ${body.slice(0, 200)}`);
+	return tools;
 }
 
 function access(name: string, read: Set<string>, write: Set<string>): string {
@@ -115,7 +118,7 @@ export async function buildLlmsFullTxt(origin: string): Promise<string> {
 
 ## Connect
 
-Send every request to \`${origin}/api/mcp\` with the header \`Authorization: Bearer <API key>\`. Create the key in Settings > Developer.
+Send every request to \`${origin}/api/mcp\` with the header \`Authorization: Bearer <API key>\`. Create the key in Settings > Developer. When single sign-on for MCP is on, OAuth clients send an access token from the identity provider in the same header.
 
 ## Tools
 

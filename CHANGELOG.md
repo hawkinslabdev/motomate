@@ -13,6 +13,7 @@
 - Fix: onboarding shows save errors and creates tasks with the displayed intervals
 - Fix: note document links display correctly on tablets, and the log form scrolls into view on phones
 - Fix: map tiles load without a referrer warning in Firefox
+- Fix: the container stops on SIGTERM without waiting for a forced kill
 
 ## 0.7.1
 

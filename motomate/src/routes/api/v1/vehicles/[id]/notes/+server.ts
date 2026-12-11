@@ -11,6 +11,8 @@ import {
 	applyFilter
 } from '#lib/api/guards.js';
 import { z } from 'zod';
+import { parseUtc } from '#lib/utils/format.js';
+import { localToday } from '#lib/workflow/engine-utils.js';
 
 const CreateNoteSchema = z.object({
 	title: z.string().max(200).optional().nullable(),
@@ -31,7 +33,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const notes = applyFilter(
 		await getNotesByVehicle(params.id!, locals.user!.id),
 		filter,
-		(n) => n.created_at,
+		(n) => localToday(locals.user!.timezone, parseUtc(n.created_at)).toISOString(),
 		(n) => [n.title, n.content]
 	);
 

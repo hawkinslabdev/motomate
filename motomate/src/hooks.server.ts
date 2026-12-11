@@ -13,7 +13,8 @@ import { redactCredentials } from '#lib/server/secrets.js';
 import { rateLimit } from '#lib/auth/rate-limit.js';
 import { getVehicleById } from '#lib/db/repositories/vehicles.js';
 import { getUserByOidcSub } from '#lib/db/repositories/users.js';
-import { mcpEnabled, mcpOidcEnabled, mcpUnauthorized, publicOrigin } from '#lib/mcp/config.js';
+import { mcpEnabled, mcpOidcEnabled, mcpUnauthorized } from '#lib/mcp/config.js';
+import { appOrigin } from '#lib/auth/oidc.js';
 import { verifyAccessToken } from '#lib/mcp/oidc.js';
 
 installConsoleFormat();
@@ -160,12 +161,10 @@ function acceptsOidcToken(event: Parameters<Handle>[0]['event']): boolean {
 }
 
 async function findUserByOidcToken(token: string, url: URL) {
-	const sub = await verifyAccessToken(token, `${publicOrigin(url, PUBLIC_APP_URL)}/api/mcp`).catch(
-		(e) => {
-			console.warn('[mcp] OIDC token check failed', e);
-			return null;
-		}
-	);
+	const sub = await verifyAccessToken(token, `${appOrigin(url)}/api/mcp`).catch((e) => {
+		console.warn('[mcp] OIDC token check failed', e);
+		return null;
+	});
 	const user = sub ? await getUserByOidcSub(sub) : undefined;
 	if (!user) return null;
 	return { user, keyId: `oidc:${user.id}`, scope: 'read_write' as const, mcp: true };
@@ -232,7 +231,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		!bearer?.startsWith('mm_') &&
 		!(bearer && mcpOidcEnabled())
 	) {
-		return mcpUnauthorized(publicOrigin(event.url, PUBLIC_APP_URL));
+		return mcpUnauthorized(appOrigin(event.url));
 	}
 	if (authHeader?.startsWith('Bearer ') && event.url.pathname.startsWith('/api/')) {
 		const token = authHeader.slice(7).trim();

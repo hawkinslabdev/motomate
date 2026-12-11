@@ -50,4 +50,27 @@ describe('llms.txt and llms-full.txt', () => {
 		const index = await (await get(llms, '/llms.txt')).text();
 		expect(full + index + instructions).not.toContain('—');
 	});
+
+	it('keeps both files out of shared caches', async () => {
+		for (const [handler, path] of [
+			[llms, '/llms.txt'],
+			[llmsFull, '/llms-full.txt']
+		] as const) {
+			expect((await get(handler, path)).headers.get('cache-control')).toBe('private, max-age=3600');
+		}
+	});
+
+	it('throws a clear error when tools/list returns no tools', async () => {
+		vi.resetModules();
+		vi.doMock('@modelcontextprotocol/server', async (original) => ({
+			...(await original<typeof import('@modelcontextprotocol/server')>()),
+			createMcpHandler: () => ({
+				fetch: async () =>
+					new Response('event: message\ndata: {"jsonrpc":"2.0","id":1,"error":{"code":-1}}\n\n')
+			})
+		}));
+		const fresh = await import('#lib/mcp/llms.js');
+		await expect(fresh.listTools('read', false)).rejects.toThrow('tools/list failed');
+		vi.doUnmock('@modelcontextprotocol/server');
+	});
 });

@@ -25,7 +25,13 @@ function sign(claims: Record<string, unknown>, alg = 'RS256', kid = 'rsa1') {
 }
 
 const now = () => Math.floor(Date.now() / 1000);
-const valid = () => ({ iss: ISSUER, sub: 'sub_1', aud: 'motomate', exp: now() + 300 });
+const valid = () => ({
+	iss: ISSUER,
+	sub: 'sub_1',
+	aud: 'motomate',
+	scope: 'openid email',
+	exp: now() + 300
+});
 
 beforeAll(() => {
 	Object.assign(process.env, {
@@ -83,6 +89,19 @@ describe('verifyAccessToken', () => {
 		process.env.MCP_OIDC_AUDIENCE = 'claude-client';
 		expect(await verifyAccessToken(sign(valid()), RESOURCE)).toBeNull();
 		const token = sign({ ...valid(), aud: 'claude-client' });
+		expect(await verifyAccessToken(token, RESOURCE)).toBe('sub_1');
+	});
+
+	it.each([
+		['without scope', { scope: undefined }],
+		['with a nonce', { nonce: 'n1' }],
+		['with typ ID', { typ: 'ID' }]
+	])('rejects an ID token %s', async (_name, extra) => {
+		expect(await verifyAccessToken(sign({ ...valid(), ...extra }), RESOURCE)).toBeNull();
+	});
+
+	it('accepts scp instead of scope', async () => {
+		const token = sign({ ...valid(), scope: undefined, scp: ['mcp'] });
 		expect(await verifyAccessToken(token, RESOURCE)).toBe('sub_1');
 	});
 

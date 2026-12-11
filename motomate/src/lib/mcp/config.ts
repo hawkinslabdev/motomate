@@ -5,8 +5,6 @@ export const mcpEnabled = () => process.env.MCP_ENABLED !== 'false';
 export const mcpOidcEnabled = () =>
 	mcpEnabled() && process.env.MCP_OIDC === 'true' && getOidcConfig() !== null;
 
-export const publicOrigin = (url: URL, appUrl?: string) => appUrl?.replace(/\/$/, '') || url.origin;
-
 export const resourceMetadataUrl = (origin: string) =>
 	`${origin}/.well-known/oauth-protected-resource/api/mcp`;
 

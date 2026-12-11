@@ -1,17 +1,17 @@
 import type { RequestHandler } from '@sveltejs/kit';
 import { createMcpHandler } from '@modelcontextprotocol/server';
-import { PUBLIC_APP_URL, PUBLIC_DEMO_ENABLED } from '$app/env/public';
+import { PUBLIC_DEMO_ENABLED } from '$app/env/public';
 import { apiError } from '#lib/api/response.js';
 import { createServer } from '#lib/mcp/server.js';
 import { buildLlmsFullTxt, instructions } from '#lib/mcp/llms.js';
-import { mcpEnabled, mcpUnauthorized, publicOrigin } from '#lib/mcp/config.js';
+import { mcpEnabled, mcpUnauthorized } from '#lib/mcp/config.js';
+import { appOrigin } from '#lib/auth/oidc.js';
 
 const MAX_BODY = 1024 * 1024;
 
 export const POST: RequestHandler = async ({ locals, request, fetch, url }) => {
 	if (!mcpEnabled()) return apiError('Not found', 'NOT_FOUND', 404);
-	if (!locals.isApiKeyAuth || !locals.user)
-		return mcpUnauthorized(publicOrigin(url, PUBLIC_APP_URL));
+	if (!locals.isApiKeyAuth || !locals.user) return mcpUnauthorized(appOrigin(url));
 	if (PUBLIC_DEMO_ENABLED === 'true') {
 		return apiError('MCP is not available in demo mode.', 'MCP_DEMO', 403);
 	}
@@ -31,7 +31,7 @@ export const POST: RequestHandler = async ({ locals, request, fetch, url }) => {
 		);
 	}
 
-	const origin = publicOrigin(url, PUBLIC_APP_URL);
+	const origin = appOrigin(url);
 	const user = locals.user;
 	const handler = createMcpHandler(
 		() =>

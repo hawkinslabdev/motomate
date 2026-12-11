@@ -40,7 +40,14 @@ vi.mock('#lib/auth/oidc.js', async (original) => ({
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { eq } from 'drizzle-orm';
 import { db } from '#lib/db/index.js';
-import { users, vehicles, service_logs, api_keys, odometer_logs } from '#lib/db/schema.js';
+import {
+	users,
+	vehicles,
+	service_logs,
+	api_keys,
+	odometer_logs,
+	vehicle_notes
+} from '#lib/db/schema.js';
 import { createApiKey } from '#lib/db/repositories/api-keys.js';
 import { handle } from '../../hooks.server.js';
 import * as mcpRoute from '../../routes/api/mcp/+server.js';
@@ -232,6 +239,29 @@ describe('MCP through the real hook', () => {
 		});
 		expect(result.structuredContent.duplicate).toBe(false);
 		expect(row?.odometer).toBe(1300);
+	});
+
+	it('filters notes by the local date of the user', async () => {
+		await db.insert(vehicle_notes).values({
+			id: 'n_late',
+			vehicle_id: 'v_1',
+			user_id: 'u_1',
+			content: 'Late night chain check',
+			created_at: '2026-06-01 22:30:00',
+			updated_at: '2026-06-01 22:30:00'
+		});
+		const total = async (day: string) =>
+			(
+				await (
+					await request(
+						new Request(`${ORIGIN}/api/v1/vehicles/v_1/notes?from=${day}&to=${day}`, {
+							headers: { authorization: `Bearer ${readKey}` }
+						})
+					)
+				).json()
+			).total;
+		expect(await total('2026-06-02')).toBe(1);
+		expect(await total('2026-06-01')).toBe(0);
 	});
 
 	it('filters service logs by date and text', async () => {

@@ -94,7 +94,7 @@ AI clients with OAuth support sign in with the identity provider of [single sign
 
 | Requirement | Value |
 |---|---|
-| Access token | A JWT signed by `OIDC_ISSUER` |
+| Access token | A JWT signed by `OIDC_ISSUER`, with a `scope` or `scp` claim. ID tokens are refused. |
 | Audience (`aud` or `azp`) | `OIDC_CLIENT_ID` or `https://garage.example.com/api/mcp`. `MCP_OIDC_AUDIENCE` replaces both values. |
 | Access | Read and write. **Allow deletes** applies. |
 

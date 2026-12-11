@@ -104,13 +104,17 @@ export function formatDateLong(dateStr: string, locale = 'en'): string {
 	return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-/* Format a datetime string as "5 Jan 2026, 14:30" */
-export function formatDateTime(dateStr: string, locale = 'en', timezone?: string): string {
+/* Parse an ISO or SQLite datetime string as UTC */
+export function parseUtc(dateStr: string): Date {
 	// SQLite stores datetimes without 'T'; make ISO-compatible before parsing
 	const iso = dateStr.includes('T') ? dateStr : dateStr.replace(' ', 'T');
 	// SQLite datetime('now') is UTC but omits the Z suffix; append it so Date parses correctly
-	const utcIso = iso.endsWith('Z') || /[+-]\d{2}:\d{2}$/.test(iso) ? iso : iso + 'Z';
-	const d = new Date(utcIso);
+	return new Date(iso.endsWith('Z') || /[+-]\d{2}:\d{2}$/.test(iso) ? iso : iso + 'Z');
+}
+
+/* Format a datetime string as "5 Jan 2026, 14:30" */
+export function formatDateTime(dateStr: string, locale = 'en', timezone?: string): string {
+	const d = parseUtc(dateStr);
 	return d.toLocaleString(locale, {
 		day: 'numeric',
 		month: 'short',

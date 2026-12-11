@@ -9,6 +9,10 @@ type Claims = {
 	azp?: unknown;
 	exp?: unknown;
 	nbf?: unknown;
+	nonce?: unknown;
+	typ?: unknown;
+	scope?: unknown;
+	scp?: unknown;
 };
 
 const HASHES: Record<string, string> = {
@@ -99,6 +103,9 @@ export async function verifyAccessToken(token: string, resource: string): Promis
 	const audiences = [claims.aud].flat().filter((a): a is string => typeof a === 'string');
 	const azp = typeof claims.azp === 'string' ? claims.azp : undefined;
 	if (!audiences.some((a) => allowed.includes(a)) && !(azp && allowed.includes(azp))) return null;
+	// ID tokens share the client audience; access tokens carry scope, ID tokens do not
+	if (claims.nonce !== undefined || claims.typ === 'ID') return null;
+	if (claims.scope === undefined && claims.scp === undefined) return null;
 	if (typeof claims.sub !== 'string' || !claims.sub) return null;
 	return claims.sub;
 }

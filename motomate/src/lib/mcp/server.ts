@@ -166,8 +166,11 @@ async function sameDay(ctx: McpContext, path: string, date: string): Promise<Jso
 	return data;
 }
 
-const sameSet = (a: string[], b: string[]) =>
-	a.length === b.length && [...a].sort().every((v, i) => v === [...b].sort()[i]);
+function sameSet(a: string[], b: string[]): boolean {
+	const sa = [...a].sort();
+	const sb = [...b].sort();
+	return sa.length === sb.length && sa.every((v, i) => v === sb[i]);
+}
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
 const write = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
