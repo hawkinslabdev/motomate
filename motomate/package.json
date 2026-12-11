@@ -21,7 +21,8 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"format-fix": "prettier --write . && eslint . --fix",
-		"test": "svelte-kit sync && vitest run"
+		"test": "svelte-kit sync && vitest run",
+		"db:seed-demo": "node --env-file-if-exists=.env scripts/seed-dev.js"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
