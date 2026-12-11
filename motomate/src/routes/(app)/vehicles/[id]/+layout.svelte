@@ -324,7 +324,7 @@
 									rel="noopener"
 									class="pin-action"
 									aria-label={$_('vehicle.layout.pinnedDoc.openFile')}
-									title={$_('vehicle.layout.pinnedDoc.openFile')}
+									data-tooltip={$_('vehicle.layout.pinnedDoc.openFile')}
 								>
 									<svg
 										viewBox="0 0 24 24"
@@ -344,7 +344,7 @@
 									href="/vehicles/{vehicle.id}/documents?highlight={pinnedDoc.id}"
 									class="pin-action"
 									aria-label={$_('vehicle.layout.pinnedDoc.viewInList')}
-									title={$_('vehicle.layout.pinnedDoc.viewInList')}
+									data-tooltip={$_('vehicle.layout.pinnedDoc.viewInList')}
 								>
 									<svg
 										viewBox="0 0 24 24"
@@ -379,7 +379,7 @@
 									aria-haspopup="dialog"
 									aria-expanded={showPinPicker}
 									aria-label={$_('vehicle.layout.pinnedDoc.editPin')}
-									title={$_('vehicle.layout.pinnedDoc.editPin')}
+									data-tooltip={$_('vehicle.layout.pinnedDoc.editPin')}
 									onclick={togglePinPicker}
 								>
 									<svg

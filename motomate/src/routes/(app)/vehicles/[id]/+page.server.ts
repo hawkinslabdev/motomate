@@ -1,3 +1,4 @@
+import { FINANCE_CATEGORIES, type FinanceCategory } from '#lib/db/schema.js';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import {
@@ -300,23 +301,15 @@ export const actions: Actions = {
 		if (isNaN(amountCents) || amountCents <= 0) return fail(400, { error: 'Invalid amount' });
 		if (!date.match(/^\d{4}-\d{2}-\d{2}$/)) return fail(400, { error: 'Invalid date format' });
 
-		const validCategories = [
-			'maintenance',
-			'parts',
-			'accessories',
-			'administrative',
-			'fuel',
-			'other'
-		];
-		if (!validCategories.includes(category)) return fail(400, { error: 'Invalid category' });
+		if (!FINANCE_CATEGORIES.includes(category as FinanceCategory))
+			return fail(400, { error: 'Invalid category' });
 
 		const attachments = await collectAttachmentIds(formData, locals.user!.id, params.id);
 		if ('error' in attachments) return fail(attachments.status, { error: attachments.error });
 
 		await createFinanceTransaction(locals.user!.id, {
 			vehicle_id: params.id,
-			category: category as
-				'maintenance' | 'parts' | 'accessories' | 'administrative' | 'fuel' | 'other',
+			category: category as FinanceCategory,
 			amount_cents: amountCents,
 			currency: (locals.user as any)?.settings?.currency || 'EUR',
 			notes,
@@ -342,22 +335,14 @@ export const actions: Actions = {
 		if (isNaN(amountCents) || amountCents <= 0) return fail(400, { error: 'Invalid amount' });
 		if (!date.match(/^\d{4}-\d{2}-\d{2}$/)) return fail(400, { error: 'Invalid date format' });
 
-		const validCategories = [
-			'maintenance',
-			'parts',
-			'accessories',
-			'administrative',
-			'fuel',
-			'other'
-		];
-		if (!validCategories.includes(category)) return fail(400, { error: 'Invalid category' });
+		if (!FINANCE_CATEGORIES.includes(category as FinanceCategory))
+			return fail(400, { error: 'Invalid category' });
 
 		const attachments = await collectAttachmentIds(formData, locals.user!.id, params.id);
 		if ('error' in attachments) return fail(attachments.status, { error: attachments.error });
 
 		await updateFinanceTransaction(id, params.id, locals.user!.id, {
-			category: category as
-				'maintenance' | 'parts' | 'accessories' | 'administrative' | 'fuel' | 'other',
+			category: category as FinanceCategory,
 			amount_cents: amountCents,
 			notes,
 			performed_at: date,

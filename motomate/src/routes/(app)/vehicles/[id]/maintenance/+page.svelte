@@ -329,7 +329,7 @@
 		<button
 			class="btn-primary"
 			disabled={viewMode === 'history'}
-			title={viewMode === 'history' ? $_('maintenance.addTask.historyDisabled') : ''}
+			data-tooltip={viewMode === 'history' ? $_('maintenance.addTask.historyDisabled') : undefined}
 			onclick={() =>
 				sheet.openSheet(AddTrackerForm, $_('maintenance.addTask.button'), {
 					vehicleId: data.vehicle.id,

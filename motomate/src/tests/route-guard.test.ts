@@ -12,7 +12,7 @@ vi.mock('#lib/auth/index.js', () => ({
 	lucia: {
 		sessionCookieName: 'session',
 		validateSession: vi.fn(async () => ({
-			session: { id: 's1', fresh: false },
+			session: { id: 's1', fresh: false, expiresAt: new Date(Date.now() + 20 * 86_400_000) },
 			user: { id: 'u1', settings: {} }
 		}))
 	}

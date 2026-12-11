@@ -508,33 +508,6 @@
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
 	}
-	.theme-toggle[data-tooltip] {
-		position: relative;
-	}
-	.theme-toggle[data-tooltip]::after {
-		content: attr(data-tooltip);
-		position: absolute;
-		top: calc(100% + 6px);
-		left: 50%;
-		transform: translateX(-50%);
-		background: var(--text);
-		color: var(--bg);
-		padding: 0.375rem 0.5rem;
-		border-radius: 6px;
-		font-size: var(--text-xs);
-		font-weight: 400;
-		line-height: var(--leading-snug);
-		white-space: nowrap;
-		opacity: 0;
-		pointer-events: none;
-		transition: opacity 0.15s ease;
-		z-index: 100;
-	}
-	.theme-toggle[data-tooltip]:hover::after {
-		opacity: 1;
-		pointer-events: auto;
-	}
-	.theme-toggle[aria-expanded='true']::after,
 	.tips-hidden .theme-toggle[data-tooltip]::after {
 		display: none;
 	}
@@ -689,12 +662,6 @@
 	.footer-link:hover {
 		color: var(--text);
 		background-color: var(--bg-muted);
-	}
-
-	@media (hover: none) {
-		.theme-toggle[data-tooltip]::after {
-			display: none;
-		}
 	}
 
 	@media (pointer: coarse) {

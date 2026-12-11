@@ -3,7 +3,8 @@ import { stringify } from 'devalue';
 import { locales } from '#lib/i18n/locales.js';
 import { installConsoleFormat } from '../console-format.js';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
-import { lucia } from '#lib/auth/index.js';
+import { adapter, lucia } from '#lib/auth/index.js';
+import { SESSION_SCOPE_COOKIE, slidingSessionExpiry } from '#lib/utils/session.js';
 import { AUTH_SECRET } from '$app/env/private';
 import { PUBLIC_APP_URL, PUBLIC_DEMO_ENABLED } from '$app/env/public';
 import { initScheduler } from '#lib/server/scheduler.js';
@@ -295,11 +296,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	const { session, user } = await lucia.validateSession(sessionId);
 
-	if (session?.fresh) {
+	const slidTo = session
+		? slidingSessionExpiry(session.expiresAt, user?.settings?.session_days ?? 30)
+		: null;
+	if (session && slidTo) await adapter.updateSessionExpiration(session.id, slidTo);
+	if (session && (session.fresh || slidTo)) {
 		const sessionCookie = lucia.createSessionCookie(session.id);
+		const browserOnly = event.cookies.get(SESSION_SCOPE_COOKIE) === 'browser';
 		event.cookies.set(sessionCookie.name, sessionCookie.value, {
 			path: '/',
-			...sessionCookie.attributes
+			...sessionCookie.attributes,
+			maxAge: undefined,
+			expires: browserOnly ? undefined : (slidTo ?? session.expiresAt)
 		});
 	}
 

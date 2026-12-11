@@ -555,6 +555,7 @@
 						"catParts": "Onderdelen",
 						"catAccessories": "Accessoires",
 						"catAdministrative": "Administratief",
+						"catInsurance": "Verzekering",
 						"catFuel": "Brandstof",
 						"catOther": "Overig",
 						"documentInApp": "Dit document is beschikbaar in je MotoMate-documentenbibliotheek.",
@@ -813,6 +814,7 @@
 			"parts": "Onderdelen",
 			"accessories": "Accessoires",
 			"administrative": "Administratief",
+			"insurance": "Verzekering",
 			"fuel": "Brandstof",
 			"other": "Anders"
 		},
@@ -887,6 +889,7 @@
 			"service": "Facturen",
 			"quotation": "Offerte",
 			"papers": "Documenten",
+			"insurance": "Verzekering",
 			"photo": "Foto",
 			"notes": "Notities",
 			"other": "Anders",
@@ -911,6 +914,14 @@
 			"currency": "Valuta",
 			"numberFormat": "Getalnotatie",
 			"numberFormatAuto": "Automatisch",
+			"dueSoonWindow": "Waarschuwing bijna verlopen",
+			"dueSoonWindows": {
+				"conservative": "Kort voor het moment",
+				"balanced": "Gebalanceerd",
+				"early": "Ruim van tevoren"
+			},
+			"sessionDays": "Ingelogd blijven voor",
+			"sessionDaysOption": "{count, plural, =1 {1 dag} other {# dagen}}",
 			"odometerUnit": "Eenheid",
 			"saved": "Voorkeuren opgeslagen",
 			"submit": "Voorkeuren opslaan",
@@ -923,7 +934,7 @@
 			"avatarOption": "Avataroptie {n}",
 			"avatarShuffle": "Shufflen",
 			"avatarCredits": "Avatarbronnen",
-			"subtitle": "Profielfoto, weergavenaam, taal, valuta, eenheid en thema.",
+			"subtitle": "Profielfoto, weergavenaam, taal, valuta, getalnotatie, waarschuwing bijna verlopen, sessieduur, eenheid en thema.",
 			"displayName": "Weergavenaam",
 			"displayNamePlaceholder": "Jouw naam"
 		},

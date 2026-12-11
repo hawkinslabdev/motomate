@@ -534,6 +534,7 @@
 						"catParts": "Parts",
 						"catAccessories": "Accessories",
 						"catAdministrative": "Administrative",
+						"catInsurance": "Insurance",
 						"catFuel": "Fuel",
 						"catOther": "Other",
 						"documentInApp": "This document is available in your MotoMate document library.",
@@ -813,6 +814,7 @@
 			"parts": "Parts",
 			"accessories": "Accessories",
 			"administrative": "Administrative",
+			"insurance": "Insurance",
 			"fuel": "Fuel",
 			"other": "Other"
 		},
@@ -887,6 +889,7 @@
 			"service": "Service",
 			"quotation": "Quotation",
 			"papers": "Papers",
+			"insurance": "Insurance",
 			"photo": "Photo",
 			"notes": "Notes",
 			"other": "Other",
@@ -924,6 +927,14 @@
 			"currency": "Currency",
 			"numberFormat": "Number format",
 			"numberFormatAuto": "Automatic",
+			"dueSoonWindow": "Due soon warning",
+			"dueSoonWindows": {
+				"conservative": "Close to the due point",
+				"balanced": "Balanced",
+				"early": "Well in advance"
+			},
+			"sessionDays": "Stay signed in for",
+			"sessionDaysOption": "{count, plural, =1 {1 day} other {# days}}",
 			"odometerUnit": "Odometer unit",
 			"saved": "Preferences saved",
 			"submit": "Save preferences",
@@ -936,7 +947,7 @@
 			"avatarOption": "Avatar option {n}",
 			"avatarShuffle": "Shuffle",
 			"avatarCredits": "Avatar credits",
-			"subtitle": "Profile photo, display name, language, currency, unit and theme.",
+			"subtitle": "Profile photo, display name, language, currency, number format, due soon warning, session length, unit and theme.",
 			"displayName": "Display name",
 			"displayNamePlaceholder": "Your name"
 		},

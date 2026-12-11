@@ -51,7 +51,7 @@
 		class:picker-btn--active={open}
 		onclick={toggle}
 		aria-label={$_('common.columns')}
-		title={$_('common.columns')}
+		data-tooltip={$_('common.columns')}
 	>
 		<svg
 			width="15"

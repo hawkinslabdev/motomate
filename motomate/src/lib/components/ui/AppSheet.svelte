@@ -24,6 +24,32 @@
 	function handleKey(e: KeyboardEvent) {
 		if (e.key === 'Escape' && sheet.open) close();
 	}
+
+	let dragY = $state(0);
+	let dragging = $state(false);
+	let dragStartY = 0;
+	let dragStartT = 0;
+
+	function dragStart(e: PointerEvent) {
+		if (!matchMedia('(max-width: 768px)').matches) return;
+		if ((e.target as Element).closest('button')) return;
+		dragging = true;
+		dragStartY = e.clientY;
+		dragStartT = e.timeStamp;
+		(e.currentTarget as Element).setPointerCapture(e.pointerId);
+	}
+
+	function dragMove(e: PointerEvent) {
+		if (dragging) dragY = Math.max(0, e.clientY - dragStartY);
+	}
+
+	function dragEnd(e: PointerEvent) {
+		if (!dragging) return;
+		dragging = false;
+		const flick = dragY > 30 && dragY / Math.max(1, e.timeStamp - dragStartT) > 0.5;
+		if (dragY > 120 || flick) close();
+		dragY = 0;
+	}
 </script>
 
 <svelte:window onkeydown={handleKey} />
@@ -37,26 +63,37 @@
 		role="dialog"
 		aria-modal="true"
 		aria-labelledby="sheet-title"
+		class:sheet-panel--dragging={dragging}
+		style:transform={dragY ? `translateY(${dragY}px)` : undefined}
 	>
-		<div class="sheet-drag-handle" aria-hidden="true"></div>
-		<div class="sheet-header">
-			<div class="sheet-title-area">
-				<h2 id="sheet-title" class="sheet-title">{sheet.title}</h2>
-				{#if sheet.hint}<span class="sheet-hint">{sheet.hint}</span>{/if}
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<div
+			class="sheet-grab"
+			onpointerdown={dragStart}
+			onpointermove={dragMove}
+			onpointerup={dragEnd}
+			onpointercancel={dragEnd}
+		>
+			<div class="sheet-drag-handle" aria-hidden="true"></div>
+			<div class="sheet-header">
+				<div class="sheet-title-area">
+					<h2 id="sheet-title" class="sheet-title">{sheet.title}</h2>
+					{#if sheet.hint}<span class="sheet-hint">{sheet.hint}</span>{/if}
+				</div>
+				<button class="sheet-close" onclick={close} aria-label={$_('common.close')}>
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+					>
+						<path d="M3 3l10 10M13 3L3 13"></path>
+					</svg>
+				</button>
 			</div>
-			<button class="sheet-close" onclick={close} aria-label={$_('common.close')}>
-				<svg
-					width="16"
-					height="16"
-					viewBox="0 0 16 16"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.5"
-					stroke-linecap="round"
-				>
-					<path d="M3 3l10 10M13 3L3 13"></path>
-				</svg>
-			</button>
 		</div>
 
 		<div class="sheet-body">
@@ -91,6 +128,10 @@
 		flex-direction: column;
 		overflow: hidden;
 		animation: slideInRight 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.sheet-grab {
+		flex-shrink: 0;
 	}
 
 	.sheet-panel--wide {
@@ -200,6 +241,16 @@
 			border-top: 1px solid var(--border);
 			border-radius: 14px 14px 0 0;
 			animation: slideInUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+			transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		.sheet-panel--dragging {
+			transition: none;
+		}
+
+		.sheet-grab {
+			touch-action: none;
+			cursor: grab;
 		}
 
 		.sheet-drag-handle {
@@ -225,6 +276,7 @@
 		.sheet-backdrop,
 		.sheet-panel {
 			animation: none;
+			transition: none;
 		}
 	}
 </style>

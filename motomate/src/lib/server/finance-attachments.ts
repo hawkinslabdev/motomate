@@ -5,7 +5,15 @@ import { attachmentStorageKey } from '#lib/utils/storage.js';
 
 export const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024; // 10 MB
 
-const VALID_DOC_TYPES = ['service', 'quotation', 'papers', 'photo', 'notes', 'other'] as const;
+const VALID_DOC_TYPES = [
+	'service',
+	'quotation',
+	'papers',
+	'insurance',
+	'photo',
+	'notes',
+	'other'
+] as const;
 type ValidDocType = (typeof VALID_DOC_TYPES)[number];
 
 function validateDocType(raw: string): ValidDocType {

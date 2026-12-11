@@ -555,6 +555,7 @@
 						"catParts": "Ricambi",
 						"catAccessories": "Accessori",
 						"catAdministrative": "Amministrativo",
+						"catInsurance": "Assicurazione",
 						"catFuel": "Carburante",
 						"catOther": "Altro",
 						"documentInApp": "Questo documento e disponibile nella tua libreria documenti MotoMate.",
@@ -813,6 +814,7 @@
 			"parts": "Ricambi",
 			"accessories": "Accessori",
 			"administrative": "Amministrativo",
+			"insurance": "Assicurazione",
 			"fuel": "Carburante",
 			"other": "Altro"
 		},
@@ -887,6 +889,7 @@
 			"service": "Servizio",
 			"quotation": "Preventivo",
 			"papers": "Carta",
+			"insurance": "Assicurazione",
 			"photo": "Foto",
 			"notes": "Note",
 			"other": "Altro",
@@ -911,6 +914,14 @@
 			"currency": "Valuta",
 			"numberFormat": "Formato numerico",
 			"numberFormatAuto": "Automatico",
+			"dueSoonWindow": "Avviso di scadenza vicina",
+			"dueSoonWindows": {
+				"conservative": "Poco prima della scadenza",
+				"balanced": "Bilanciato",
+				"early": "Con largo anticipo"
+			},
+			"sessionDays": "Resta connesso per",
+			"sessionDaysOption": "{count, plural, =1 {1 giorno} other {# giorni}}",
 			"odometerUnit": "Unità contachilometri",
 			"saved": "Preferenze salvate",
 			"submit": "Salva preferenze",
@@ -923,7 +934,7 @@
 			"avatarOption": "Opzione avatar {n}",
 			"avatarShuffle": "Mescola",
 			"avatarCredits": "Crediti avatar",
-			"subtitle": "Foto profilo, nome visualizzato, lingua, valuta, unità e tema.",
+			"subtitle": "Foto profilo, nome visualizzato, lingua, valuta, formato numeri, avviso di scadenza, durata sessione, unità e tema.",
 			"displayName": "Nome visualizzato",
 			"displayNamePlaceholder": "Il tuo nome"
 		},

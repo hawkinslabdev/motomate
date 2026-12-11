@@ -4,7 +4,7 @@ import { finance_transactions } from '../schema.js';
 import { getVehicleById } from './vehicles.js';
 import { getServiceLogsByVehicle } from './service-logs.js';
 import { ownedDocumentIds } from './documents.js';
-import type { InsertFinanceTransaction, FinanceTransaction } from '../schema.js';
+import type { InsertFinanceTransaction, FinanceTransaction, FinanceCategory } from '../schema.js';
 import { generateId } from '../../utils/id.js';
 
 export interface VehicleExpense {
@@ -113,7 +113,7 @@ export async function updateFinanceTransaction(
 	vehicleId: string,
 	userId: string,
 	data: {
-		category?: 'other' | 'maintenance' | 'parts' | 'accessories' | 'administrative' | 'fuel';
+		category?: FinanceCategory;
 		amount_cents?: number;
 		notes?: string | null;
 		performed_at?: string;

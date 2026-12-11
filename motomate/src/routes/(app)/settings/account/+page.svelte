@@ -108,7 +108,7 @@
 							class="input-action"
 							href={stepUpHref}
 							data-sveltekit-reload
-							title={stepUpLabel}
+							data-tooltip={stepUpLabel}
 							aria-label={stepUpLabel}
 						>
 							<svg

@@ -555,6 +555,7 @@
 						"catParts": "Ersatzteile",
 						"catAccessories": "Zubehör",
 						"catAdministrative": "Verwaltung",
+						"catInsurance": "Versicherung",
 						"catFuel": "Kraftstoff",
 						"catOther": "Sonstiges",
 						"documentInApp": "Dieses Dokument ist in deiner MotoMate-Dokumentenbibliothek verfügbar.",
@@ -813,6 +814,7 @@
 			"parts": "Teile",
 			"accessories": "Zubehör",
 			"administrative": "Verwaltung",
+			"insurance": "Versicherung",
 			"fuel": "Kraftstoff",
 			"other": "Sonstiges"
 		},
@@ -887,6 +889,7 @@
 			"service": "Service",
 			"quotation": "Angebot",
 			"papers": "Papiere",
+			"insurance": "Versicherung",
 			"photo": "Foto",
 			"notes": "Notizen",
 			"other": "Sonstiges",
@@ -911,6 +914,14 @@
 			"currency": "Währung",
 			"numberFormat": "Zahlenformat",
 			"numberFormatAuto": "Automatisch",
+			"dueSoonWindow": "Warnung vor Fälligkeit",
+			"dueSoonWindows": {
+				"conservative": "Kurz vor Fälligkeit",
+				"balanced": "Ausgewogen",
+				"early": "Frühzeitig"
+			},
+			"sessionDays": "Angemeldet bleiben für",
+			"sessionDaysOption": "{count, plural, =1 {1 Tag} other {# Tage}}",
 			"odometerUnit": "Kilometerstand-Einheit",
 			"saved": "Einstellungen gespeichert",
 			"submit": "Einstellungen speichern",
@@ -923,7 +934,7 @@
 			"avatarOption": "Avatar-Option {n}",
 			"avatarShuffle": "Neu mischen",
 			"avatarCredits": "Avatar-Quellen",
-			"subtitle": "Profilbild, Anzeigename, Sprache, Währung, Einheit und Design.",
+			"subtitle": "Profilbild, Anzeigename, Sprache, Währung, Zahlenformat, Warnung vor Fälligkeit, Sitzungsdauer, Einheit und Design.",
 			"displayName": "Anzeigename",
 			"displayNamePlaceholder": "Dein Name"
 		},

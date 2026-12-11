@@ -555,6 +555,7 @@
 						"catParts": "Pieces",
 						"catAccessories": "Accessoires",
 						"catAdministrative": "Administratif",
+						"catInsurance": "Assurance",
 						"catFuel": "Carburant",
 						"catOther": "Autre",
 						"documentInApp": "Ce document est disponible dans votre bibliotheque de documents MotoMate.",
@@ -813,6 +814,7 @@
 			"parts": "Pièces",
 			"accessories": "Accessoires",
 			"administrative": "Administratif",
+			"insurance": "Assurance",
 			"fuel": "Carburant",
 			"other": "Autre"
 		},
@@ -887,6 +889,7 @@
 			"service": "Service",
 			"quotation": "Devis",
 			"papers": "Papiers",
+			"insurance": "Assurance",
 			"photo": "Photo",
 			"notes": "Notes",
 			"other": "Autre",
@@ -911,6 +914,14 @@
 			"currency": "Devise",
 			"numberFormat": "Format des nombres",
 			"numberFormatAuto": "Automatique",
+			"dueSoonWindow": "Alerte d’échéance proche",
+			"dueSoonWindows": {
+				"conservative": "Juste avant l’échéance",
+				"balanced": "Équilibré",
+				"early": "Bien à l’avance"
+			},
+			"sessionDays": "Rester connecté pendant",
+			"sessionDaysOption": "{count, plural, =1 {1 jour} other {# jours}}",
 			"odometerUnit": "Unité du compteur",
 			"saved": "Préférences enregistrées",
 			"submit": "Enregistrer les préférences",
@@ -923,7 +934,7 @@
 			"avatarOption": "Option d’avatar {n}",
 			"avatarShuffle": "Mélanger",
 			"avatarCredits": "Crédits des avatars",
-			"subtitle": "Photo de profil, nom affiché, langue, devise, unité et thème.",
+			"subtitle": "Photo de profil, nom affiché, langue, devise, format des nombres, alerte d’échéance, durée de session, unité et thème.",
 			"displayName": "Nom d'affichage",
 			"displayNamePlaceholder": "Votre prénom"
 		},

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { FINANCE_CATEGORIES } from '#lib/db/schema.js';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import type { PageData } from './$types';
 	import type { MoneyTotal } from '#lib/utils/money.js';
@@ -279,14 +280,9 @@
 	const hasPurchasePrice = $derived(data.purchasePriceCents > 0);
 	const hasSoldPrice = $derived(data.soldPriceCents !== null && data.soldPriceCents !== undefined);
 
-	const categoryOptions = $derived([
-		{ value: 'maintenance', label: $_('finance.categories.maintenance') },
-		{ value: 'parts', label: $_('finance.categories.parts') },
-		{ value: 'accessories', label: $_('finance.categories.accessories') },
-		{ value: 'administrative', label: $_('finance.categories.administrative') },
-		{ value: 'fuel', label: $_('finance.categories.fuel') },
-		{ value: 'other', label: $_('finance.categories.other') }
-	]);
+	const categoryOptions = $derived(
+		FINANCE_CATEGORIES.map((value) => ({ value, label: $_('finance.categories.' + value) }))
+	);
 
 	// Format helpers
 	function formatYear(year: number) {

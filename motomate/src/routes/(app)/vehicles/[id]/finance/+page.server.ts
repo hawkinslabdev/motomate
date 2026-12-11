@@ -1,3 +1,4 @@
+import { FINANCE_CATEGORIES, type FinanceCategory } from '#lib/db/schema.js';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { getServiceLogsByVehicle } from '#lib/db/repositories/service-logs.js';
@@ -160,16 +161,7 @@ export const actions: Actions = {
 			return fail(400, { error: 'Invalid date format' });
 		}
 
-		// Validate category
-		const validCategories = [
-			'maintenance',
-			'parts',
-			'accessories',
-			'administrative',
-			'fuel',
-			'other'
-		];
-		if (!validCategories.includes(category)) {
+		if (!FINANCE_CATEGORIES.includes(category as FinanceCategory)) {
 			return fail(400, { error: 'Invalid category' });
 		}
 
@@ -179,8 +171,7 @@ export const actions: Actions = {
 		// Create transaction
 		await createFinanceTransaction(locals.user!.id, {
 			vehicle_id: params.id,
-			category: category as
-				'maintenance' | 'parts' | 'accessories' | 'administrative' | 'fuel' | 'other',
+			category: category as FinanceCategory,
 			amount_cents: amountCents,
 			currency: (locals.user as any)?.settings?.currency || 'EUR',
 			notes,
@@ -224,16 +215,7 @@ export const actions: Actions = {
 			return fail(400, { error: 'Invalid date format' });
 		}
 
-		// Validate category
-		const validCategories = [
-			'maintenance',
-			'parts',
-			'accessories',
-			'administrative',
-			'fuel',
-			'other'
-		];
-		if (!validCategories.includes(category)) {
+		if (!FINANCE_CATEGORIES.includes(category as FinanceCategory)) {
 			return fail(400, { error: 'Invalid category' });
 		}
 
@@ -242,8 +224,7 @@ export const actions: Actions = {
 
 		// Update transaction
 		await updateFinanceTransaction(id, params.id, locals.user!.id, {
-			category: category as
-				'maintenance' | 'parts' | 'accessories' | 'administrative' | 'fuel' | 'other',
+			category: category as FinanceCategory,
 			amount_cents: amountCents,
 			notes,
 			performed_at: date,

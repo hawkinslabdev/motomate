@@ -255,7 +255,7 @@
 							aria-label={editingRuleId === rule.id
 								? $_('settings.workflows.editCancel')
 								: $_('settings.workflows.editBtn')}
-							title={editingRuleId === rule.id
+							data-tooltip={editingRuleId === rule.id
 								? $_('settings.workflows.editCancel')
 								: $_('settings.workflows.editBtn')}
 						>
@@ -296,7 +296,7 @@
 							class="icon-btn"
 							onclick={() => openExcludeVehicles(rule)}
 							aria-label={$_('settings.workflows.excludeVehiclesBtn')}
-							title={$_('settings.workflows.excludeVehiclesBtn')}
+							data-tooltip={$_('settings.workflows.excludeVehiclesBtn')}
 						>
 							<svg
 								width="14"
@@ -321,7 +321,7 @@
 							class="icon-btn icon-btn--danger"
 							onclick={() => (deletingRule = rule)}
 							aria-label={$_('settings.workflows.delete')}
-							title={$_('settings.workflows.delete')}
+							data-tooltip={$_('settings.workflows.delete')}
 						>
 							<svg
 								width="14"

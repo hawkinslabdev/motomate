@@ -39,6 +39,7 @@ interface ReportTranslations {
 	catParts: string;
 	catAccessories: string;
 	catAdministrative: string;
+	catInsurance: string;
 	catFuel: string;
 	catOther: string;
 	vehicleNotes: string;
@@ -103,6 +104,7 @@ const FALLBACK_TRANSLATIONS: ReportTranslations = {
 	catParts: 'Parts',
 	catAccessories: 'Accessories',
 	catAdministrative: 'Administrative',
+	catInsurance: 'Insurance',
 	catFuel: 'Fuel',
 	catOther: 'Other',
 	vehicleNotes: 'Notes'
@@ -479,6 +481,7 @@ function drawFinanceSummary(
 		'accessories',
 		'fuel',
 		'administrative',
+		'insurance',
 		'other'
 	] as const;
 	const catLabel: Record<string, string> = {
@@ -486,6 +489,7 @@ function drawFinanceSummary(
 		parts: t.catParts,
 		accessories: t.catAccessories,
 		administrative: t.catAdministrative,
+		insurance: t.catInsurance,
 		fuel: t.catFuel,
 		other: t.catOther
 	};

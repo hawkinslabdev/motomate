@@ -1,3 +1,4 @@
+import { SESSION_SCOPE_COOKIE } from '#lib/utils/session.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { lucia } from '#lib/auth/index.js';
 import { getUserByEmail, createUser, updateUserSettings } from '#lib/db/repositories/users.js';
@@ -140,6 +141,14 @@ export const actions: Actions = {
 			...cookie.attributes,
 			maxAge: remember ? 60 * 60 * 24 * 30 : undefined
 		});
+		if (remember) cookies.delete(SESSION_SCOPE_COOKIE, { path: '/' });
+		else
+			cookies.set(SESSION_SCOPE_COOKIE, 'browser', {
+				path: '/',
+				httpOnly: true,
+				sameSite: 'lax',
+				secure: cookie.attributes.secure
+			});
 
 		redirect(302, user.onboarding_done ? '/dashboard' : '/onboarding');
 	},

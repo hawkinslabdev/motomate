@@ -534,6 +534,7 @@
 						"catParts": "Piese",
 						"catAccessories": "Accesorii",
 						"catAdministrative": "Administrative",
+						"catInsurance": "Asigurare",
 						"catFuel": "Combustibil",
 						"catOther": "Altele",
 						"documentInApp": "Acest document este disponibil în biblioteca ta de documente MotoMate.",
@@ -813,6 +814,7 @@
 			"parts": "Piese",
 			"accessories": "Accesorii",
 			"administrative": "Administrative",
+			"insurance": "Asigurare",
 			"fuel": "Combustibil",
 			"other": "Altele"
 		},
@@ -880,6 +882,7 @@
 			"service": "Service",
 			"quotation": "Deviz / Ofertă preț",
 			"papers": "Acte / Documente",
+			"insurance": "Asigurare",
 			"photo": "Fotografie",
 			"notes": "Note",
 			"other": "Altul",
@@ -924,6 +927,14 @@
 			"currency": "Monedă",
 			"numberFormat": "Format numeric",
 			"numberFormatAuto": "Automat",
+			"dueSoonWindow": "Avertizare scadență apropiată",
+			"dueSoonWindows": {
+				"conservative": "Chiar înainte de scadență",
+				"balanced": "Echilibrat",
+				"early": "Din timp"
+			},
+			"sessionDays": "Rămâi conectat timp de",
+			"sessionDaysOption": "{count, plural, =1 {1 zi} other {# zile}}",
 			"odometerUnit": "Unitate odometru",
 			"saved": "Preferințe salvate",
 			"submit": "Salvează preferințele",
@@ -936,7 +947,7 @@
 			"avatarOption": "Opțiunea de avatar {n}",
 			"avatarShuffle": "Amestecă",
 			"avatarCredits": "Credite avatare",
-			"subtitle": "Fotografie de profil, nume afișat, limbă, monedă, unitate și temă.",
+			"subtitle": "Fotografie de profil, nume afișat, limbă, monedă, format numeric, avertizare scadență, durata sesiunii, unitate și temă.",
 			"displayName": "Nume afișat",
 			"displayNamePlaceholder": "Numele tău"
 		},

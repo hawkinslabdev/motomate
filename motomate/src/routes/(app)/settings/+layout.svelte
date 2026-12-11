@@ -237,32 +237,8 @@
 		opacity: 1;
 	}
 	.settings-nav-version::after {
-		content: attr(data-tooltip);
-		position: absolute;
-		top: calc(100% + 4px);
 		left: 1rem;
-		background: var(--bg-muted);
-		border: 1px solid var(--border-strong);
-		color: var(--text);
-		font-family: Inter, system-ui, sans-serif;
-		font-size: var(--text-xs);
-		font-weight: 500;
-		padding: 0.2rem 0.5rem;
-		border-radius: 6px;
-		white-space: nowrap;
-		opacity: 0;
-		pointer-events: none;
-		transition: opacity 0.15s ease;
-		z-index: 10;
-	}
-	.settings-nav-version:hover::after,
-	.settings-nav-version:focus-visible::after {
-		opacity: 1;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.settings-nav-version::after {
-			transition: none;
-		}
+		transform: none;
 	}
 	.settings-nav-divider {
 		height: 1px;

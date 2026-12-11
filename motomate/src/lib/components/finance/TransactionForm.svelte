@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { DOC_TYPES, FINANCE_CATEGORIES } from '#lib/db/schema.js';
 	import { reveal } from '#lib/utils/reveal.js';
 	import { enhance } from '$app/forms';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -61,23 +62,14 @@
 			: $_('finance.form.odometer', { values: { unit: unitLabel } })
 	);
 
-	const categoryOptions = $derived([
-		{ value: 'maintenance', label: $_('finance.categories.maintenance') },
-		{ value: 'parts', label: $_('finance.categories.parts') },
-		{ value: 'accessories', label: $_('finance.categories.accessories') },
-		{ value: 'administrative', label: $_('finance.categories.administrative') },
-		{ value: 'fuel', label: $_('finance.categories.fuel') },
-		{ value: 'other', label: $_('finance.categories.other') }
-	]);
+	const categoryOptions = $derived(
+		FINANCE_CATEGORIES.map((value) => ({ value, label: $_('finance.categories.' + value) }))
+	);
 
-	const docTypeEntries = Object.entries({
-		service: 'documents.types.service',
-		quotation: 'documents.types.quotation',
-		papers: 'documents.types.papers',
-		photo: 'documents.types.photo',
-		notes: 'documents.types.notes',
-		other: 'documents.types.other'
-	});
+	const docTypeEntries = DOC_TYPES.filter((t) => t !== 'route').map((t) => [
+		t,
+		'documents.types.' + t
+	]);
 
 	let category = $state(
 		untrack(

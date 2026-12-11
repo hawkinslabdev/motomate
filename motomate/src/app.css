@@ -465,3 +465,56 @@ button[disabled] {
 .link-picker {
 	scroll-margin-block: var(--space-4);
 }
+
+/* Tooltips */
+:where([data-tooltip]) {
+	position: relative;
+}
+
+[data-tooltip]::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	max-width: 16rem;
+	background: var(--bg-muted);
+	border: 1px solid var(--border-strong);
+	color: var(--text);
+	font-family: var(--font-sans);
+	font-size: var(--text-xs);
+	font-weight: 500;
+	line-height: var(--leading-snug);
+	text-align: left;
+	text-transform: none;
+	letter-spacing: normal;
+	white-space: normal;
+	padding: 0.2rem 0.5rem;
+	border-radius: 6px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s ease;
+	z-index: 100;
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+	opacity: 1;
+}
+
+[data-tooltip][aria-expanded='true']::after {
+	display: none;
+}
+
+@media (hover: none) {
+	[data-tooltip]::after {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-tooltip]::after {
+		transition: none;
+	}
+}

@@ -809,7 +809,7 @@
 							<div class="timeline-entry">
 								<div
 									class="entry-icon"
-									title={$_('vehicle.detail.timeline.filter.service')}
+									data-tooltip={$_('vehicle.detail.timeline.filter.service')}
 									aria-hidden="true"
 								></div>
 								<div class="entry-body">
@@ -840,7 +840,7 @@
 												<a
 													href="/vehicles/{data.vehicle.id}/documents?highlight={doc.id}"
 													class="doc-chip doc-chip--link"
-													title={$_('vehicle.forms.viewDocument')}
+													data-tooltip={$_('vehicle.forms.viewDocument')}
 												>
 													<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
 													<span class="doc-chip-name">
@@ -905,7 +905,7 @@
 							<div class="timeline-entry note-entry">
 								<div
 									class="entry-icon"
-									title={$_('vehicle.detail.timeline.filter.notes')}
+									data-tooltip={$_('vehicle.detail.timeline.filter.notes')}
 									aria-hidden="true"
 								></div>
 								<div class="entry-body">
@@ -969,7 +969,7 @@
 							<div class="timeline-entry travel-entry">
 								<div
 									class="entry-icon"
-									title={$_('vehicle.detail.timeline.filter.travels')}
+									data-tooltip={$_('vehicle.detail.timeline.filter.travels')}
 									aria-hidden="true"
 								></div>
 								<div class="entry-body">
@@ -1022,7 +1022,7 @@
 							<div class="timeline-entry finance-entry">
 								<div
 									class="entry-icon"
-									title={$_('vehicle.layout.tabs.finance')}
+									data-tooltip={$_('vehicle.layout.tabs.finance')}
 									aria-hidden="true"
 								></div>
 								<div class="entry-body">
@@ -1097,7 +1097,7 @@
 							<div class="timeline-entry reminder-entry">
 								<div
 									class="entry-icon"
-									title={$_('vehicle.detail.timeline.filter.reminders')}
+									data-tooltip={$_('vehicle.detail.timeline.filter.reminders')}
 									aria-hidden="true"
 								></div>
 								<div class="entry-body">
@@ -1146,7 +1146,7 @@
 						{:else}
 							{@const log = entry.log}
 							<div class="timeline-entry odo-entry">
-								<div class="entry-icon" title={readingMenuLabel} aria-hidden="true"></div>
+								<div class="entry-icon" data-tooltip={readingMenuLabel} aria-hidden="true"></div>
 								<div class="entry-body">
 									<div class="entry-title odo-title">
 										<span class="mono">{formatMeasurement(log.odometer, unit, locale)}</span>
@@ -1579,12 +1579,10 @@
 		transition: transform 0.15s ease-out-quart;
 	}
 	.travel-entry .entry-icon {
-		background: var(--accent);
-		opacity: 0.75;
+		background: color-mix(in srgb, var(--accent) 75%, transparent);
 	}
 	.finance-entry .entry-icon {
-		background: var(--status-ok);
-		opacity: 0.75;
+		background: color-mix(in srgb, var(--status-ok) 75%, transparent);
 	}
 	.reminder-entry .entry-icon {
 		background: none;
@@ -1592,6 +1590,9 @@
 	}
 	.timeline-entry:hover .entry-icon {
 		transform: scale(1.35);
+	}
+	.timeline-entry:hover .entry-icon::after {
+		transform: translateX(-50%) scale(calc(1 / 1.35));
 	}
 	.timeline-entry:hover {
 		background: var(--bg-subtle);
