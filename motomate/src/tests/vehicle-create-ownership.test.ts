@@ -85,6 +85,6 @@ describe('create functions reject a vehicle the user does not own', () => {
 	});
 
 	it('still accepts the owner', async () => {
-		await expect(attempts[3][1]('u_owner')).resolves.toBeUndefined();
+		await expect(attempts[3][1]('u_owner')).resolves.toBeTypeOf('string');
 	});
 });

@@ -50,7 +50,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		return apiError(parsed.error.issues[0]?.message ?? 'Invalid input', 'VALIDATION_ERROR', 400);
 	}
 
-	await insertOdometerLog(
+	const id = await insertOdometerLog(
 		params.id!,
 		locals.user!.id,
 		parsed.data.odometer,
@@ -59,5 +59,5 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	);
 
 	const trueOdo = await syncOdometer(params.id!, locals.user!.id);
-	return ok({ odometer: trueOdo }, 201);
+	return ok({ id, odometer: trueOdo }, 201);
 };

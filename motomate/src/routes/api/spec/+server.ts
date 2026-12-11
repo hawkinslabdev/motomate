@@ -503,6 +503,7 @@ const spec = {
 										data: {
 											type: 'object',
 											properties: {
+												id: { type: 'string' },
 												odometer: {
 													type: 'integer',
 													description: 'Current vehicle odometer after this reading.'

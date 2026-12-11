@@ -442,8 +442,8 @@ export function createServer(ctx: McpContext): McpServer {
 					recorded_at: a.recorded_at,
 					remark: a.remark
 				})) as { data: Json };
-				audit(ctx, 'motomate_log_odometer', a.vehicle_id, '');
-				return text({ duplicate: false, current_odometer: data.odometer });
+				audit(ctx, 'motomate_log_odometer', a.vehicle_id, data.id);
+				return text({ duplicate: false, id: data.id, current_odometer: data.odometer });
 			})
 	);
 

@@ -40,7 +40,7 @@ vi.mock('#lib/auth/oidc.js', async (original) => ({
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { eq } from 'drizzle-orm';
 import { db } from '#lib/db/index.js';
-import { users, vehicles, service_logs, api_keys } from '#lib/db/schema.js';
+import { users, vehicles, service_logs, api_keys, odometer_logs } from '#lib/db/schema.js';
 import { createApiKey } from '#lib/db/repositories/api-keys.js';
 import { handle } from '../../hooks.server.js';
 import * as mcpRoute from '../../routes/api/mcp/+server.js';
@@ -218,6 +218,20 @@ describe('MCP through the real hook', () => {
 		expect(rows[0].cost_cents).toBe(4550);
 		const v = await db.query.vehicles.findFirst({ where: eq(vehicles.id, 'v_1') });
 		expect(v!.current_odometer).toBe(1200);
+	});
+
+	it('returns the id of a new odometer reading', async () => {
+		const client = await connect(writeKey);
+		const result = (await client.callTool({
+			name: 'motomate_log_odometer',
+			arguments: { vehicle_id: 'v_1', odometer: 1300, recorded_at: '2026-06-02' }
+		})) as { structuredContent: { duplicate: boolean; id: string } };
+		await client.close();
+		const row = await db.query.odometer_logs.findFirst({
+			where: eq(odometer_logs.id, result.structuredContent.id)
+		});
+		expect(result.structuredContent.duplicate).toBe(false);
+		expect(row?.odometer).toBe(1300);
 	});
 
 	it('filters service logs by date and text', async () => {

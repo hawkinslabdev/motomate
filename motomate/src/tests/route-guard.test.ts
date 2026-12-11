@@ -18,6 +18,7 @@ vi.mock('#lib/auth/index.js', () => ({
 	}
 }));
 vi.mock('#lib/server/scheduler.js', () => ({ initScheduler: vi.fn() }));
+vi.mock('#lib/db/repositories/users.js', () => ({ getUserByOidcSub: vi.fn() }));
 vi.mock('#lib/db/repositories/api-keys.js', () => ({
 	findUserByApiKey: vi.fn(),
 	updateKeyLastUsed: vi.fn()
