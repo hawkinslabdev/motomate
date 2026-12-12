@@ -39,6 +39,12 @@ Email is required for email reminders, sign-in links and password reset. Use the
 |---|---|---|
 | `AUTH_ALLOW_REGISTRATION` | `false` | `true` allows anyone with the address to create an account. |
 
+<div class="tip custom-block">
+
+With registration open, a magic link request for an unknown email address creates an account for that address. Without [SMTP](#email), the link is written to the server log.
+
+</div>
+
 To create an account with registration closed, use the [account commands](troubleshooting#other-account-commands).
 
 ## Reminders
