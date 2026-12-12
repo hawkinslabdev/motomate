@@ -571,7 +571,9 @@ actions:
 	<div class="see-more-row">
 		<a href="/settings/notifications/all" class="see-more-link">
 			{data.totalNotifications > data.notifications.length
-				? $_('settings.notifications.seeMore', { values: { total: data.totalNotifications } })
+				? $_('settings.notifications.seeMore', {
+						values: { total: data.totalNotifications > 99 ? '99+' : data.totalNotifications }
+					})
 				: $_('settings.notifications.viewAll')}
 		</a>
 	</div>

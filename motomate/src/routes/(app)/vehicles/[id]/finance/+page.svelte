@@ -425,9 +425,6 @@
 				<div class="invest-amount invest-amount--neutral mono">
 					{@render moneyStat(data.total, true)}
 				</div>
-				<div class="invest-meta">
-					{$_('finance.investment.transactions', { values: { count: data.totalEntries } })}
-				</div>
 			</div>
 
 			{#if data.vehicle.archived_at && hasPurchasePrice}
@@ -1058,7 +1055,6 @@
 	.invest-amount--loss {
 		color: var(--status-overdue);
 	}
-	.invest-meta,
 	.invest-hint {
 		font-size: var(--text-xs);
 		color: var(--text-subtle);

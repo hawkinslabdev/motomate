@@ -476,7 +476,6 @@
 				</div>
 			</div>
 
-			<p class="dev-card-desc">{$_('settings.developer.mcp.note')}</p>
 			{#if data.mcpOidc}
 				<p class="dev-card-desc">
 					{$_('settings.developer.mcp.oidcNote', { values: { provider: data.mcpOidc } })}
