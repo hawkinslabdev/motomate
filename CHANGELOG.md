@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1
+
+- Added: Appearance page in Settings with theme, dark mode, accent colour, text size, density and animation options
+- Minor: softer default dark mode, with a Black option
+- Minor: smaller headings and spacing on phones
+- Minor: notification count shows 99+ above 99
+- Fix: remove unused descriptions in Settings, Developer and on the finance page
+
 ## 0.8.0
 
 - Added: MCP server for AI clients at `/api/mcp`, enabled per account in Settings, Developer (`MCP_ENABLED=false` disables it per instance)
