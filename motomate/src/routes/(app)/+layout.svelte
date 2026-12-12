@@ -19,6 +19,7 @@
 	import { drafts } from '#lib/stores/drafts.svelte.js';
 	import { dicebearUri } from '#lib/utils/dicebear.js';
 	import { resolveTheme, readStoredTheme, persistTheme } from '#lib/utils/theme.js';
+	import { applyAppearance, mergeAppearance, readStoredAppearance } from '#lib/utils/appearance.js';
 
 	import Sun from '#lib/components/icons/Sun.svelte';
 	import Moon from '#lib/components/icons/Moon.svelte';
@@ -317,6 +318,8 @@
 		document.documentElement.dataset.theme = resolveTheme(
 			untrack(() => currentTheme) as 'light' | 'dark' | 'system'
 		);
+		const appearance = untrack(() => data.user.settings.appearance);
+		if (appearance) applyAppearance(mergeAppearance(appearance, readStoredAppearance()));
 	}
 
 	let resolvedTheme = $state<'light' | 'dark'>('light');

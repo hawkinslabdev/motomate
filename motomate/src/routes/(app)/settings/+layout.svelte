@@ -12,6 +12,7 @@
 
 	const tabs = [
 		{ href: '/settings/profile', labelKey: 'settings.nav.preferences' },
+		{ href: '/settings/appearance', labelKey: 'settings.nav.appearance' },
 		{ href: '/settings/account', labelKey: 'settings.nav.account' },
 		{ href: '/settings/notifications', labelKey: 'settings.nav.notifications' },
 		{ href: '/settings/workflows', labelKey: 'settings.nav.workflows' },

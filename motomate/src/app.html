@@ -11,7 +11,7 @@
 			content="Self-hosted vehicle maintenance tracker for motorcycles and scooters."
 		/>
 		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17181b" />
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<meta name="apple-mobile-web-app-title" content="MotoMate" />
@@ -22,7 +22,17 @@
 				var theme = localStorage.getItem('theme');
 				var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 				var isDark = theme === 'dark' || (theme !== 'light' && prefersDark);
-				document.documentElement.style.background = isDark ? '#0a0a0a' : '#ffffff';
+				var appearance = {};
+				try {
+					appearance = JSON.parse(localStorage.getItem('appearance') || '{}') || {};
+				} catch (e) {}
+				for (var key in appearance) document.documentElement.dataset[key] = appearance[key];
+				var black = appearance.dark === 'black';
+				document.documentElement.style.background = isDark
+					? black
+						? '#0a0a0a'
+						: '#17181b'
+					: '#ffffff';
 				if (theme === 'dark' || theme === 'light') {
 					document.documentElement.dataset.theme = theme;
 				} else if (prefersDark) {

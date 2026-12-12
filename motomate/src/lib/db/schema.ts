@@ -1,5 +1,6 @@
 import { sqliteTable, text, integer, index, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { sql, relations } from 'drizzle-orm';
+import type { Appearance } from '../utils/appearance.js';
 import {
 	DEFAULT_ODOMETER_UNIT,
 	MEASUREMENT_UNITS,
@@ -110,6 +111,7 @@ export type PagePrefs = {
 
 export type UserSettings = {
 	theme: 'system' | 'light' | 'dark';
+	appearance?: Appearance;
 	currency: string; // 'EUR', 'GBP', etc.
 	odometer_unit: OdometerUnit;
 	locale: string;

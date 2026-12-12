@@ -7,6 +7,7 @@ import {
 } from '../db/schema.js';
 import { DEFAULT_ODOMETER_UNIT, DISTANCE_UNITS, MEASUREMENT_UNITS } from '../utils/measurement.js';
 import { NUMBER_FORMATS } from '../utils/format.js';
+import { APPEARANCE_OPTIONS } from '../utils/appearance.js';
 import { DUE_SOON_WINDOWS } from '../utils/tracker-status.js';
 
 const MeasurementUnitSchema = z.enum(MEASUREMENT_UNITS);
@@ -171,6 +172,15 @@ export const IntegrationsSchema = z
 
 export const UserSettingsSchema = z.object({
 	theme: z.enum(['system', 'light', 'dark']).default('system'),
+	appearance: z
+		.object({
+			dark: z.enum(APPEARANCE_OPTIONS.dark).optional(),
+			text: z.enum(APPEARANCE_OPTIONS.text).optional(),
+			accent: z.enum(APPEARANCE_OPTIONS.accent).optional(),
+			density: z.enum(APPEARANCE_OPTIONS.density).optional(),
+			motion: z.enum(APPEARANCE_OPTIONS.motion).optional()
+		})
+		.optional(),
 	currency: z.string().length(3).default('EUR'),
 	odometer_unit: DistanceUnitSchema.default(DEFAULT_ODOMETER_UNIT),
 	locale: z.string().default('en'),

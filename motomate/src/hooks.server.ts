@@ -5,6 +5,12 @@ import { installConsoleFormat } from '../console-format.js';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { adapter, lucia } from '#lib/auth/index.js';
 import { SESSION_SCOPE_COOKIE, slidingSessionExpiry } from '#lib/utils/session.js';
+import {
+	appearanceAttrs,
+	mergeAppearance,
+	parseAppearance,
+	type Appearance
+} from '#lib/utils/appearance.js';
 import { AUTH_SECRET } from '$app/env/private';
 import { PUBLIC_APP_URL, PUBLIC_DEMO_ENABLED } from '$app/env/public';
 import { initScheduler } from '#lib/server/scheduler.js';
@@ -206,6 +212,13 @@ function denyAnonymous(event: Parameters<Handle>[0]['event']): Response | null {
 	return new Response('Unauthorized', { status: 401 });
 }
 
+function withThemeAttrs(html: string, theme: string | undefined, appearance: Appearance): string {
+	const attrs =
+		(theme === 'light' || theme === 'dark' ? `data-theme="${theme}" ` : '') +
+		appearanceAttrs(appearance);
+	return attrs ? html.replace('<html ', `<html ${attrs}`) : html;
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
 	if (!_secretChecked) await checkSecret();
 
@@ -269,11 +282,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 			const response = await resolve(event, {
 				transformPageChunk({ html }) {
-					const theme = (event.locals.user as any)?.settings?.theme;
-					if (theme === 'light' || theme === 'dark') {
-						return html.replace('<html ', `<html data-theme="${theme}" `);
-					}
-					return html;
+					const settings = (event.locals.user as any)?.settings;
+					return withThemeAttrs(html, settings?.theme, mergeAppearance(settings?.appearance));
 				}
 			});
 
@@ -334,11 +344,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 		if (denied) return denied;
 		return resolve(event, {
 			transformPageChunk({ html }) {
-				const theme = event.cookies.get('theme');
-				if (theme === 'light' || theme === 'dark') {
-					return html.replace('<html ', `<html data-theme="${theme}" `);
-				}
-				return html;
+				return withThemeAttrs(
+					html,
+					event.cookies.get('theme'),
+					parseAppearance(event.cookies.get('appearance'))
+				);
 			}
 		});
 	}
@@ -387,11 +397,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	const response = await resolve(event, {
 		transformPageChunk({ html }) {
-			const theme = (event.locals.user as any)?.settings?.theme ?? event.cookies.get('theme');
-			if (theme === 'light' || theme === 'dark') {
-				return html.replace('<html ', `<html data-theme="${theme}" `);
-			}
-			return html;
+			const settings = (event.locals.user as any)?.settings;
+			return withThemeAttrs(
+				html,
+				settings?.theme ?? event.cookies.get('theme'),
+				mergeAppearance(
+					settings?.appearance ?? parseAppearance(event.cookies.get('appearance')),
+					parseAppearance(event.cookies.get('appearance'))
+				)
+			);
 		}
 	});
 

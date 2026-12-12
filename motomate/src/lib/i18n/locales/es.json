@@ -876,6 +876,39 @@
 	},
 	"settings": {
 		"title": "Configuracion",
+		"appearance": {
+			"title": "Apariencia",
+			"subtitle": "Define los colores, el tamaño del texto, la densidad y las animaciones.",
+			"groupColour": "Color",
+			"groupDisplay": "Visualización",
+			"dark": {
+				"title": "Modo oscuro",
+				"dim": "Atenuado",
+				"black": "Negro"
+			},
+			"accent": {
+				"title": "Color de acento",
+				"blue": "Azul",
+				"teal": "Verde azulado",
+				"violet": "Violeta",
+				"graphite": "Grafito"
+			},
+			"text": {
+				"title": "Tamaño del texto",
+				"normal": "Normal",
+				"large": "Grande"
+			},
+			"density": {
+				"title": "Densidad",
+				"comfortable": "Cómoda",
+				"compact": "Compacta"
+			},
+			"motion": {
+				"title": "Animaciones",
+				"system": "Seguir el sistema",
+				"reduce": "Reducir"
+			}
+		},
 		"profile": {
 			"title": "Preferencias",
 			"display": "Pantalla",
@@ -1124,6 +1157,7 @@
 		"sectionsNav": "Secciones de ajustes",
 		"nav": {
 			"preferences": "Preferencias",
+			"appearance": "Apariencia",
 			"account": "Cuenta",
 			"notifications": "Notificaciones",
 			"workflows": "Flujos de trabajo",

@@ -879,6 +879,7 @@
 		"sectionsNav": "Settings sections",
 		"nav": {
 			"preferences": "Preferences",
+			"appearance": "Appearance",
 			"account": "Account",
 			"notifications": "Notifications",
 			"workflows": "Workflows",
@@ -888,6 +889,39 @@
 			"reportIssue": "Report an Issue",
 			"tapAgain": "Tap again to open",
 			"integrations": "Integrations"
+		},
+		"appearance": {
+			"title": "Appearance",
+			"subtitle": "Sets colours, text size, density and animations.",
+			"groupColour": "Colour",
+			"groupDisplay": "Display",
+			"dark": {
+				"title": "Dark mode",
+				"dim": "Dim",
+				"black": "Black"
+			},
+			"accent": {
+				"title": "Accent colour",
+				"blue": "Blue",
+				"teal": "Teal",
+				"violet": "Violet",
+				"graphite": "Graphite"
+			},
+			"text": {
+				"title": "Text size",
+				"normal": "Normal",
+				"large": "Large"
+			},
+			"density": {
+				"title": "Density",
+				"comfortable": "Comfortable",
+				"compact": "Compact"
+			},
+			"motion": {
+				"title": "Animations",
+				"system": "Follow system",
+				"reduce": "Reduce"
+			}
 		},
 		"profile": {
 			"title": "Preferences",

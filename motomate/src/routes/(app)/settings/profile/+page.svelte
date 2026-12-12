@@ -16,9 +16,7 @@
 		type DistanceUnit
 	} from '#lib/utils/measurement.js';
 	import { untrack } from 'svelte';
-	import { browser } from '$app/env';
 	import { dicebearUri, parseAvatarSeed, randomAvatarSeed } from '#lib/utils/dicebear.js';
-	import { resolveTheme, readStoredTheme } from '#lib/utils/theme.js';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 
 	let {
@@ -142,28 +140,6 @@
 				: DEFAULT_ODOMETER_UNIT
 		)
 	);
-
-	const themeOptions = [
-		{ id: 'light' as const, labelKey: 'layout.theme.light' },
-		{ id: 'dark' as const, labelKey: 'layout.theme.dark' },
-		{ id: 'system' as const, labelKey: 'layout.theme.system' }
-	];
-	let selectedTheme = $state<'light' | 'dark' | 'system'>(
-		untrack(() => {
-			const db = (data.user.settings.theme ?? 'system') as 'light' | 'dark' | 'system';
-			if (db !== 'system') return db;
-			return browser ? readStoredTheme() : 'system';
-		})
-	);
-
-	async function setTheme(t: 'light' | 'dark' | 'system') {
-		selectedTheme = t;
-		localStorage.setItem('theme', t);
-		document.documentElement.dataset.theme = resolveTheme(t);
-		const fd = new FormData();
-		fd.set('theme', t);
-		await fetch('?/savePrefs', { method: 'POST', body: fd });
-	}
 </script>
 
 <svelte:head><title>{$_('settings.profile.title')} · Settings</title></svelte:head>
@@ -302,22 +278,6 @@
 				{/each}
 			</div>
 		</label>
-
-		<div class="field">
-			<span class="field-label">{$_('layout.theme.title')}</span>
-			<div class="toggle-row">
-				{#each themeOptions as opt}
-					<button
-						type="button"
-						class="toggle-opt"
-						class:toggle-opt--active={selectedTheme === opt.id}
-						onclick={() => setTheme(opt.id)}
-					>
-						{$_(opt.labelKey)}
-					</button>
-				{/each}
-			</div>
-		</div>
 
 		<button type="submit" class="btn-primary" disabled={saving}>
 			{saving ? $_('settings.profile.saving') : $_('settings.profile.submit')}

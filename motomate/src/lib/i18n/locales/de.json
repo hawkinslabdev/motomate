@@ -876,6 +876,39 @@
 	},
 	"settings": {
 		"title": "Einstellungen",
+		"appearance": {
+			"title": "Darstellung",
+			"subtitle": "Legt Farben, Textgröße, Dichte und Animationen fest.",
+			"groupColour": "Farbe",
+			"groupDisplay": "Anzeige",
+			"dark": {
+				"title": "Dunkelmodus",
+				"dim": "Gedimmt",
+				"black": "Schwarz"
+			},
+			"accent": {
+				"title": "Akzentfarbe",
+				"blue": "Blau",
+				"teal": "Petrol",
+				"violet": "Violett",
+				"graphite": "Graphit"
+			},
+			"text": {
+				"title": "Textgröße",
+				"normal": "Normal",
+				"large": "Groß"
+			},
+			"density": {
+				"title": "Dichte",
+				"comfortable": "Großzügig",
+				"compact": "Kompakt"
+			},
+			"motion": {
+				"title": "Animationen",
+				"system": "System folgen",
+				"reduce": "Reduzieren"
+			}
+		},
 		"profile": {
 			"title": "Einstellungen",
 			"display": "Anzeige",
@@ -1124,6 +1157,7 @@
 		"sectionsNav": "Einstellungsbereiche",
 		"nav": {
 			"preferences": "Einstellungen",
+			"appearance": "Darstellung",
 			"account": "Konto",
 			"notifications": "Benachrichtigungen",
 			"workflows": "Workflows",

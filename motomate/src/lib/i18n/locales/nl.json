@@ -876,6 +876,39 @@
 	},
 	"settings": {
 		"title": "Instellingen",
+		"appearance": {
+			"title": "Uiterlijk",
+			"subtitle": "Stelt kleuren, tekstgrootte, dichtheid en animaties in.",
+			"groupColour": "Kleur",
+			"groupDisplay": "Weergave",
+			"dark": {
+				"title": "Donkere modus",
+				"dim": "Gedimd",
+				"black": "Zwart"
+			},
+			"accent": {
+				"title": "Accentkleur",
+				"blue": "Blauw",
+				"teal": "Petrol",
+				"violet": "Violet",
+				"graphite": "Grafiet"
+			},
+			"text": {
+				"title": "Tekstgrootte",
+				"normal": "Normaal",
+				"large": "Groot"
+			},
+			"density": {
+				"title": "Dichtheid",
+				"comfortable": "Ruim",
+				"compact": "Compact"
+			},
+			"motion": {
+				"title": "Animaties",
+				"system": "Systeem volgen",
+				"reduce": "Beperken"
+			}
+		},
 		"profile": {
 			"title": "Voorkeuren",
 			"display": "Weergave",
@@ -1124,6 +1157,7 @@
 		"sectionsNav": "Instellingensecties",
 		"nav": {
 			"preferences": "Voorkeuren",
+			"appearance": "Uiterlijk",
 			"account": "Account",
 			"notifications": "Notificaties",
 			"workflows": "Regels",

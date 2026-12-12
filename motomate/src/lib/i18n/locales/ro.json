@@ -879,6 +879,7 @@
 		"sectionsNav": "Secțiuni setări",
 		"nav": {
 			"preferences": "Preferințe",
+			"appearance": "Aspect",
 			"account": "Cont",
 			"notifications": "Notificări",
 			"workflows": "Reguli notificări",
@@ -888,6 +889,39 @@
 			"reportIssue": "Raportează o problemă",
 			"tapAgain": "Apasă din nou pentru a deschide",
 			"integrations": "Integrari"
+		},
+		"appearance": {
+			"title": "Aspect",
+			"subtitle": "Setează culorile, mărimea textului, densitatea și animațiile.",
+			"groupColour": "Culoare",
+			"groupDisplay": "Afișare",
+			"dark": {
+				"title": "Mod întunecat",
+				"dim": "Estompat",
+				"black": "Negru"
+			},
+			"accent": {
+				"title": "Culoare de accent",
+				"blue": "Albastru",
+				"teal": "Petrol",
+				"violet": "Violet",
+				"graphite": "Grafit"
+			},
+			"text": {
+				"title": "Mărime text",
+				"normal": "Normală",
+				"large": "Mare"
+			},
+			"density": {
+				"title": "Densitate",
+				"comfortable": "Spațioasă",
+				"compact": "Compactă"
+			},
+			"motion": {
+				"title": "Animații",
+				"system": "Urmează sistemul",
+				"reduce": "Reduse"
+			}
 		},
 		"profile": {
 			"title": "Preferințe",

@@ -7,6 +7,7 @@
 	import 'altcha/i18n';
 	import type {} from 'altcha/types/svelte';
 	import { resolveTheme, readStoredTheme, persistTheme } from '#lib/utils/theme.js';
+	import { prefersReducedMotion } from '#lib/utils/appearance.js';
 	import Sun from '#lib/components/icons/Sun.svelte';
 	import Moon from '#lib/components/icons/Moon.svelte';
 
@@ -16,7 +17,7 @@
 	let riding = $state(false);
 	onMount(() => {
 		hour = new Date().getHours();
-		riding = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		riding = !prefersReducedMotion();
 	});
 
 	const greeting = $derived(

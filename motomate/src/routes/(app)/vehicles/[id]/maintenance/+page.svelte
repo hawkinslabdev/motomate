@@ -16,6 +16,7 @@
 	import { _, waitLocale } from '#lib/i18n/index.js';
 	import { sheet } from '#lib/stores/sheet.svelte.js';
 	import { createPrefsSync } from '#lib/utils/prefs-sync.js';
+	import { prefersReducedMotion } from '#lib/utils/appearance.js';
 	import { compareTrackerStatus } from '#lib/utils/tracker-status.js';
 	import ServiceLogEditForm from '#lib/components/vehicle/ServiceLogEditForm.svelte';
 	import {
@@ -738,7 +739,7 @@
 							historyTracker = null;
 							if (loggingTracker === id) {
 								setTimeout(() => {
-									const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+									const smooth = !prefersReducedMotion();
 									document
 										.querySelector(`[data-log-form="${id}"]`)
 										?.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' });

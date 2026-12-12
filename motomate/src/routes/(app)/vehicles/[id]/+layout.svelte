@@ -4,6 +4,7 @@
 	import { refreshAll } from '$app/navigation';
 	import { tick } from 'svelte';
 	import { formatNumber } from '#lib/utils/format.js';
+	import { prefersReducedMotion } from '#lib/utils/appearance.js';
 	import { defaultVehicleEmoji } from '#lib/utils/vehicle-avatar.js';
 	import { HIDEABLE_VEHICLE_TABS } from '#lib/db/schema.js';
 	import { _, waitLocale } from '#lib/i18n/index.js';
@@ -76,7 +77,7 @@
 			return;
 		}
 		// Skip animation if user prefers reduced motion
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		if (prefersReducedMotion()) {
 			displayOdo = target;
 			return;
 		}
