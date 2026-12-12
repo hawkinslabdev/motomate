@@ -61,6 +61,8 @@ Looking for a complete list of environment variables? See the [docker-compose.ym
 
 MotoMate exposes a complete OpenAPI interface for custom API integrations. It supports configurable notification handlers for alerts, OIDC authentication, and it connects directly with [S3-compatible](https://github.com/topics/s3) object storage and [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) for automated document backups.
 
+Want to manage your vehicle with AI? Enable the built-in [MCP server](https://hawkinslabdev.github.io/motomate/guide/ai/) in Settings to let Mistral, Claude, ChatGPT, or other AI clients read your vehicle data and log entries for you.
+
 ## Donate
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy_me_a_coffee-fdd734?\&logo=buy-me-a-coffee\&logoColor=black\&style=for-the-badge)](https://coff.ee/hawkinslabdev)
