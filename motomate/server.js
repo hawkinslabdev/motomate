@@ -35,7 +35,7 @@ const { handler } = await import('./build/handler.js');
 
 const app = express();
 
-// 'unsafe-inline' is needed by SvelteKit's bootstrap; upgrade-insecure-requests stays off or plain-HTTP LAN installs breaks
+// page responses replace this csp with the nonce csp from vite.config.ts; upgrade-insecure-requests stays off or plain-HTTP LAN installs breaks
 app.use(
 	helmet({
 		referrerPolicy: { policy: 'strict-origin-when-cross-origin' },

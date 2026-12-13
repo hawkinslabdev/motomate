@@ -1,6 +1,7 @@
 import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { csp } from './csp.config.js';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { execSync } from 'child_process';
@@ -25,7 +26,8 @@ export default defineConfig({
 			preprocess: vitePreprocess(),
 			adapter: adapter(),
 			// CSRF is enforced in hooks.server.ts to cover all methods/content types and match by hostname (avoiding proxy 403s).
-			csrf: { trustedOrigins: ['*'] }
+			csrf: { trustedOrigins: ['*'] },
+			csp
 		})
 	],
 	define: { __APP_VERSION__: JSON.stringify(resolveVersion()) }
