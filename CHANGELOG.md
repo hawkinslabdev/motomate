@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.2
+
+- Security: notes hide links and images that use `//` to point to another site
+- Fix: downloaded files keep backslashes and quotes in their names
+
 ## 0.8.1
 
 - Added: Appearance page in Settings with theme, dark mode, accent colour, text size, density and animation options
