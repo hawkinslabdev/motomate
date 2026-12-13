@@ -161,7 +161,7 @@ export const GET: RequestHandler = async ({ url, locals, request }) => {
 	const disposition = inline ? 'inline' : 'attachment';
 	if (filename) {
 		headers['Content-Disposition'] =
-			`${disposition}; filename="${filename.replace(/"/g, '\\"')}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
+			`${disposition}; filename="${filename.replace(/[\\"]/g, '\\$&')}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
 	} else if (!inline) {
 		headers['Content-Disposition'] = 'attachment';
 	}

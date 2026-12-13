@@ -65,6 +65,18 @@ describe('inline preview', () => {
 		expect(res.headers.get('Content-Disposition')).toMatch(/^attachment/);
 	});
 
+	it('escapes backslashes and quotes in the quoted filename', async () => {
+		vi.mocked(getDocumentByStorageKey).mockResolvedValueOnce({
+			user_id: USER,
+			name: 'a\\"; x.pdf',
+			title: null
+		} as never);
+		const res = await serve(`files/${USER}/v1/doc.pdf`);
+		expect(res.headers.get('Content-Disposition')).toMatch(
+			/^inline; filename="a\\\\\\"; x\.pdf"; filename\*=/
+		);
+	});
+
 	it('forces a download when asked', async () => {
 		const res = await serve(`files/${USER}/v1/doc.pdf`, '&download=1');
 		expect(res.headers.get('Content-Disposition')).toMatch(/^attachment;/);
