@@ -25,6 +25,16 @@ describe('renderMarkdown', () => {
 		expect(out).not.toContain('data:text/html');
 	});
 
+	it.each(['//evil.example/x', '/\\evil.example/x'])('drops protocol-relative link %s', (href) => {
+		const out = renderMarkdown(`[x](${href}) ![y](${href})`);
+		expect(out).not.toContain('href=');
+		expect(out).not.toContain('src=');
+	});
+
+	it('keeps root-relative links', () => {
+		expect(renderMarkdown('[x](/vehicles/1)')).toContain('href="/vehicles/1"');
+	});
+
 	it('keeps http links and opens them safely', () => {
 		const out = renderMarkdown('[docs](https://example.com)');
 		expect(out).toContain('href="https://example.com"');

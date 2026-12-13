@@ -1,6 +1,6 @@
 import { Marked, type Tokens } from 'marked';
 
-const SAFE_HREF = /^(?:https?:\/\/|mailto:|tel:|\/|#)/i;
+const SAFE_HREF = /^(?:https?:\/\/|mailto:|tel:|\/(?![/\\])|#)/i;
 
 export function escapeHtml(value: string): string {
 	return value
