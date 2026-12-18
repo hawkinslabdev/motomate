@@ -12,6 +12,7 @@ import type {
 } from '#lib/db/schema.js';
 
 import { locales, supportedLocales } from '#lib/i18n/locales.js';
+import { selectReportEntries } from '#lib/server/maintenance-csv.js';
 import { formatCurrency, formatNumber } from '#lib/utils/format.js';
 
 type PDFDoc = InstanceType<typeof PDFDocumentClass>;
@@ -783,29 +784,7 @@ export async function buildMaintenanceReport(opts: MaintenanceReportOptions): Pr
 	const { vehicle, trackerNames, docs, docBuffers, locale } = opts;
 	const t = loadTranslations(locale);
 
-	const excludedSet = new Set(opts.excludedTrackerIds ?? []);
-
-	// Apply date range + tracker exclusion to service logs
-	const serviceLogs = opts.serviceLogs.filter((log) => {
-		if (opts.dateFrom && log.performed_at < opts.dateFrom) return false;
-		if (opts.dateTo && log.performed_at > opts.dateTo) return false;
-		if (excludedSet.size === 0) return true;
-		const ids: string[] = [];
-		if (log.tracker_id) ids.push(log.tracker_id);
-		for (const id of (log.serviced_tracker_ids as string[]) ?? []) {
-			if (!ids.includes(id)) ids.push(id);
-		}
-		return ids.length === 0 || !ids.every((id) => excludedSet.has(id));
-	});
-
-	// Apply date range to finance transactions
-	const financeTransactions = opts.includeFinanceSummary
-		? (opts.financeTransactions ?? []).filter((txn) => {
-				if (opts.dateFrom && txn.performed_at < opts.dateFrom) return false;
-				if (opts.dateTo && txn.performed_at > opts.dateTo) return false;
-				return true;
-			})
-		: [];
+	const { serviceLogs, financeTransactions } = selectReportEntries(opts);
 
 	// Build attachment index from referenced docs in service logs
 	const docMap = new Map(docs.map((d) => [d.id, d]));

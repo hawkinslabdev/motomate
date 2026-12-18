@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { untrack } from 'svelte';
+	import { page } from '$app/state';
+	import { afterNavigate, goto } from '$app/navigation';
 	import type { PageData } from './$types';
 	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
-	import Modal from '#lib/components/ui/Modal.svelte';
+	import MaintenanceReportModal from '#lib/components/vehicle/MaintenanceReportModal.svelte';
 	import { toasts } from '#lib/stores/toasts.svelte.js';
 	import { _, waitLocale } from '#lib/i18n/index.js';
 	import { guardUnsaved } from '#lib/utils/unsaved.js';
@@ -30,6 +32,24 @@
 		waitLocale();
 	});
 
+	let purchaseInput = $state<HTMLInputElement | null>(null);
+	let purchaseTarget = $state(
+		untrack(() => page.url.searchParams.get('focus') === 'purchase_price')
+	);
+
+	// Runs after SvelteKit has reset scroll for the incoming navigation.
+	let purchaseJumped = false;
+	afterNavigate(() => {
+		if (purchaseJumped || !purchaseTarget || !purchaseInput) return;
+		purchaseJumped = true;
+		const url = new URL(page.url.href);
+		url.searchParams.delete('focus');
+		goto(url, { state: page.state, shallow: true, replace: true });
+		purchaseInput.scrollIntoView({ block: 'center' });
+		purchaseInput.focus({ preventScroll: true });
+		setTimeout(() => (purchaseTarget = false), 2400);
+	});
+
 	let showDeleteDialog = $state(false);
 	let showArchiveDialog = $state(false);
 	let showUnitConversionDialog = $state(false);
@@ -39,36 +59,6 @@
 	let unitConversionForm = $state<HTMLFormElement | null>(null);
 
 	let showReportModal = $state(false);
-	let excludedTrackerIds = $state(
-		untrack(() => new Set<string>(data.reportExcludedTrackerIds ?? []))
-	);
-	let includeFinance = $state(true);
-	let includeAttachments = $state(untrack(() => data.includeAttachments ?? true));
-	let includeNotes = $state(untrack(() => data.includeNotes ?? false));
-	let reportDownloading = $state(false);
-
-	async function handleReportDownload() {
-		reportDownloading = true;
-		const excluded = [...excludedTrackerIds];
-		await fetch('/api/prefs', {
-			method: 'PATCH',
-			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({
-				page_prefs: {
-					maintenance_report_pdf: { [data.vehicle.id]: excluded },
-					maintenance_report_opts: { [data.vehicle.id]: { includeAttachments, includeNotes } }
-				}
-			})
-		});
-		const params = new URLSearchParams();
-		if (!includeFinance) params.set('noFinance', '1');
-		if (!includeAttachments) params.set('noAttachments', '1');
-		if (includeNotes) params.set('includeNotes', '1');
-		const qs = params.toString();
-		window.location.href = `/api/vehicles/${data.vehicle.id}/report${qs ? '?' + qs : ''}`;
-		reportDownloading = false;
-		showReportModal = false;
-	}
 
 	// Vehicle details state
 	let name = $state(untrack(() => data.vehicle.name));
@@ -324,9 +314,10 @@
 				<div class="form-grid">
 					<label class="field">
 						<span class="field-label">{$_('vehicle.edit.purchasePrice')}</span>
-						<div class="field-input-group">
+						<div class="field-input-group" class:field-input-group--target={purchaseTarget}>
 							<span class="input-prefix">{currency}</span>
 							<input
+								bind:this={purchaseInput}
 								name="purchase_price"
 								type="number"
 								bind:value={purchasePrice}
@@ -574,60 +565,17 @@
 	onclose={() => (showUnarchiveDialog = false)}
 />
 
-<Modal
-	open={showReportModal}
-	title={$_('vehicle.edit.settings.report.modal.title')}
-	onclose={() => (showReportModal = false)}
->
-	<p class="report-modal-desc">{$_('vehicle.edit.settings.report.modal.desc')}</p>
-	<ul class="tracker-checklist">
-		{#each data.reportTrackers as tracker}
-			<li>
-				<label class="tracker-check-label">
-					<input
-						type="checkbox"
-						checked={!excludedTrackerIds.has(tracker.id)}
-						onchange={(e) => {
-							const next = new Set(excludedTrackerIds);
-							if (e.currentTarget.checked) next.delete(tracker.id);
-							else next.add(tracker.id);
-							excludedTrackerIds = next;
-						}}
-					/>
-					{tracker.name}
-				</label>
-			</li>
-		{/each}
-	</ul>
-	<div class="report-section-divider"></div>
-	<label class="tracker-check-label">
-		<input type="checkbox" bind:checked={includeFinance} />
-		{$_('vehicle.edit.settings.report.modal.includeFinance')}
-	</label>
-	<label class="tracker-check-label" class:tracker-check-label--disabled={!data.hasNotes}>
-		<input type="checkbox" bind:checked={includeNotes} disabled={!data.hasNotes} />
-		{$_('vehicle.edit.settings.report.modal.includeNotes')}
-	</label>
-	<label class="tracker-check-label">
-		<input type="checkbox" bind:checked={includeAttachments} />
-		{$_('vehicle.edit.settings.report.modal.includeAttachments')}
-	</label>
-	{#snippet footer()}
-		<button type="button" class="btn-ghost" onclick={() => (showReportModal = false)}>
-			{$_('vehicle.edit.settings.report.modal.cancel')}
-		</button>
-		<button
-			type="button"
-			class="btn-primary"
-			disabled={reportDownloading}
-			onclick={handleReportDownload}
-		>
-			{reportDownloading
-				? $_('vehicle.edit.settings.report.modal.downloading')
-				: $_('vehicle.edit.settings.report.modal.download')}
-		</button>
-	{/snippet}
-</Modal>
+<MaintenanceReportModal
+	bind:open={showReportModal}
+	vehicleId={data.vehicle.id}
+	options={{
+		trackers: data.reportTrackers,
+		excludedTrackerIds: data.reportExcludedTrackerIds,
+		includeAttachments: data.includeAttachments,
+		includeNotes: data.includeNotes,
+		hasNotes: data.hasNotes
+	}}
+/>
 
 <style>
 	.edit-page {
@@ -765,7 +713,7 @@
 		align-items: center;
 		justify-content: center;
 		min-width: 48px;
-		min-height: 38px;
+		min-height: var(--control-h-sm);
 		padding: 0 var(--space-3);
 		border-radius: 7px;
 		font-family: var(--font-mono);
@@ -823,6 +771,26 @@
 	.field-input-group {
 		display: flex;
 		align-items: stretch;
+		border-radius: var(--control-radius);
+	}
+	.field-input-group--target {
+		animation: field-target 2.4s cubic-bezier(0.25, 1, 0.5, 1);
+	}
+	@keyframes field-target {
+		from {
+			background: var(--accent-subtle);
+			outline: 2px solid var(--accent);
+			outline-offset: 3px;
+		}
+		to {
+			outline: 2px solid transparent;
+			outline-offset: 3px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.field-input-group--target {
+			animation: none;
+		}
 	}
 	.input-prefix {
 		display: flex;
@@ -832,19 +800,19 @@
 		background: var(--bg-muted);
 		border: 1px solid var(--border-input);
 		border-right: none;
-		border-radius: 10px 0 0 10px;
+		border-radius: var(--control-radius) 0 0 10px;
 		font-size: var(--text-md);
 		font-weight: 500;
 		color: var(--text-muted);
 		font-family: var(--font-mono);
 		min-width: 48px;
-		height: 48px;
+		height: var(--field-h);
 		box-sizing: border-box;
 	}
 	.input-prefix + .input {
 		border-radius: 0 10px 10px 0;
 		flex: 1;
-		height: 48px;
+		height: var(--field-h);
 	}
 	.input-suffix {
 		display: flex;
@@ -860,15 +828,15 @@
 		color: var(--text-muted);
 		font-family: var(--font-mono);
 		min-width: 44px;
-		height: 48px;
+		height: var(--field-h);
 		box-sizing: border-box;
 		cursor: help;
 		user-select: none;
 	}
 	.input:has(+ .input-suffix) {
-		border-radius: 10px 0 0 10px;
+		border-radius: var(--control-radius) 0 0 10px;
 		flex: 1;
-		height: 48px;
+		height: var(--field-h);
 	}
 	.field-input-group:hover .input-suffix {
 		border-color: var(--border-strong);
@@ -882,12 +850,12 @@
 	.input {
 		padding: 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg);
 		color: var(--text);
 		font-size: var(--text-md);
 		font-family: var(--font-sans);
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 	.input:hover {
 		border-color: var(--border-strong);
@@ -902,7 +870,7 @@
 	}
 	.input,
 	.btn-primary {
-		height: 48px;
+		height: var(--field-h);
 		box-sizing: border-box;
 	}
 	.field-err {
@@ -939,12 +907,12 @@
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
 		white-space: nowrap;
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 
 	.btn-ghost {
@@ -952,12 +920,12 @@
 		background: none;
 		border: 1px solid var(--border);
 		color: var(--text-muted);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
 		white-space: nowrap;
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 	.btn-ghost:hover {
 		background: var(--bg-muted);
@@ -971,12 +939,12 @@
 		background: none;
 		border: 1px solid var(--status-overdue);
 		color: var(--status-overdue);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
 		white-space: nowrap;
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 	.btn-danger:hover {
 		background: color-mix(in srgb, var(--status-overdue) 8%, transparent);
@@ -1000,47 +968,5 @@
 			width: 100%;
 			justify-content: space-between;
 		}
-	}
-
-	.report-modal-desc {
-		font-size: var(--text-sm);
-		color: var(--text-muted);
-		margin: 0 0 var(--space-4);
-	}
-
-	.tracker-checklist {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2);
-	}
-
-	.tracker-check-label {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
-		font-size: var(--text-base);
-		color: var(--text);
-		cursor: pointer;
-	}
-
-	.tracker-check-label input[type='checkbox'] {
-		width: 16px;
-		height: 16px;
-		accent-color: var(--accent);
-		cursor: pointer;
-		flex-shrink: 0;
-	}
-
-	.tracker-check-label--disabled {
-		color: var(--text-subtle);
-		cursor: default;
-	}
-
-	.report-section-divider {
-		border-top: 1px solid var(--border);
-		margin: var(--space-3) 0;
 	}
 </style>

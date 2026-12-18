@@ -9,6 +9,7 @@ import { getFinanceTransactionsByVehicle } from '#lib/db/repositories/finance-tr
 import { getNotesByVehicle } from '#lib/db/repositories/notes.js';
 import { getStorage } from '#lib/storage/index.js';
 import { buildMaintenanceReport } from '#lib/pdf/maintenance-report.js';
+import { buildMaintenanceCsv } from '#lib/server/maintenance-csv.js';
 
 export const GET: RequestHandler = async ({ locals, params, url, request }) => {
 	if (!locals.user) error(401, 'Unauthorized');
@@ -16,8 +17,9 @@ export const GET: RequestHandler = async ({ locals, params, url, request }) => {
 	const vehicle = await getVehicleById(params.id, locals.user.id);
 	if (!vehicle) error(404, 'Not found');
 
-	const dateFrom = url.searchParams.get('from') ?? undefined;
-	const dateTo = url.searchParams.get('to') ?? undefined;
+	const isoDate = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined);
+	const dateFrom = isoDate(url.searchParams.get('from'));
+	const dateTo = isoDate(url.searchParams.get('to'));
 	const noFinance = url.searchParams.has('noFinance');
 	const noAttachments = url.searchParams.has('noAttachments');
 	const withNotes = url.searchParams.has('includeNotes');
@@ -31,6 +33,34 @@ export const GET: RequestHandler = async ({ locals, params, url, request }) => {
 
 	const trackerNames = new Map(trackers.map((t) => [t.id, t.template.name]));
 	const reportLogs = serviceLogs.filter((l) => !l.is_reminder);
+
+	const excludedTrackerIds =
+		(locals.user.settings?.page_prefs?.maintenance_report_pdf?.[params.id] as
+			string[] | undefined) ?? [];
+	const safeName = vehicle.name.replace(/[^a-zA-Z0-9-]/g, '_');
+	const dateStr = new Date().toISOString().slice(0, 10);
+
+	if (url.searchParams.get('format') === 'csv') {
+		const csv = await buildMaintenanceCsv({
+			serviceLogs: reportLogs,
+			financeTransactions,
+			notes,
+			trackerNames,
+			excludedTrackerIds,
+			dateFrom,
+			dateTo,
+			includeFinanceSummary: !noFinance,
+			odometerUnit: vehicle.odometer_unit,
+			locale: locals.user.settings?.locale ?? 'en'
+		});
+		return new Response(csv, {
+			headers: {
+				'Content-Type': 'text/csv; charset=utf-8',
+				'Content-Disposition': `attachment; filename="maintenance-report-${safeName}-${dateStr}.csv"`,
+				'Cache-Control': 'no-store'
+			}
+		});
+	}
 
 	const docs: Awaited<ReturnType<typeof getDocumentsByIds>> = [];
 	const docBuffers = new Map<string, Buffer>();
@@ -58,9 +88,6 @@ export const GET: RequestHandler = async ({ locals, params, url, request }) => {
 		locals.user.settings?.number_format ??
 			browserNumberFormat(request.headers.get('accept-language'))
 	);
-	const excludedTrackerIds =
-		(locals.user.settings?.page_prefs?.maintenance_report_pdf?.[params.id] as
-			string[] | undefined) ?? [];
 
 	const pdf = await buildMaintenanceReport({
 		vehicle,
@@ -77,9 +104,6 @@ export const GET: RequestHandler = async ({ locals, params, url, request }) => {
 		includeAttachments: !noAttachments,
 		notes
 	});
-
-	const safeName = vehicle.name.replace(/[^a-zA-Z0-9-]/g, '_');
-	const dateStr = new Date().toISOString().slice(0, 10);
 
 	return new Response(pdf.buffer as ArrayBuffer, {
 		headers: {
