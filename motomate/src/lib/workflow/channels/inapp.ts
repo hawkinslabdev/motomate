@@ -1,14 +1,34 @@
 import { db } from '#lib/db/index.js';
 import { notifications } from '#lib/db/schema.js';
-import { eq, count, and, isNull, isNotNull } from 'drizzle-orm';
+import { eq, count, and, isNull, isNotNull, sql } from 'drizzle-orm';
 import { generateId } from '#lib/utils/id.js';
 
+// Repeats within one episode replace its row and mark it unread again.
 export async function dispatchInApp(
 	userId: string,
 	vehicleId: string | null,
 	title: string,
-	body: string
+	body: string,
+	url?: string,
+	episode?: string
 ): Promise<void> {
+	const data = { ...(url ? { url } : {}), ...(episode ? { episode } : {}) };
+	if (episode) {
+		const existing = await db.query.notifications.findFirst({
+			where: and(
+				eq(notifications.user_id, userId),
+				eq(notifications.type, 'workflow'),
+				sql`json_extract(${notifications.data}, '$.episode') = ${episode}`
+			)
+		});
+		if (existing) {
+			await db
+				.update(notifications)
+				.set({ title, body, data, read_at: null, created_at: sql`(datetime('now'))` })
+				.where(eq(notifications.id, existing.id));
+			return;
+		}
+	}
 	await db.insert(notifications).values({
 		id: generateId(),
 		user_id: userId,
@@ -16,7 +36,7 @@ export async function dispatchInApp(
 		type: 'workflow',
 		title,
 		body,
-		data: {}
+		data
 	});
 }
 

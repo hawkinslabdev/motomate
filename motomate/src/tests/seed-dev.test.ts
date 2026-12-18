@@ -37,7 +37,7 @@ beforeEach(() => {
 
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-describe('db:seed-demo', () => {
+describe('db:seed-dev', () => {
 	it('seeds three vehicles with history on an empty database', async () => {
 		const res = seed();
 		expect(res.code, res.err).toBe(0);
@@ -66,7 +66,8 @@ describe('db:seed-demo', () => {
 			count("SELECT count(*) AS n FROM finance_transactions WHERE category = 'fuel'")
 		).toBeGreaterThan(50);
 		expect(statuses).toEqual(expect.arrayContaining(['ok', 'due', 'overdue']));
-		expect(range.a >= '2023-01-01' && range.b <= '2026-12-31').toBe(true);
+		expect(range.a >= '2023-01-01' && range.b <= new Date().toISOString().slice(0, 10)).toBe(true);
+		expect(count('SELECT count(*) AS n FROM workflow_rules')).toBe(5);
 		for (const { k } of keys) expect(existsSync(join(dir, 'uploads', k))).toBe(true);
 	});
 
@@ -74,7 +75,7 @@ describe('db:seed-demo', () => {
 		expect(seed().code).toBe(0);
 		const res = seed();
 		expect(res.code).toBe(0);
-		expect(res.out).toContain('already exists');
+		expect(res.out).toContain('already has vehicles');
 		expect(count('SELECT count(*) AS n FROM vehicles')).toBe(3);
 	});
 
@@ -90,6 +91,24 @@ describe('db:seed-demo', () => {
 		expect(res.err).toContain('other account');
 		expect(count('SELECT count(*) AS n FROM users')).toBe(1);
 		expect(seed(['--force']).code).toBe(0);
+	});
+
+	it('seeds an existing account without vehicles and keeps its password', () => {
+		seed();
+		const d = new Database(dbPath);
+		d.prepare(
+			"INSERT INTO users (id, email, password_hash) VALUES ('rider', 'rider@example.com', 'keep')"
+		).run();
+		d.close();
+
+		expect(seed(['--email', 'rider@example.com']).code).toBe(0);
+		expect(count("SELECT count(*) AS n FROM vehicles WHERE user_id = 'rider'")).toBe(3);
+		expect(
+			count(
+				"SELECT count(*) AS n FROM users WHERE id = 'rider' AND password_hash = 'keep' AND onboarding_done = 1"
+			)
+		).toBe(1);
+		expect(seed(['--email', 'rider@example.com']).out).toContain('already has vehicles');
 	});
 
 	it('refuses NODE_ENV=production', () => {

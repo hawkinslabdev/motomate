@@ -24,35 +24,31 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-3);
-		padding: var(--space-3) var(--space-4);
+		gap: var(--space-2) var(--space-4);
+		padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+		background: var(--bg-muted);
 		border-radius: 8px;
 		font-size: var(--text-sm);
 		flex-wrap: wrap;
 	}
-	.banner--info {
-		background: color-mix(in srgb, var(--accent) 6%, var(--bg));
-		border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+	.banner--warn :global(.banner-title) {
+		color: var(--status-due);
 	}
-	.banner--warn {
-		background: color-mix(in srgb, var(--status-due) 8%, var(--bg));
-		border: 1px solid color-mix(in srgb, var(--status-due) 25%, transparent);
-	}
-	.banner--error {
-		background: color-mix(in srgb, var(--status-overdue) 8%, var(--bg));
-		border: 1px solid color-mix(in srgb, var(--status-overdue) 25%, transparent);
+	.banner--error :global(.banner-title) {
+		color: var(--status-overdue);
 	}
 
 	.banner-info {
 		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--space-2);
 		min-width: 0;
 	}
 
 	.banner-actions {
 		display: flex;
-		gap: var(--space-2);
+		gap: var(--space-1);
 		flex-shrink: 0;
 	}
 
@@ -61,41 +57,39 @@
 		font-weight: 500;
 	}
 	:global(.banner-desc) {
-		font-size: var(--text-xs);
 		color: var(--text-muted);
 	}
 	:global(.banner-hint--warn) {
-		font-size: var(--text-xs);
 		color: var(--status-due);
 	}
 
 	:global(.banner-btn) {
-		border-radius: 6px;
-		font-size: var(--text-xs);
+		min-height: 36px;
+		padding: 0 var(--space-2);
+		font-family: inherit;
+		font-size: var(--text-sm);
 		font-weight: 500;
-		cursor: pointer;
-		padding: 0.25rem 0.625rem;
 		white-space: nowrap;
+		background: none;
+		border: none;
+		border-radius: 6px;
+		cursor: pointer;
 		transition:
 			background 0.1s,
-			border-color 0.1s;
+			color 0.1s;
+	}
+	:global(.banner-btn:hover:not(:disabled)) {
+		background: color-mix(in srgb, var(--text) 6%, transparent);
+	}
+	:global(.banner-btn:focus-visible) {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
 	}
 	:global(.banner-btn--secondary) {
-		background: none;
-		border: 1px solid var(--border);
 		color: var(--text-muted);
 	}
-	:global(.banner-btn--secondary:hover) {
-		border-color: var(--border-strong);
-	}
 	:global(.banner-btn--primary) {
-		background: none;
-		border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 		color: var(--accent);
-	}
-	:global(.banner-btn--primary:hover:not(:disabled)) {
-		background: color-mix(in srgb, var(--accent) 10%, transparent);
-		border-color: var(--accent);
 	}
 	:global(.banner-btn:disabled) {
 		opacity: 0.6;

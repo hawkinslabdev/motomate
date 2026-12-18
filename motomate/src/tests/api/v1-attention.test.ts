@@ -149,7 +149,8 @@ describe('GET /vehicles/:id/attention (single vehicle)', () => {
 	});
 
 	it('excludes ok tracker that is not upcoming', async () => {
-		const farTracker = { ...okTracker, next_due_odometer: 20000, next_due_at: '2027-01-01' };
+		const nextYear = new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10);
+		const farTracker = { ...okTracker, next_due_odometer: 20000, next_due_at: nextYear };
 		vi.mocked(getTrackersByVehicle).mockResolvedValue([farTracker]);
 		const body = await (await vehicleAttention(event(mockUser, { id: 'v_1' }))).json();
 		expect(body.data.upcoming).toHaveLength(0);

@@ -5,7 +5,12 @@ import { and, eq } from 'drizzle-orm';
 import { getVapidConfig } from '#lib/server/vapid.js';
 import { guardedHttpsAgent } from '#lib/server/url-guard.js';
 
-export async function dispatchPush(userId: string, title: string, body: string): Promise<void> {
+export async function dispatchPush(
+	userId: string,
+	title: string,
+	body: string,
+	url?: string
+): Promise<void> {
 	const { publicKey, privateKey, subject } = getVapidConfig();
 	setVapidDetails(subject, publicKey, privateKey);
 
@@ -13,7 +18,7 @@ export async function dispatchPush(userId: string, title: string, body: string):
 		where: eq(push_subscriptions.user_id, userId)
 	});
 
-	const payload = JSON.stringify({ title, body });
+	const payload = JSON.stringify({ title, body, url });
 
 	await Promise.all(
 		subs.map(async (sub) => {

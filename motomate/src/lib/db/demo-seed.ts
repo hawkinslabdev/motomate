@@ -1,9 +1,10 @@
 import { mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { hash } from '@node-rs/argon2';
-import { eq, count, and } from 'drizzle-orm';
+import { eq, count, and, inArray } from 'drizzle-orm';
 import { db } from './index.js';
 import { getUserByEmail } from './repositories/users.js';
+import { seedPresetRulesForUser } from './repositories/workflow.js';
 import {
 	users,
 	vehicles,
@@ -207,50 +208,16 @@ async function patchDemoNotes(userId: string, vehicleId: string): Promise<void> 
 	]);
 }
 
-async function patchWorkflowRules(userId: string, vehicleId: string): Promise<void> {
-	const existing = await db.query.workflow_rules.findFirst({
-		where: eq(workflow_rules.user_id, userId)
-	});
-	if (existing) return;
+const LEGACY_DEMO_RULES = ['Oil change overdue', 'Upcoming service reminder', 'No odometer update'];
 
-	await db.insert(workflow_rules).values([
-		{
-			id: generateId(),
-			user_id: userId,
-			vehicle_id: vehicleId,
-			name: 'Oil change overdue',
-			description: 'Notify when oil change is past due by 500 km',
-			trigger: { type: 'odometer_overdue', km_past: 500 },
-			actions: {
-				title: 'Oil change overdue',
-				body: 'Your Honda CB500F is due for an oil change.'
-			},
-			enabled: true
-		},
-		{
-			id: generateId(),
-			user_id: userId,
-			vehicle_id: vehicleId,
-			name: 'Upcoming service reminder',
-			description: 'Notify 7 days before a tracker is due by date',
-			trigger: { type: 'date_upcoming', days_before: 7 },
-			actions: { title: 'Service reminder', body: 'A scheduled service is coming up in 7 days.' },
-			enabled: true
-		},
-		{
-			id: generateId(),
-			user_id: userId,
-			vehicle_id: null,
-			name: 'No odometer update',
-			description: 'Notify if no odometer reading logged in 30 days',
-			trigger: { type: 'no_odometer_update', days: 30 },
-			actions: {
-				title: 'No recent activity',
-				body: 'No odometer update logged in the last 30 days.'
-			},
-			enabled: false
-		}
-	]);
+// Older demo databases have custom rules that duplicate the presets.
+async function patchWorkflowRules(userId: string): Promise<void> {
+	await db
+		.delete(workflow_rules)
+		.where(
+			and(eq(workflow_rules.user_id, userId), inArray(workflow_rules.name, LEGACY_DEMO_RULES))
+		);
+	await seedPresetRulesForUser(userId);
 }
 
 export async function seedDemo(): Promise<void> {
@@ -260,7 +227,7 @@ export async function seedDemo(): Promise<void> {
 			where: eq(vehicles.user_id, existing.id)
 		});
 		if (vehicle) {
-			await patchWorkflowRules(existing.id, vehicle.id);
+			await patchWorkflowRules(existing.id);
 			await patchDemoContent(existing.id, vehicle.id);
 			await patchDemoNotes(existing.id, vehicle.id);
 		}
@@ -465,7 +432,7 @@ export async function seedDemo(): Promise<void> {
 		}
 	]);
 
-	await patchWorkflowRules(userId, vehicleId);
+	await patchWorkflowRules(userId);
 	await patchDemoContent(userId, vehicleId);
 	await patchDemoNotes(userId, vehicleId);
 	console.log('[motomate] Demo data seeded (demo@motomate.local / password123)');

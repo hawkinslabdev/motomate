@@ -116,7 +116,7 @@
 		background: var(--accent);
 		color: var(--bg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-weight: 500;
 		font-size: var(--text-sm);
 		text-decoration: none;

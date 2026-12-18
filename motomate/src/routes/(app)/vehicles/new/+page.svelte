@@ -273,12 +273,12 @@
 	.input {
 		padding: 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg);
 		color: var(--text);
 		font-size: var(--text-md);
 		font-family: var(--font-sans);
-		height: 48px;
+		height: var(--field-h);
 		width: 100%;
 		box-sizing: border-box;
 	}
@@ -306,11 +306,11 @@
 		align-items: center;
 		justify-content: center;
 		padding: 0.5rem 1rem;
-		min-height: 44px;
+		min-height: var(--control-h);
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
@@ -324,11 +324,11 @@
 		align-items: center;
 		justify-content: center;
 		padding: 0.5rem 0.875rem;
-		min-height: 44px;
+		min-height: var(--control-h);
 		background: transparent;
 		color: var(--text-muted);
 		border: 1px solid var(--border);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		cursor: pointer;
 		text-decoration: none;

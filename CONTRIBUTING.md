@@ -44,7 +44,7 @@ npm run db:migrate   # Apply pending migrations
 npm run db:studio    # Open Drizzle Studio (browser DB viewer)
 ```
 
-For demo data, run `npm run db:seed-demo` on an empty database. It creates `admin@local.host` (password `motomate-dev-password`) with three vehicles and history from 2023 to 2026. The script refuses `NODE_ENV=production` and databases with other accounts.
+For demo data, run `npm run db:seed-dev` on an empty database. It creates `admin@local.host` (password `motomate-dev-password`) with three vehicles and history from 2023 to today. The script refuses `NODE_ENV=production` and databases with other accounts. Invoke it with `--email <address>` to seed an existing account.
 
 Manage accounts in the development database with the account CLI. Arguments follow `--`:
 

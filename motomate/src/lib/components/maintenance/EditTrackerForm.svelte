@@ -231,12 +231,12 @@
 	.input {
 		padding: 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg);
 		color: var(--text);
 		font-size: var(--text-md);
 		width: 100%;
-		min-height: 48px;
+		min-height: var(--field-h);
 		box-sizing: border-box;
 	}
 
@@ -280,11 +280,11 @@
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 
 	.btn-primary:hover {
@@ -300,12 +300,12 @@
 		padding: 0.75rem 1.25rem;
 		background: transparent;
 		border: 1px solid var(--border);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
 		color: var(--text-muted);
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 
 	.btn-ghost:hover {

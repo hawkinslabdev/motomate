@@ -17,8 +17,38 @@ function flatten(tree: Tree, prefix = ''): Map<string, string> {
 	return out;
 }
 
+// ICU: inside a message `{` opens an argument; inside plural/select options `{` opens a message. `{{name}}` is the mail template form
 function placeholders(value: string): string[] {
-	return [...value.matchAll(/\{(\w+)[^}]*\}/g)].map((m) => m[1]).sort();
+	const names = new Set<string>();
+	let i = 0;
+	function message(): void {
+		while (i < value.length && value[i] !== '}') {
+			const template = value.slice(i).match(/^\{\{\s*(\w+)\s*\}\}/);
+			if (template) {
+				names.add(template[1]);
+				i += template[0].length;
+			} else if (value[i] === '{') {
+				i++;
+				argument();
+			} else i++;
+		}
+	}
+	function argument(): void {
+		const head = value.slice(i).match(/^\s*(\w+)\s*(?:,\s*(\w+)\s*,?)?/)!;
+		names.add(head[1]);
+		i += head[0].length;
+		const hasOptions = head[2] === 'plural' || head[2] === 'select' || head[2] === 'selectordinal';
+		while (i < value.length && value[i] !== '}') {
+			if (value[i] === '{' && hasOptions) {
+				i++;
+				message();
+			}
+			i++;
+		}
+		i++;
+	}
+	message();
+	return [...names].sort();
 }
 
 const flat = Object.fromEntries(

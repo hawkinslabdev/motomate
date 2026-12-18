@@ -3,7 +3,9 @@
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import { untrack, tick } from 'svelte';
 	import { enhance } from '$app/forms';
-	import { beforeNavigate, goto, replaceState } from '$app/navigation';
+	import TrackerResetList from '#lib/components/vehicle/TrackerResetList.svelte';
+	import ServiceAttachments from '#lib/components/vehicle/ServiceAttachments.svelte';
+	import { beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import TrackerCard from '#lib/components/ui/TrackerCard.svelte';
@@ -55,7 +57,7 @@
 		setupHint = false;
 		const url = new URL(page.url.href);
 		url.searchParams.delete('setup');
-		replaceState(url, {});
+		goto(url, { state: {}, shallow: true, replace: true });
 	}
 	let recentlyLoggedId = $state<string | null>(null);
 
@@ -73,6 +75,9 @@
 			}, 50);
 		}
 	});
+	const targetTracker = $derived(
+		page.url.hash.startsWith('#tracker-') ? page.url.hash.slice('#tracker-'.length) : null
+	);
 	let trackerMenu = $state<string | null>(null);
 	let deletingTracker = $state<{ id: string; name: string } | null>(null);
 	let skippingTracker = $state<{ id: string; name: string } | null>(null);
@@ -125,6 +130,7 @@
 		prefsSync.schedule({ sortBy: s, historyViewMode: hvm, historyColumnVisibility: hcv });
 	});
 	let logMenu = $state<string | null>(null);
+	let logFile = $state<File | null>(null);
 
 	const averageKmPerMonth = $derived.by(() => {
 		if (isHoursVehicle) return null;
@@ -714,7 +720,11 @@
 			{@const otherTrackers = data.trackers
 				.filter((ot) => ot.id !== t.id)
 				.sort(compareTrackerStatus)}
-			<div class="tracker-item">
+			<div
+				class="tracker-item"
+				id="tracker-{t.id}"
+				class:tracker-item--target={targetTracker === t.id}
+			>
 				<div class="tracker-card-row">
 					<TrackerCard
 						{tracker}
@@ -787,7 +797,9 @@
 						<form
 							method="POST"
 							action="?/log"
-							use:enhance={() => {
+							enctype="multipart/form-data"
+							use:enhance={({ formData }) => {
+								if (logFile) formData.set('attachment_file', logFile);
 								const justLogged = loggingTracker;
 								return async ({ result, update }) => {
 									await update({ reset: false });
@@ -795,6 +807,7 @@
 										result.type === 'success' &&
 										(result.data as Record<string, unknown>)?.logged
 									) {
+										logFile = null;
 										recentlyLoggedId = justLogged;
 										toasts.success($_('maintenance.toasts.logged'));
 										setTimeout(() => {
@@ -847,32 +860,11 @@
 								</label>
 							</div>
 							{#if otherTrackers.length > 0}
-								<fieldset class="tracker-select">
-									<legend class="field-label">
-										{$_('vehicle.forms.fields.resetCycle', {
-											values: { optional: $_('vehicle.forms.fields.checkToReset') }
-										})}
-									</legend>
-									<div class="tracker-checkboxes">
-										{#each otherTrackers as ot}
-											<label class="tracker-checkbox">
-												<input type="checkbox" name="additional_tracker_ids" value={ot.id} />
-												<span class="tracker-check-label">
-													<span class="tracker-check-name">{ot.template.name}</span>
-													{#if ot.status === 'due'}
-														<span class="tracker-check-status tracker-check-status--due">
-															{$_('maintenance.tracker.status.due')}
-														</span>
-													{:else if ot.status === 'overdue'}
-														<span class="tracker-check-status tracker-check-status--overdue">
-															{$_('maintenance.tracker.status.overdue')}
-														</span>
-													{/if}
-												</span>
-											</label>
-										{/each}
-									</div>
-								</fieldset>
+								<TrackerResetList
+									trackers={otherTrackers}
+									name="additional_tracker_ids"
+									label={$_('vehicle.forms.fields.alsoResetCycle')}
+								/>
 							{/if}
 							<label class="field">
 								<span class="field-label">{$_('vehicle.forms.fields.notes')}</span>
@@ -882,6 +874,7 @@
 									placeholder={$_('vehicle.forms.placeholders.partsUsed')}
 									class="input"></textarea>
 							</label>
+							<ServiceAttachments allDocs={data.allDocs ?? []} bind:file={logFile} />
 							<div class="log-actions">
 								{#if (data as any).demoMode}
 									<p class="demo-form-note">{$_('common.demoNotSaved')}</p>
@@ -1015,6 +1008,19 @@
 		border-bottom: 1px solid var(--border);
 		position: relative;
 	}
+	.tracker-item--target {
+		animation: tracker-target 2.4s cubic-bezier(0.25, 1, 0.5, 1);
+	}
+	@keyframes tracker-target {
+		from {
+			background: var(--accent-subtle);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tracker-item--target {
+			animation: none;
+		}
+	}
 	.tracker-item:first-child {
 		border-top: 1px solid var(--border);
 	}
@@ -1139,7 +1145,7 @@
 	.input {
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg);
 		color: var(--text);
 		font-size: var(--text-md);
@@ -1163,68 +1169,11 @@
 		background: var(--accent-hover);
 	}
 
-	/* Tracker checkboxes */
-	.tracker-select {
-		border: none;
-		padding: 0;
-		margin: 0;
-	}
-	.tracker-select legend {
-		font-size: var(--text-sm);
-		font-weight: 500;
-		color: var(--text-muted);
-		padding: 0;
-		margin-bottom: 0.5rem;
-	}
-	.tracker-checkboxes {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-	.tracker-checkbox {
-		display: flex;
-		align-items: center;
-		gap: 0.375rem;
-		padding: 0.375rem 0.625rem;
-		background: var(--bg);
-		border: 1px solid var(--border);
-		border-radius: 6px;
-		cursor: pointer;
-		font-size: var(--text-sm);
-		transition:
-			background 0.1s,
-			border-color 0.1s;
-	}
-	.tracker-checkbox:hover {
-		background: var(--bg-muted);
-		border-color: var(--border-strong);
-	}
-	.tracker-checkbox input[type='checkbox'] {
-		width: 1rem;
-		height: 1rem;
-		accent-color: var(--accent);
-	}
-	.tracker-check-label {
-		display: flex;
-		align-items: center;
-		gap: 0.375rem;
-	}
-	.tracker-check-name {
-		color: var(--text);
-	}
 	.tracker-check-status {
 		font-size: var(--text-xs);
 		font-weight: 500;
 		padding: 0.125rem 0.375rem;
 		border-radius: 4px;
-	}
-	.tracker-check-status--due {
-		background: color-mix(in srgb, var(--status-due) 15%, transparent);
-		color: var(--status-due);
-	}
-	.tracker-check-status--overdue {
-		background: color-mix(in srgb, var(--status-overdue) 15%, transparent);
-		color: var(--status-overdue);
 	}
 	.tracker-check-status--full {
 		background: var(--bg-muted);
@@ -1382,11 +1331,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 36px;
-		height: 36px;
+		width: var(--control-icon);
+		height: var(--control-icon);
 		background: none;
 		border: 1px solid transparent;
-		border-radius: 6px;
+		border-radius: var(--control-radius);
 		color: var(--text-subtle);
 		font-size: 1rem;
 		line-height: 1;
@@ -1449,8 +1398,6 @@
 	@media (max-width: 540px) {
 		.entry-menu-btn {
 			opacity: 1;
-			width: 44px;
-			height: 44px;
 		}
 	}
 	.timeline-month-name::first-letter {

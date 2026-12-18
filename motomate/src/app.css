@@ -68,6 +68,13 @@
 	--space-8: 3rem;
 	--space-10: 4rem;
 
+	/* Control sizes */
+	--control-h: 2.5rem;
+	--control-h-sm: 2rem;
+	--control-icon: 2.25rem;
+	--control-radius: 10px;
+	--field-h: 3rem;
+
 	/* Type scale */
 	--text-xs: 0.75rem; /* 12px: captions, badges, timestamps */
 	--text-sm: 0.875rem; /* 14px: secondary labels, metadata */
@@ -194,18 +201,16 @@
 	--space-10: 3rem;
 }
 
-/* Phone scale */
+/* Phone scale: always compact; the density setting applies above 768px */
 @media (max-width: 768px) {
-	:root {
+	:root,
+	[data-density] {
+		--control-h: 2.75rem;
+		--control-h-sm: 2.75rem;
+		--control-icon: 2.75rem;
 		--text-xl: 1.25rem;
 		--text-2xl: 1.5rem;
 		--text-3xl: 1.875rem;
-		--space-6: 1.5rem;
-		--space-7: 2rem;
-		--space-8: 2.5rem;
-		--space-10: 3rem;
-	}
-	[data-density='compact'] {
 		--space-4: 0.75rem;
 		--space-5: 1rem;
 		--space-6: 1.25rem;
@@ -275,9 +280,9 @@ altcha-widget {
 html {
 	font-size: 100%;
 	-webkit-text-size-adjust: 100%;
-	/* Replaces the inline first-paint background from app.html. */
 	background-color: var(--bg) !important;
 	overscroll-behavior-y: none;
+	scroll-padding-top: calc(64px + var(--space-4));
 }
 ::placeholder {
 	color: var(--text-subtle);
@@ -434,6 +439,36 @@ button[disabled] {
 	border-color: var(--border-input-hover) !important;
 }
 
+/* Chip: a labelled reference inside a row's meta line */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	max-width: 100%;
+	min-height: 1.5rem;
+	padding: 0 0.5rem;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--bg);
+	color: var(--text-muted);
+	font-size: var(--text-xs);
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.chip-label {
+	font-weight: 500;
+	color: var(--text-subtle);
+}
+.chip-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+a.chip:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
 .search-box {
 	flex: 1;
 	min-width: 200px;
@@ -442,11 +477,11 @@ button[disabled] {
 	width: 100%;
 	padding: 0.5rem 0.75rem;
 	border: 1px solid var(--border-input);
-	border-radius: 8px;
+	border-radius: var(--control-radius);
 	background: var(--bg-subtle);
 	color: var(--text);
 	font-size: var(--text-sm);
-	min-height: 40px;
+	min-height: var(--control-h);
 	box-sizing: border-box;
 }
 .search-input:focus {
@@ -463,12 +498,12 @@ button[disabled] {
 .filter-select {
 	padding: 0.375rem 0.625rem;
 	border: 1px solid var(--border-input);
-	border-radius: 8px;
+	border-radius: var(--control-radius);
 	background: var(--bg-subtle);
 	color: var(--text);
 	font-size: var(--text-sm);
 	cursor: pointer;
-	min-height: 40px;
+	min-height: var(--control-h);
 	box-sizing: border-box;
 }
 .filter-select:focus {
@@ -496,7 +531,6 @@ button[disabled] {
 	.filter-select {
 		flex: 1;
 		min-width: 0;
-		min-height: 44px;
 	}
 }
 

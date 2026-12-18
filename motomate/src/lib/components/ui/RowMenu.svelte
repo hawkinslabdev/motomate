@@ -181,11 +181,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 36px;
-		height: 36px;
+		width: var(--control-icon);
+		height: var(--control-icon);
 		background: none;
 		border: 1px solid transparent;
-		border-radius: 6px;
+		border-radius: var(--control-radius);
 		color: var(--text-subtle);
 		font-size: 1rem;
 		line-height: 1;

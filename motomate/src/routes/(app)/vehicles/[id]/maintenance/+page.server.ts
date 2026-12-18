@@ -17,6 +17,7 @@ import { getDocumentsByVehicle } from '#lib/db/repositories/documents.js';
 import { CreateServiceLogSchema } from '#lib/validators/schemas.js';
 import { runWorkflowChecks } from '#lib/workflow/engine.js';
 import { applyServiceLogEdit } from '#lib/server/service-log-edit.js';
+import { collectAttachmentIds } from '#lib/server/finance-attachments.js';
 import { addMonths, parseISO, formatISO } from 'date-fns';
 
 export const load: PageServerLoad = async ({ parent, locals }) => {
@@ -63,6 +64,9 @@ export const actions: Actions = {
 			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Invalid input' });
 		}
 
+		const attachments = await collectAttachmentIds(formData, locals.user!.id, params.id);
+		if ('error' in attachments) return fail(attachments.status, { error: attachments.error });
+
 		const trackers = await getTrackersByVehicle(params.id, locals.user!.id);
 		const tracker = parsed.data.tracker_id
 			? trackers.find((t) => t.id === parsed.data.tracker_id)
@@ -71,6 +75,7 @@ export const actions: Actions = {
 
 		const log = await createServiceLog(locals.user!.id, {
 			...parsed.data,
+			attachments: attachments.ids,
 			is_reminder: isReminder
 		});
 

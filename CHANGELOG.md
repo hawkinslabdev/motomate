@@ -1,17 +1,43 @@
 # Changelog
 
+## 0.9.0
+
+- Odometer reminders repeat with a doubling gap up to every 90 days until a new reading is entered
+- Log services directly from the dashboard 'Log' button
+- Attach files or link existing documents to service logs on the maintenance page
+- Add search on the finance page
+- Insights: average monthly distance, cost per km, spending by category, and previous-period totals
+- Open vehicle Insights by clicking its odometer reading
+- Download maintenance reports as CSV with selectable period, including from Insights
+- Fix: Maintenance report options use switches instead of checkboxes
+- Fix: Entry option buttons on the vehicle timeline no longer cover the add and filter menus (#132)
+- Fix: Insights display every month in the selected period and distribute distance between readings across intervening months
+- Fix: Multi-vehicle Insights convert miles to kilometres and exclude hour meters
+- Fix: Clicking a notification or push message opens the matching tracker, document, or odometer form
+- Fix: Repeated reminders for the same vehicle or document update the existing notification instead of creating new ones
+- Fix: Clicking Log on vehicle overview pre-selects the tracker and fills its name as the note
+- Fix: Dashboard attention items use simpler list rows showing task, vehicle, and status
+- Fix: Clicking "Not set" for purchase price on the finance page focuses that field
+- Fix: Finance filters open from a filter button
+- Fix: Consistent chip styling for category, document type, archived, and planned labels
+- Fix: Consistent height and corner radius for buttons and inputs
+- Fix: Compact spacing on mobile views
+- Fix: Translated link editor and document rename buttons
+- Security: Stricter CSP allowing only approved page scripts and blocking unauthorized inline scripts
+- Security: Updated dependencies
+
 ## 0.8.2
 
-- Security: notes hide links and images that use `//` to point to another site
-- Fix: downloaded files keep backslashes and quotes in their names
+- Security: Notes hide links and images that use `//` to point to another site
+- Fix: Downloaded files keep backslashes and quotes in their names
 
 ## 0.8.1
 
 - Added: Appearance page in Settings with theme, dark mode, accent colour, text size, density and animation options
-- Minor: softer default dark mode, with a Black option
-- Minor: smaller headings and spacing on phones
-- Minor: notification count shows 99+ above 99
-- Fix: remove unused descriptions in Settings, Developer and on the finance page
+- Minor: Softer default dark mode, with a Black option
+- Minor: Smaller headings and spacing on phones
+- Minor: Notification count shows 99+ above 99
+- Fix: Remove unused descriptions in Settings, Developer and on the finance page
 
 ## 0.8.0
 

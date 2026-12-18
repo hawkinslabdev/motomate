@@ -349,6 +349,7 @@
 				"cost": "Coût {optional}",
 				"notes": "Notes",
 				"resetCycle": "Réinitialiser le cycle pour {optional}",
+				"alsoResetCycle": "Réinitialiser aussi le cycle pour",
 				"usedTracker": "Entretien effectué pour",
 				"checkToReset": "(cocher pour réinitialiser)",
 				"currentReading": "Lecture actuelle ({unit})",
@@ -491,17 +492,33 @@
 				},
 				"report": {
 					"title": "Carnet d'entretien",
-					"desc": "Téléchargez une copie physique de votre historique d'entretien complet.",
+					"desc": "Télécharge l'historique d'entretien en PDF ou CSV.",
 					"btn": "Télécharger",
 					"modal": {
 						"title": "Rapport d'entretien",
 						"desc": "Sélectionnez ce que vous voulez inclure dans le rapport. Vos préférences sont enregistrées pour la prochaine fois.",
+						"from": "Du",
+						"to": "Au",
 						"download": "Télécharger le PDF",
+						"downloadCsv": "Télécharger le CSV",
 						"downloading": "Chargement...",
 						"cancel": "Annuler",
 						"includeFinance": "Inclure les dépenses",
 						"includeAttachments": "Inclure les pièces jointes",
 						"includeNotes": "Inclure les notes"
+					},
+					"csv": {
+						"date": "Date",
+						"type": "Type",
+						"item": "Élément",
+						"odometer": "Compteur",
+						"unit": "Unité",
+						"amount": "Montant",
+						"currency": "Devise",
+						"notes": "Notes",
+						"typeService": "Entretien",
+						"typeExpense": "Dépense",
+						"typeNote": "Note"
 					},
 					"pdf": {
 						"generatedOn": "Généré le",
@@ -672,7 +689,8 @@
 			"due": "Prévu {info}",
 			"last": "Dernière fois {info}",
 			"notScheduled": "Non planifié",
-			"reminderBadge": "rappel"
+			"reminderBadge": "rappel",
+			"historyCount": "{count, plural, =1 {Afficher 1 entretien} other {Afficher # entretiens}}"
 		},
 		"editTracker": {
 			"sections": {
@@ -727,6 +745,7 @@
 		"subtitle": "Suivez les dépenses",
 		"totalSpent": "Affiche ce que {name} a coûté",
 		"addExpense": "Ajouter une dépense",
+		"searchPlaceholder": "Rechercher des dépenses...",
 		"noCosts": "Pas encore de coûts suivis",
 		"groupBy": "Grouper par",
 		"groupCategory": "Catégorie",
@@ -753,7 +772,6 @@
 		"investment": {
 			"purchasePrice": "Prix d'achat",
 			"notSet": "Non défini",
-			"addHint": "Ajouter dans Paramètres → Achat & Vente",
 			"expenses": "Dépenses",
 			"totalInvested": "Total investi",
 			"soldFor": "Vendu pour",
@@ -1455,6 +1473,7 @@
 	"insights": {
 		"title": "Statistiques",
 		"subtitle": "Combien de kilomètres vous avez parcourus et ce que vous avez dépensé",
+		"summary": "{km} parcourus et {cost} dépensés sur cette période.",
 		"vehicles": {
 			"all": "Tous les véhicules"
 		},
@@ -1469,7 +1488,8 @@
 			"modOdometer": "Odomètre",
 			"modDelta": "Par mois",
 			"allFleetNote": "Affichage des relevés combinés",
-			"summary": "{km} parcourus sur la période sélectionnée.",
+			"summary": "{km} parcourus sur la période sélectionnée, soit {avg} par mois.",
+			"summaryCompared": "{km} parcourus sur la période sélectionnée, soit {avg} par mois et {diff} {direction, select, more {de plus} other {de moins}} que {range, select, 6m {les 6 mois précédents} 1y {l’année précédente} other {les 2 années précédentes}}.",
 			"showServices": "Événements de service",
 			"viewLog": "Voir le journal d'entretien"
 		},
@@ -1477,8 +1497,12 @@
 			"title": "Dépenses",
 			"modMonthly": "Mensuel",
 			"modCumulative": "Cumulatif",
+			"summary": "{cost} dépensés sur la période sélectionnée{distance, select, yes {, soit {perKm} par {unit}} other {}}.",
+			"summaryCompared": "{cost} dépensés sur la période sélectionnée{distance, select, yes {, soit {perKm} par {unit}} other {}} et {diff} {direction, select, more {de plus} other {de moins}} que {range, select, 6m {les 6 mois précédents} 1y {l’année précédente} other {les 2 années précédentes}}.",
+			"entries": "{count, plural, =1 {1 entrée} other {# entrées}}",
 			"viewDetails": "Voir les dépenses",
-			"currencyNote": "Le graphique affiche uniquement {currency}. Non inclus : {excluded}."
+			"currencyNote": "Le graphique affiche uniquement {currency}. Non inclus : {excluded}.",
+			"byCategory": "Par catégorie"
 		},
 		"empty": {
 			"title": "Pas encore de données",
@@ -1506,6 +1530,7 @@
 		"blockquote": "Citation",
 		"codeBlock": "Bloc de code",
 		"link": "Lien",
-		"insertDocLink": "Insérer un lien vers un document"
+		"insertDocLink": "Insérer un lien vers un document",
+		"applyLink": "Appliquer"
 	}
 }

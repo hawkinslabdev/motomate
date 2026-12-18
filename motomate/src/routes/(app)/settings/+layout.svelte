@@ -180,8 +180,7 @@
 		align-items: center;
 		justify-content: space-between;
 		padding: 0.5rem 0.75rem;
-		border-left: 3px solid transparent;
-		border-radius: 0 6px 6px 0;
+		border-radius: 6px;
 		font-size: var(--text-sm);
 		font-weight: 500;
 		color: var(--text-muted);
@@ -196,7 +195,6 @@
 		color: var(--text);
 	}
 	.settings-nav-link--active {
-		border-left-color: var(--accent);
 		color: var(--accent);
 		background: color-mix(in srgb, var(--accent) 5%, var(--bg));
 	}
@@ -285,7 +283,7 @@
 			align-items: center;
 			gap: 0.625rem;
 			width: 100%;
-			min-height: 44px;
+			min-height: var(--control-h);
 			padding: 0.625rem 0.875rem;
 			background: var(--bg);
 			border: 1px solid var(--border);
@@ -342,7 +340,7 @@
 			border-left: none;
 			border-radius: 10px;
 			padding: 0.625rem 0.75rem;
-			min-height: 44px;
+			min-height: var(--control-h);
 		}
 		.settings-nav-dropdown .settings-nav-link--active {
 			border-left: none;
@@ -356,7 +354,7 @@
 		}
 		.settings-nav-dropdown .settings-nav-version {
 			border-left: none;
-			min-height: 44px;
+			min-height: var(--control-h);
 			display: flex;
 			align-items: center;
 			opacity: 1;

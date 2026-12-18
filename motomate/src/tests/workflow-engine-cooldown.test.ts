@@ -4,7 +4,8 @@ import {
 	parseFiredAtMap,
 	cooldownKey,
 	lastFiredAt,
-	isQuietHour
+	isQuietHour,
+	nextAllowedAt
 } from '#lib/workflow/engine-utils.js';
 
 function hoursAgo(h: number): string {
@@ -15,9 +16,10 @@ function daysAgo(d: number): string {
 	return new Date(Date.now() - d * 86_400_000).toISOString();
 }
 
-function isOnCooldown(lastFiredAt: string | undefined, cooldownHours: number): boolean {
-	if (!lastFiredAt) return false;
-	return (Date.now() - new Date(lastFiredAt).getTime()) / 3_600_000 < cooldownHours;
+function isOnCooldown(entry: { at: string } | string | undefined, cooldownHours: number): boolean {
+	if (!entry) return false;
+	const at = typeof entry === 'string' ? entry : entry.at;
+	return (Date.now() - new Date(at).getTime()) / 3_600_000 < cooldownHours;
 }
 
 describe('no daily spam', () => {
@@ -109,6 +111,34 @@ describe('per-document isolation', () => {
 		const cooldown = getCooldownHours({ type: 'document_expiring', days_before: 30 });
 		const map = parseFiredAtMap(JSON.stringify({ [key]: hoursAgo(12) }));
 		expect(isOnCooldown(map[key], cooldown)).toBe(true);
+	});
+});
+
+describe('odometer repeat gaps', () => {
+	const trigger = { type: 'no_odometer_update', days: 30 } as const;
+	const at = '2026-01-01T00:00:00.000Z';
+	const day = 86_400_000;
+
+	it('doubles the gap after each send up to 90 days', () => {
+		expect(nextAllowedAt(trigger, { at, n: 1 })).toBe(Date.parse(at) + 30 * day);
+		expect(nextAllowedAt(trigger, { at, n: 2 })).toBe(Date.parse(at) + 60 * day);
+		expect(nextAllowedAt(trigger, { at, n: 3 })).toBe(Date.parse(at) + 90 * day);
+		expect(nextAllowedAt(trigger, { at, n: 9 })).toBe(Date.parse(at) + 90 * day);
+	});
+
+	it('uses the interval as the gap when the interval exceeds 90 days', () => {
+		const long = { type: 'no_odometer_update', days: 120 } as const;
+		expect(nextAllowedAt(long, { at, n: 4 })).toBe(Date.parse(at) + 120 * day);
+	});
+
+	it('keeps a fixed cooldown for other triggers', () => {
+		const doc = { type: 'document_expiring', days_before: 30 } as const;
+		expect(nextAllowedAt(doc, { at, n: 9 })).toBe(Date.parse(at) + 7 * day);
+	});
+
+	it('reads legacy timestamp values as one send', () => {
+		expect(parseFiredAtMap(JSON.stringify({ v: at }))).toEqual({ v: { at, n: 1 } });
+		expect(parseFiredAtMap(JSON.stringify({ v: { at, n: 3 } }))).toEqual({ v: { at, n: 3 } });
 	});
 });
 

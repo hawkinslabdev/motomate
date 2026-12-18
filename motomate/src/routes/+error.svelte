@@ -71,11 +71,11 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 44px;
+		min-height: var(--control-h);
 		padding: 0.625rem 1rem;
 		background: var(--accent);
 		color: var(--accent-fg);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		text-decoration: none;

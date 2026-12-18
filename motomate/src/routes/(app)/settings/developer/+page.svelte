@@ -716,7 +716,7 @@
 		box-sizing: border-box;
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 8px;
+		border-radius: var(--control-radius);
 		background: var(--bg);
 		color: var(--text);
 		font-size: max(1rem, 16px);
@@ -735,9 +735,9 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 44px;
+		min-height: var(--control-h);
 		padding: 0.5rem 1rem;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		text-decoration: none;

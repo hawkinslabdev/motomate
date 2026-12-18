@@ -13,6 +13,8 @@
 	} from '#lib/utils/format.js';
 	import { defaultVehicleEmoji } from '#lib/utils/vehicle-avatar.js';
 	import { _ } from '#lib/i18n/index.js';
+	import { sheet } from '#lib/stores/sheet.svelte.js';
+	import ServiceLogForm from '#lib/components/vehicle/ServiceLogForm.svelte';
 
 	let { data }: { data: PageData } = $props();
 
@@ -68,6 +70,19 @@
 		}
 		return [...map.values()];
 	});
+
+	function logTracker(tracker: TrackerItem) {
+		const v = tracker.vehicle;
+		sheet.openSheet(ServiceLogForm, $_('vehicle.forms.logService'), {
+			vehicleId: v.id,
+			odometerUnit: v.odometer_unit,
+			currentOdometer: v.current_odometer,
+			today: new Date().toLocaleDateString('sv-SE'),
+			trackers: attentionItems.filter((t) => t.vehicle.id === v.id),
+			preselect: [tracker.id],
+			action: `/vehicles/${v.id}?/logService`
+		});
+	}
 
 	function attentionDetail(tracker: (typeof data.overdueTrackers)[0]) {
 		const v = tracker.vehicle;
@@ -136,17 +151,22 @@
 						vehicleName={tracker.vehicle.name}
 						taskName={tracker.template.name}
 						detail={attentionDetail(tracker)}
-						href="/vehicles/{tracker.vehicle.id}/maintenance"
+						onlog={() => logTracker(tracker)}
 					/>
 				{/each}
-				{#each hiddenByVehicle as group (group.vehicleId)}
-					<a href="/vehicles/{group.vehicleId}/maintenance" class="attention-overflow">
-						{$_('dashboard.attention.moreOnVehicle', {
-							values: { count: group.count, vehicleName: group.vehicleName }
-						})}
-					</a>
-				{/each}
 			</div>
+			{#if hiddenByVehicle.length > 0}
+				<p class="attention-overflow">
+					{#each hiddenByVehicle as group, i (group.vehicleId)}
+						{#if i > 0}<span class="sep" aria-hidden="true">·</span>{/if}
+						<a href="/vehicles/{group.vehicleId}/maintenance">
+							{$_('dashboard.attention.moreOnVehicle', {
+								values: { count: group.count, vehicleName: group.vehicleName }
+							})}
+						</a>
+					{/each}
+				</p>
+			{/if}
 		</section>
 	{/if}
 
@@ -291,7 +311,7 @@
 	}
 
 	.push-banner-slot {
-		margin-bottom: var(--space-8);
+		margin-bottom: var(--space-6);
 	}
 
 	/* Greeting */
@@ -347,13 +367,18 @@
 		gap: var(--space-2);
 	}
 	.attention-overflow {
+		margin: var(--space-3) 0 0;
 		font-size: var(--text-sm);
+		color: var(--text-subtle);
+	}
+	.attention-overflow .sep {
+		margin: 0 0.375rem;
+	}
+	.attention-overflow a {
 		color: var(--text-muted);
 		text-decoration: none;
-		padding: var(--space-2) 0 0;
-		display: block;
 	}
-	.attention-overflow:hover {
+	.attention-overflow a:hover {
 		color: var(--accent);
 	}
 
@@ -510,7 +535,7 @@
 		padding: 0.5rem 1.25rem;
 		background: var(--accent);
 		color: var(--accent-fg);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		text-decoration: none;

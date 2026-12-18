@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { replaceState } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { untrack } from 'svelte';
@@ -45,7 +45,11 @@
 			else toasts.error($_('settings.notifications.channels.email.confirmInvalid'));
 			const url = new URL(page.url.href);
 			url.searchParams.delete('confirmed');
-			replaceState(url, page.state);
+			goto(url, {
+				state: page.state,
+				shallow: true,
+				replace: true
+			});
 		});
 	});
 	let haEnabled = $state(initialChannels.home_assistant?.enabled ?? false);
@@ -797,11 +801,12 @@ actions:
 		margin-bottom: 0;
 	}
 	.save-btn {
+		min-height: var(--control-h);
 		padding: 0.5rem 1rem;
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
@@ -933,5 +938,10 @@ actions:
 	.mark-read-btn:hover {
 		color: var(--text-muted);
 		background: var(--bg-muted);
+	}
+	@media (max-width: 640px) {
+		.save-btn {
+			width: 100%;
+		}
 	}
 </style>

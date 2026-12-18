@@ -422,13 +422,13 @@
 						>
 							<input type="hidden" name="id" value={doc.id} />
 							<input type="text" name="name" bind:value={editingName} class="edit-name-input" />
-							<button type="submit" class="edit-name-btn">Save</button>
+							<button type="submit" class="edit-name-btn">{$_('common.save')}</button>
 							<button
 								type="button"
 								class="edit-name-btn edit-name-btn--cancel"
 								onclick={cancelEditName}
 							>
-								Cancel
+								{$_('common.cancel')}
 							</button>
 						</form>
 					{:else}
@@ -439,7 +439,9 @@
 					{/if}
 					<div class="doc-meta">
 						{#if docColVis.type !== false}
-							<span class="doc-type-tag">{docTypeLabels[doc.doc_type] ?? doc.doc_type}</span>
+							<span class="chip doc-type-tag">
+								<span class="chip-label">{docTypeLabels[doc.doc_type] ?? doc.doc_type}</span>
+							</span>
 						{/if}
 						{#if docColVis.size !== false}
 							{#if docColVis.type !== false}<span class="sep">·</span>{/if}
@@ -610,10 +612,9 @@
 		display: flex;
 		align-items: center;
 		gap: 1rem;
-		padding: 1rem 0 1rem var(--space-2);
+		padding: 0.875rem 0;
 		border-bottom: 1px solid var(--border);
-		border-left: 3px solid transparent;
-		transition: background 0.15s ease-out-quart;
+		transition: background 0.15s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 	.doc-row:first-child {
 		border-top: 1px solid var(--border);
@@ -621,15 +622,8 @@
 	.doc-row:hover {
 		background: var(--bg-subtle);
 	}
-	.doc-row--expiring {
-		border-left-color: var(--status-due);
-	}
-	.doc-row--expired {
-		border-left-color: var(--status-overdue);
-	}
 	.doc-row--highlight {
 		background: var(--accent-subtle);
-		border-left-color: var(--accent);
 		animation: highlight-fade 2.5s ease forwards;
 	}
 	.timeline-entry--highlight {
@@ -648,9 +642,15 @@
 	}
 
 	.doc-icon {
-		font-size: 1.25rem;
+		display: flex;
+		width: 1.25rem;
+		height: 1.25rem;
 		flex-shrink: 0;
-		margin-top: 0.125rem;
+		color: var(--text-subtle);
+	}
+	.doc-icon :global(svg) {
+		width: 100%;
+		height: 100%;
 	}
 	.doc-info {
 		flex: 1;
@@ -681,11 +681,6 @@
 		flex-shrink: 0;
 	}
 	.doc-type-tag {
-		background: var(--bg-muted);
-		border: 1px solid var(--border);
-		border-radius: 4px;
-		padding: 0.0625rem 0.375rem;
-		font-size: var(--text-xs);
 		flex-shrink: 0;
 	}
 	.doc-meta-fixed {
@@ -693,7 +688,6 @@
 		white-space: nowrap;
 	}
 	.doc-linked-badge {
-		font-size: var(--text-xs);
 		color: var(--text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -703,7 +697,7 @@
 	.doc-expiry {
 		font-size: var(--text-xs);
 		margin-top: 0.25rem;
-		color: var(--status-ok);
+		color: var(--text-muted);
 	}
 	.doc-row--expiring .doc-expiry {
 		color: var(--status-due);

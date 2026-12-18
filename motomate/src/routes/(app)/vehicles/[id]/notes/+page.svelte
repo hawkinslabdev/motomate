@@ -293,26 +293,22 @@
 										<div class="note-excerpt">{noteExcerpt(note.content)}</div>
 									{/if}
 								</div>
-								{#if docs.length > 0}
-									<div class="note-doc-refs">
-										{#each docs as doc}
-											<a
-												href="/api/files?key={doc.storage_key}"
-												target="_blank"
-												rel="noopener noreferrer"
-												class="doc-chip"
-											>
-												<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
-												<span class="doc-chip-name">{doc.title || doc.name}</span>
-											</a>
-										{/each}
-									</div>
-								{/if}
+								<div class="note-meta">
+									<span class="note-date">{formatDate(note.updated_at)}</span>
+									{#each docs as doc}
+										<a
+											href="/api/files?key={doc.storage_key}"
+											target="_blank"
+											rel="noopener noreferrer"
+											class="chip"
+										>
+											<span class="chip-label">{$_('documents.types.' + doc.doc_type)}</span>
+											<span class="chip-text">{doc.title || doc.name}</span>
+										</a>
+									{/each}
+								</div>
 							</div>
-							<div class="note-meta">
-								<span class="note-date">{formatDate(note.updated_at)}</span>
-								<RowMenu items={noteMenu(note)} />
-							</div>
+							<RowMenu items={noteMenu(note)} />
 						</div>
 					{/each}
 				</div>
@@ -508,7 +504,7 @@
 		padding: 0.875rem 0;
 		border-bottom: 1px solid var(--border);
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		gap: var(--space-4);
 	}
 
@@ -544,84 +540,26 @@
 		line-clamp: 2;
 	}
 
-	.note-doc-refs {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem;
-		margin-top: 0.5rem;
-	}
-
-	.doc-chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		font-size: var(--text-xs);
-		border: 1px solid var(--border);
-		border-radius: 5px;
-		padding: 2px 6px 2px 4px;
-		background: var(--bg);
-		text-decoration: none;
-		transition:
-			border-color 0.1s,
-			background 0.1s;
-	}
-
-	.doc-chip:hover {
-		border-color: var(--accent);
-		background: var(--accent-subtle);
-	}
-
-	.doc-chip-type {
-		font-size: 10px;
-		font-weight: 500;
-		color: var(--text-muted);
-	}
-
-	.doc-chip:hover .doc-chip-type {
-		color: var(--accent);
-	}
-
-	.doc-chip-name {
-		color: var(--text-muted);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		max-width: 16rem;
-	}
-
-	.doc-chip:hover .doc-chip-name {
-		color: var(--accent);
-	}
-
 	.note-meta {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
+		flex-wrap: wrap;
+		align-items: center;
 		gap: var(--space-2);
-		flex-shrink: 0;
+		margin-top: var(--space-2);
+		min-width: 0;
 	}
 
 	.note-date {
-		font-size: var(--text-xs);
-		color: var(--text-subtle);
+		font-size: var(--text-sm);
+		color: var(--text-muted);
 		white-space: nowrap;
-		font-family: var(--font-mono);
 		font-variant-numeric: tabular-nums;
 	}
 
-	@media (max-width: 480px) {
-		.note-card {
-			flex-direction: column;
-			gap: var(--space-2);
-		}
-
-		.note-meta {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
-			width: 100%;
-		}
+	.note-meta .chip {
+		max-width: min(100%, 18rem);
 	}
+
 	.timeline-month-name::first-letter {
 		text-transform: uppercase;
 	}

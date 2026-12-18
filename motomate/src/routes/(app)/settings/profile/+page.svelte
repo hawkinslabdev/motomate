@@ -484,7 +484,7 @@
 	.input {
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 8px;
+		border-radius: var(--control-radius);
 		background: var(--bg-subtle);
 		color: var(--text);
 		font-size: max(1rem, 16px);
@@ -537,11 +537,12 @@
 	}
 	.btn-primary {
 		align-self: flex-start;
+		min-height: var(--control-h);
 		padding: 0.5rem 1rem;
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
@@ -552,6 +553,11 @@
 	.btn-primary:disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
+	}
+	@media (max-width: 640px) {
+		.btn-primary {
+			align-self: stretch;
+		}
 	}
 
 	/* User avatar button; mirrors .vehicle-avatar */

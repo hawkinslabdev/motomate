@@ -349,6 +349,7 @@
 				"cost": "Custo {optional}",
 				"notes": "Notas",
 				"resetCycle": "Reiniciar ciclo para {optional}",
+				"alsoResetCycle": "Reiniciar também o ciclo para",
 				"usedTracker": "Manutenção realizada para",
 				"checkToReset": "(marcar para repor)",
 				"currentReading": "Leitura atual ({unit})",
@@ -491,17 +492,33 @@
 				},
 				"report": {
 					"title": "Livro de manutenção",
-					"desc": "Descarrega uma cópia física do teu histórico de manutenção completo.",
+					"desc": "Transfere o histórico de manutenção em PDF ou CSV.",
 					"btn": "Descarregar",
 					"modal": {
 						"title": "Relatório de manutenção",
 						"desc": "Seleciona o que queres incluir no relatório. As tuas preferências são guardadas para a próxima vez.",
+						"from": "De",
+						"to": "Até",
 						"download": "Baixar PDF",
+						"downloadCsv": "Transferir CSV",
 						"downloading": "Baixando...",
 						"cancel": "Cancelar",
 						"includeFinance": "Incluir despesas",
 						"includeAttachments": "Incluir anexos",
 						"includeNotes": "Incluir notas"
+					},
+					"csv": {
+						"date": "Data",
+						"type": "Tipo",
+						"item": "Item",
+						"odometer": "Conta-quilómetros",
+						"unit": "Unidade",
+						"amount": "Valor",
+						"currency": "Moeda",
+						"notes": "Notas",
+						"typeService": "Manutenção",
+						"typeExpense": "Despesa",
+						"typeNote": "Nota"
 					},
 					"pdf": {
 						"generatedOn": "Gerado em",
@@ -672,7 +689,8 @@
 			"last": "Último {info}",
 			"notScheduled": "Não agendado",
 			"next": "Próximo {info}",
-			"reminderBadge": "lembrete"
+			"reminderBadge": "lembrete",
+			"historyCount": "{count, plural, =1 {Ver 1 registo de serviço} other {Ver # registos de serviço}}"
 		},
 		"editTracker": {
 			"sections": {
@@ -727,6 +745,7 @@
 		"subtitle": "Acompanha despesas",
 		"totalSpent": "Mostra quanto custou {name}",
 		"addExpense": "Adicionar despesa",
+		"searchPlaceholder": "Pesquisar despesas...",
 		"noCosts": "Sem custos registados",
 		"groupBy": "Agrupar por",
 		"groupCategory": "Categoria",
@@ -753,7 +772,6 @@
 		"investment": {
 			"purchasePrice": "Preço de compra",
 			"notSet": "Não definido",
-			"addHint": "Adicionar em Definições → Compra & Venda",
 			"expenses": "Despesas",
 			"totalInvested": "Total investido",
 			"soldFor": "Vendido por",
@@ -1455,6 +1473,7 @@
 	"insights": {
 		"title": "Estatísticas",
 		"subtitle": "Quantos quilómetros percorreu e quanto gastou",
+		"summary": "Percorridos {km} e gastos {cost} neste período.",
 		"vehicles": {
 			"all": "Todos os veículos"
 		},
@@ -1470,15 +1489,20 @@
 			"modDelta": "Por mês",
 			"allFleetNote": "A mostrar leituras combinadas",
 			"showServices": "Eventos de serviço",
-			"summary": "Percorridos {km} no período selecionado.",
+			"summary": "Percorridos {km} no período selecionado, ou seja, {avg} por mês.",
+			"summaryCompared": "Percorridos {km} no período selecionado, ou seja, {avg} por mês e {diff} {direction, select, more {a mais} other {a menos}} do que {range, select, 6m {nos 6 meses anteriores} 1y {no ano anterior} other {nos 2 anos anteriores}}.",
 			"viewLog": "Ver registo de manutenção"
 		},
 		"costs": {
 			"title": "Despesas",
 			"modMonthly": "Mensal",
 			"modCumulative": "Cumulativo",
+			"summary": "Gastos {cost} no período selecionado{distance, select, yes {, ou seja, {perKm} por {unit}} other {}}.",
+			"summaryCompared": "Gastos {cost} no período selecionado{distance, select, yes {, ou seja, {perKm} por {unit}} other {}} e {diff} {direction, select, more {a mais} other {a menos}} do que {range, select, 6m {nos 6 meses anteriores} 1y {no ano anterior} other {nos 2 anos anteriores}}.",
+			"entries": "{count, plural, =1 {1 registo} other {# registos}}",
 			"viewDetails": "Ver detalhes das despesas",
-			"currencyNote": "O gráfico mostra apenas {currency}. Não incluído: {excluded}."
+			"currencyNote": "O gráfico mostra apenas {currency}. Não incluído: {excluded}.",
+			"byCategory": "Por categoria"
 		},
 		"empty": {
 			"title": "Sem dados ainda",
@@ -1506,6 +1530,7 @@
 		"blockquote": "Citação",
 		"codeBlock": "Bloco de código",
 		"link": "Link",
-		"insertDocLink": "Inserir link do documento"
+		"insertDocLink": "Inserir link do documento",
+		"applyLink": "Aplicar"
 	}
 }

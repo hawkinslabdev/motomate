@@ -92,7 +92,7 @@
 		}
 	});
 
-	function openSheet(kind: 'service' | 'odometer' | 'note') {
+	function openSheet(kind: 'service' | 'odometer' | 'note', preselect: string[] = []) {
 		menuOpen = false;
 		if (kind === 'service') {
 			sheet.openSheet(ServiceLogForm, $_('vehicle.forms.logService'), {
@@ -101,7 +101,8 @@
 				currentOdometer: data.vehicle.current_odometer,
 				today,
 				trackers: data.trackers,
-				allDocs: data.allDocs ?? []
+				allDocs: data.allDocs ?? [],
+				preselect
 			});
 		} else if (kind === 'odometer') {
 			sheet.openSheet(OdometerForm, updateReadingTitle, {
@@ -769,9 +770,13 @@
 								</div>
 							{/if}
 						</div>
-						<a href="/vehicles/{data.vehicle.id}/maintenance?log={t.id}" class="upcoming-log-link">
+						<button
+							type="button"
+							class="upcoming-log-link"
+							onclick={() => openSheet('service', [t.id])}
+						>
 							{$_('vehicle.detail.logLink')}
-						</a>
+						</button>
 					</div>
 				{/each}
 			</div>
@@ -1307,7 +1312,7 @@
 		border: 1px solid var(--border-strong);
 		border-radius: 8px;
 		box-shadow: 0 4px 16px color-mix(in srgb, var(--text) 12%, transparent);
-		z-index: 20;
+		z-index: 41;
 		min-width: 176px;
 		padding: 0.375rem;
 		display: flex;
@@ -1362,7 +1367,7 @@
 	.add-menu-backdrop {
 		position: fixed;
 		inset: 0;
-		z-index: 10;
+		z-index: 40;
 	}
 	.add-menu-dropdown {
 		position: absolute;
@@ -1372,7 +1377,7 @@
 		border: 1px solid var(--border-strong);
 		border-radius: 8px;
 		box-shadow: 0 4px 16px color-mix(in srgb, var(--text) 12%, transparent);
-		z-index: 20;
+		z-index: 41;
 		min-width: 240px;
 		padding: 0.375rem;
 		display: flex;
@@ -1448,18 +1453,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0.875rem 0.875rem 0.875rem var(--space-3);
+		padding: 0.875rem 0;
 		border-bottom: 1px solid var(--border);
-		border-left: 3px solid transparent;
 	}
 	.upcoming-card:first-child {
 		border-top: 1px solid var(--border);
-	}
-	.upcoming-card--overdue {
-		border-left-color: var(--status-overdue);
-	}
-	.upcoming-card--due {
-		border-left-color: var(--status-due);
 	}
 
 	.upcoming-body {
@@ -1497,14 +1495,20 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.upcoming-log-link {
+		font-family: inherit;
+		background: none;
+		cursor: pointer;
 		font-size: var(--text-xs);
 		font-weight: 500;
 		color: var(--text-subtle);
 		text-decoration: none;
 		white-space: nowrap;
 		flex-shrink: 0;
-		padding: 0.25rem 0.625rem;
-		border-radius: 4px;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.875rem;
+		border-radius: 10px;
 		border: 1px solid var(--border);
 		transition:
 			color 0.1s,
@@ -1659,11 +1663,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 36px;
-		height: 36px;
+		width: var(--control-icon);
+		height: var(--control-icon);
 		background: none;
 		border: 1px solid transparent;
-		border-radius: 6px;
+		border-radius: var(--control-radius);
 		color: var(--text-subtle);
 		font-size: 1rem;
 		cursor: pointer;
@@ -1755,8 +1759,6 @@
 	@media (max-width: 480px) {
 		.entry-menu-btn {
 			opacity: 1;
-			width: 44px;
-			height: 44px;
 		}
 	}
 

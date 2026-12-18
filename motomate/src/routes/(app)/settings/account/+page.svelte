@@ -460,7 +460,7 @@
 	.input {
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 8px;
+		border-radius: var(--control-radius);
 		background: var(--bg-subtle);
 		color: var(--text);
 		font-size: max(1rem, 16px);
@@ -479,7 +479,7 @@
 		background: none;
 		color: var(--text);
 		border: 1px solid var(--border-strong);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
@@ -546,7 +546,7 @@
 		align-items: center;
 		justify-content: center;
 		color: var(--text-subtle);
-		border-radius: 0 7px 7px 0;
+		border-radius: 0 calc(var(--control-radius) - 1px) calc(var(--control-radius) - 1px) 0;
 		border-left: 1px solid var(--border);
 		transition:
 			color 0.15s,
@@ -612,12 +612,12 @@
 		background: none;
 		border: 1px solid var(--status-overdue);
 		color: var(--status-overdue);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
 		white-space: nowrap;
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 	.btn-danger:hover:not(:disabled) {
 		background: color-mix(in srgb, var(--status-overdue) 8%, transparent);

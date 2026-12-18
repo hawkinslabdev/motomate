@@ -19,7 +19,6 @@ import {
 	normalizeWorkflowTrigger
 } from './triggers.js';
 import {
-	getCooldownHours,
 	parseFiredAtMap,
 	cooldownKey,
 	isQuietHour,
@@ -27,7 +26,10 @@ import {
 	activeCooldowns,
 	isCalendarDay,
 	daysUntilDate,
-	documentCooldownTarget
+	documentCooldownTarget,
+	odometerCooldownTarget,
+	firedEntry,
+	nextAllowedAt
 } from './engine-utils.js';
 import { formatLocale, formatNumber } from '#lib/utils/format.js';
 import { decryptSecret } from '#lib/server/secrets.js';
@@ -40,6 +42,7 @@ type TriggerResult = {
 	trackerStatus?: string;
 	trackerUpdatedAt?: string;
 	cooldownTarget?: string;
+	url?: string;
 };
 
 // Normalise old-format actions (array) or new-format (single object)
@@ -65,7 +68,9 @@ async function dispatchNotification(
 	notification: RuleNotification,
 	userId: string,
 	vehicleId: string | null,
-	vars: Record<string, string | number>
+	vars: Record<string, string | number>,
+	url: string,
+	episode?: string
 ): Promise<void> {
 	const user = await db.query.users.findFirst({
 		where: (u, { eq }) => eq(u.id, userId)
@@ -91,12 +96,14 @@ async function dispatchNotification(
 
 	// In-app is always dispatched
 	const { dispatchInApp } = await import('./channels/inapp.js');
-	tasks.push(dispatchInApp(userId, vehicleId, title, body));
+	tasks.push(dispatchInApp(userId, vehicleId, title, body, url, episode));
 
 	// Push
 	if (channels.push?.enabled) {
 		tasks.push(
-			import('./channels/push.js').then(({ dispatchPush }) => dispatchPush(userId, title, body))
+			import('./channels/push.js').then(({ dispatchPush }) =>
+				dispatchPush(userId, title, body, url)
+			)
 		);
 	}
 
@@ -162,7 +169,13 @@ async function evalTrigger(
 			const cutoff = new Date(Date.now() - normalizedTrigger.days * 86400000);
 			const stale = new Date(lastActivity) < cutoff;
 			if (!stale) return [];
-			return [{ vars: { vehicle_name: vehicle.name, days: normalizedTrigger.days } }];
+			return [
+				{
+					cooldownTarget: odometerCooldownTarget(lastActivity),
+					url: `/vehicles/${vehicle.id}?quick=odometer`,
+					vars: { vehicle_name: vehicle.name, days: normalizedTrigger.days }
+				}
+			];
 		}
 
 		case 'calendar_date': {
@@ -181,6 +194,7 @@ async function evalTrigger(
 				if (daysUntil >= 0 && daysUntil <= normalizedTrigger.daysBefore) {
 					results.push({
 						cooldownTarget: documentCooldownTarget(doc.id, doc.expires_at),
+						url: `/vehicles/${vehicle.id}/documents?highlight=${doc.id}`,
 						vars: {
 							vehicle_name: vehicle.name,
 							days_remaining: daysUntil,
@@ -206,6 +220,7 @@ async function evalTrigger(
 				const tracker_name = tracker.template?.name ?? '';
 				const base = {
 					trackerId: tracker.id,
+					url: `/vehicles/${vehicle.id}/maintenance?log=${tracker.id}#tracker-${tracker.id}`,
 					trackerState: tracker.state as Record<string, unknown>,
 					trackerStatus: tracker.status,
 					trackerUpdatedAt: tracker.updated_at
@@ -311,18 +326,27 @@ async function runChecks(userId?: string): Promise<{ evaluated: number; fired: n
 					const notifiedBy = (result.trackerState?.notified_by ?? {}) as Record<string, string>;
 					if (notifiedBy[rule.id]) continue;
 				} else {
-					const firedAtMap = parseFiredAtMap(rule.last_triggered_at);
-					const key = cooldownKey(vehicle.id, result.cooldownTarget);
-					const lastFired = firedAtMap[key];
-					if (lastFired) {
-						const hoursSince = (Date.now() - new Date(lastFired).getTime()) / 3_600_000;
-						if (hoursSince < getCooldownHours(rule.trigger)) continue;
+					const entry = firedEntry(
+						parseFiredAtMap(rule.last_triggered_at),
+						vehicle.id,
+						result.cooldownTarget
+					);
+					if (entry) {
+						if (Date.now() < nextAllowedAt(rule.trigger, entry)) continue;
 					}
 				}
 
 				fired++;
+				const key = cooldownKey(vehicle.id, result.cooldownTarget);
 				const notification = normaliseActions(rule.actions);
-				await dispatchNotification(notification, rule.user_id, vehicle.id, result.vars);
+				await dispatchNotification(
+					notification,
+					rule.user_id,
+					vehicle.id,
+					result.vars,
+					result.url ?? `/vehicles/${vehicle.id}`,
+					result.trackerId ? undefined : `${rule.id}:${key}`
+				);
 
 				if (result.trackerId) {
 					const currentState = result.trackerState ?? {};
@@ -343,11 +367,17 @@ async function runChecks(userId?: string): Promise<{ evaluated: number; fired: n
 							)
 						);
 				} else {
-					const firedAt = new Date().toISOString();
-					const key = cooldownKey(vehicle.id, result.cooldownTarget);
+					const map = parseFiredAtMap(rule.last_triggered_at);
+					const n = (firedEntry(map, vehicle.id, result.cooldownTarget)?.n ?? 0) + 1;
+					const kept = activeCooldowns(rule.last_triggered_at, rule.trigger);
+					if (result.cooldownTarget?.startsWith('odo:')) {
+						for (const k of Object.keys(kept)) {
+							if (k === vehicle.id || k.startsWith(`${vehicle.id}/odo:`)) delete kept[k];
+						}
+					}
 					const updatedJson = JSON.stringify({
-						...activeCooldowns(rule.last_triggered_at, getCooldownHours(rule.trigger)),
-						[key]: firedAt
+						...kept,
+						[key]: { at: new Date().toISOString(), n }
 					});
 					rule.last_triggered_at = updatedJson;
 					await db

@@ -674,11 +674,12 @@
 		flex-wrap: wrap;
 	}
 	.save-btn {
+		min-height: var(--control-h);
 		padding: 0.5rem 1rem;
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
@@ -1013,5 +1014,10 @@
 	}
 	.exclude-row .toggle-btn::after {
 		content: none;
+	}
+	@media (max-width: 640px) {
+		.save-btn {
+			width: 100%;
+		}
 	}
 </style>

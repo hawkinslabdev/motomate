@@ -34,10 +34,12 @@
 		display: flex;
 		flex-wrap: wrap;
 		background: var(--bg-muted);
-		border-radius: 8px;
+		border-radius: var(--control-radius);
 		padding: 2px;
 		gap: 2px;
 		min-width: 0;
+		min-height: var(--control-h);
+		box-sizing: border-box;
 	}
 
 	.view-btn {
@@ -54,6 +56,9 @@
 			color 0.15s;
 		flex: 1 1 auto;
 		min-width: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	.view-btn:hover {

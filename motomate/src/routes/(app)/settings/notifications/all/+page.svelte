@@ -7,6 +7,7 @@
 	import { formatDateTime } from '#lib/utils/format.js';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
+	import { notificationHref } from '#lib/utils/notification.js';
 
 	let { data }: { data: PageData } = $props();
 
@@ -92,11 +93,16 @@
 	<EmptyState road={false} title={$_('settings.notifications.empty')} />
 {:else}
 	<div class="notif-list">
-		{#each data.notifications as n}
+		{#each data.notifications as n (n.id)}
+			{@const href = notificationHref(n)}
 			<div class="notif-row" class:notif-row--unread={!n.read_at}>
 				<div class="notif-dot" class:notif-dot--unread={!n.read_at}></div>
 				<div class="notif-body">
-					<div class="notif-title">{n.title}</div>
+					{#if href}
+						<a class="notif-title notif-link" {href}>{n.title}</a>
+					{:else}
+						<div class="notif-title">{n.title}</div>
+					{/if}
 					<div class="notif-text">{n.body}</div>
 					<div class="notif-time">{formatNotifDate(n.created_at)}</div>
 				</div>
@@ -271,6 +277,7 @@
 	.notif-body {
 		flex: 1;
 		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.notif-title {
 		font-size: var(--text-sm);
@@ -279,6 +286,13 @@
 	}
 	.notif-row--unread .notif-title {
 		font-weight: 600;
+	}
+	.notif-link {
+		display: block;
+		text-decoration: none;
+	}
+	.notif-link:hover {
+		color: var(--accent);
 	}
 	.notif-text {
 		font-size: var(--text-sm);

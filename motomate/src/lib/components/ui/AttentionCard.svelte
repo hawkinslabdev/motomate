@@ -6,88 +6,95 @@
 		vehicleName,
 		taskName,
 		detail,
-		href
+		onlog
 	}: {
 		status: 'due' | 'overdue';
 		vehicleName: string;
 		taskName: string;
 		detail: string;
-		href: string;
+		onlog: () => void;
 	} = $props();
 </script>
 
-<a {href} class="attention-card attention-card--{status}">
-	<div class="card-body">
-		<div class="card-vehicle">{vehicleName}</div>
-		<div class="card-task">{taskName}</div>
-		<div class="card-detail">{detail}</div>
-	</div>
-	<div class="card-cta" aria-hidden="true">→</div>
-</a>
+<button type="button" class="attention-card attention-card--{status}" onclick={onlog}>
+	<span class="card-body">
+		<span class="card-task">{taskName}</span>
+		<span class="card-meta">
+			{vehicleName} · <span class="card-detail">{detail}</span>
+		</span>
+	</span>
+	<span class="card-log">{$_('vehicle.detail.logLink')}</span>
+</button>
 
 <style>
 	.attention-card {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: 0.875rem 1.25rem;
+		gap: var(--space-4);
+		width: 100%;
+		padding: var(--space-3) var(--space-4);
+		font: inherit;
+		text-align: left;
+		--tone: var(--status-due);
+		background: var(--bg-subtle);
 		border: 1px solid var(--border);
-		border-radius: 8px;
-		text-decoration: none;
-		transition:
-			background 0.15s,
-			border-color 0.15s;
-	}
-	.attention-card--due {
-		background: color-mix(in srgb, var(--status-due) 6%, var(--bg));
-		border-color: color-mix(in srgb, var(--status-due) 35%, var(--border));
+		border-radius: 10px;
+		cursor: pointer;
+		transition: border-color 0.15s;
 	}
 	.attention-card--overdue {
-		background: color-mix(in srgb, var(--status-overdue) 6%, var(--bg));
-		border-color: color-mix(in srgb, var(--status-overdue) 35%, var(--border));
+		--tone: var(--status-overdue);
 	}
-	.attention-card--due:hover {
-		background: color-mix(in srgb, var(--status-due) 10%, var(--bg));
+	.attention-card:hover {
+		border-color: var(--border-strong);
 	}
-	.attention-card--overdue:hover {
-		background: color-mix(in srgb, var(--status-overdue) 10%, var(--bg));
+	.card-detail {
+		color: var(--tone);
 	}
-
+	.card-body {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+	}
 	.attention-card:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
 	}
-
-	.card-body {
-		flex: 1;
-		min-width: 0;
-	}
-	.card-vehicle {
-		font-size: var(--text-sm);
-		font-weight: 500;
-		color: var(--text-muted);
-		margin-bottom: 0.125rem;
-	}
 	.card-task {
 		font-size: var(--text-base);
-		font-weight: 600;
+		font-weight: 500;
+		line-height: var(--leading-snug);
 		color: var(--text);
 	}
-	.card-detail {
+	.attention-card:hover .card-task {
+		color: var(--accent);
+	}
+	.card-meta {
 		font-size: var(--text-sm);
-		font-weight: 400;
-		margin-top: 0.125rem;
+		color: var(--text-muted);
 	}
-	.attention-card--due .card-detail {
-		color: var(--status-due);
-	}
-	.attention-card--overdue .card-detail {
-		color: var(--status-overdue);
-	}
-
-	.card-cta {
-		font-size: var(--text-base);
-		color: var(--text-subtle);
+	.card-log {
 		flex-shrink: 0;
+		min-height: var(--control-h, 36px);
+		padding: 0 0.875rem;
+		font-family: inherit;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		white-space: nowrap;
+		color: var(--text);
+		background: var(--bg);
+		border: 1px solid var(--border);
+		border-radius: var(--control-radius, 8px);
+		display: inline-flex;
+		align-items: center;
+		transition:
+			border-color 0.15s,
+			color 0.15s;
+	}
+	.attention-card:hover .card-log {
+		border-color: var(--accent);
+		color: var(--accent);
 	}
 </style>

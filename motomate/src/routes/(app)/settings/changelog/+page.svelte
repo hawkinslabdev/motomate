@@ -113,7 +113,7 @@
 					{#each block.entries as entry, i (i)}
 						<li class="entry">
 							{#if entry.category}
-								<span class="category-tag">{entry.category}</span>
+								<span class="chip chip-label category-tag">{entry.category}</span>
 							{:else}
 								<span class="entry-dot" aria-hidden="true">·</span>
 							{/if}
@@ -248,15 +248,6 @@
 	}
 
 	.category-tag {
-		display: inline-block;
-		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--text-muted);
-		background: var(--bg-muted);
-		border: 1px solid var(--border);
-		border-radius: 4px;
-		padding: 0.1rem 0.4rem;
-		white-space: nowrap;
 		flex-shrink: 0;
 	}
 

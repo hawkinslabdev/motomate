@@ -11,6 +11,7 @@
 	import { DEFAULT_ODOMETER_UNIT, isDistanceUnit } from '#lib/utils/measurement.js';
 	import { defaultVehicleEmoji } from '#lib/utils/vehicle-avatar.js';
 	import NotificationBell from '#lib/components/ui/NotificationBell.svelte';
+	import { notificationHref } from '#lib/utils/notification.js';
 	import Toast from '#lib/components/ui/Toast.svelte';
 	import ShortcutsModal from '#lib/components/ui/ShortcutsModal.svelte';
 	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
@@ -133,8 +134,7 @@
 	}
 
 	function notifHref(item: NotifItem): string {
-		if (item.data?.url) return item.data.url;
-		return item.vehicle_id ? `/vehicles/${item.vehicle_id}` : '/settings/notifications/all';
+		return notificationHref(item) ?? '/settings/notifications/all';
 	}
 
 	async function dismissNotif(item: NotifItem) {
@@ -1408,7 +1408,6 @@
 		position: relative;
 		padding: 0.625rem 0.875rem;
 		border-bottom: 1px solid var(--border);
-		border-left: 3px solid transparent;
 		display: flex;
 		flex-direction: column;
 		gap: 0.2rem;
@@ -1416,9 +1415,6 @@
 	}
 	.notif-item:last-child {
 		border-bottom: none;
-	}
-	.notif-item--unread {
-		border-left-color: var(--accent);
 	}
 
 	.notif-hit {

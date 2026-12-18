@@ -1,15 +1,16 @@
 <script lang="ts">
-	import { DOC_TYPES } from '#lib/db/schema.js';
-	import { reveal } from '#lib/utils/reveal.js';
 	import { untrack } from 'svelte';
-	import { enhance } from '$app/forms';
-	import { SvelteSet } from 'svelte/reactivity';
+	import { enhance, deserialize } from '$app/forms';
+	import { invalidateAll } from '$app/navigation';
 	import { sheet } from '#lib/stores/sheet.svelte.js';
 	import { drafts } from '#lib/stores/drafts.svelte.js';
 	import { _, waitLocale } from '#lib/i18n/index.js';
 	import { getMeasurementUnitTranslationKey } from '#lib/utils/measurement.js';
 	import type { ActiveTracker, TaskTemplate } from '#lib/db/schema.js';
 	import DraftBanner from '#lib/components/ui/DraftBanner.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import TrackerResetList from './TrackerResetList.svelte';
+	import ServiceAttachments from './ServiceAttachments.svelte';
 
 	type Tracker = ActiveTracker & { template: TaskTemplate };
 	interface DocRecord {
@@ -24,7 +25,9 @@
 		today,
 		trackers,
 		allDocs = [],
-		vehicleId
+		vehicleId,
+		preselect = [],
+		action = '?/logService'
 	}: {
 		odometerUnit: 'km' | 'mi' | 'h';
 		currentOdometer: number;
@@ -32,6 +35,8 @@
 		trackers: Tracker[];
 		allDocs?: DocRecord[];
 		vehicleId?: string;
+		preselect?: string[];
+		action?: string;
 	} = $props();
 
 	$effect(() => {
@@ -52,16 +57,20 @@
 	let odoAtService = $state(
 		untrack(() => (_initDraft?.fields.odometer_at_service as string) ?? String(currentOdometer))
 	);
-	let notesValue = $state(untrack(() => (_initDraft?.fields.notes as string) ?? ''));
+	let notesValue = $state(
+		untrack(
+			() =>
+				(_initDraft?.fields.notes as string) ??
+				trackers.find((t) => t.id === preselect[0])?.template.name ??
+				''
+		)
+	);
 	let remarkValue = $state(untrack(() => (_initDraft?.fields.remark as string) ?? ''));
 	let costValue = $state(untrack(() => (_initDraft?.fields.cost as string) ?? ''));
 	let showDraftBanner = $state(!!_initDraft);
 
 	let submitting = $state(false);
 	let attachFile = $state<File | null>(null);
-	let attachType = $state('service');
-	let showLinkNew = $state(false);
-	let newLinkedDocIds = new SvelteSet<string>();
 
 	function saveDraft() {
 		if (!vehicleId) return;
@@ -79,6 +88,31 @@
 		);
 		sheet.hint = $_('draft.autosaved');
 	}
+	const skipTarget = $derived(
+		vehicleId && preselect.length === 1 ? trackers.find((t) => t.id === preselect[0]) : undefined
+	);
+	let confirmSkip = $state(false);
+	let skipping = $state(false);
+
+	async function skip() {
+		if (!skipTarget) return;
+		skipping = true;
+		const body = new FormData();
+		body.set('tracker_id', skipTarget.id);
+		const res = await fetch(`/vehicles/${vehicleId}/maintenance?/skipTracker`, {
+			method: 'POST',
+			headers: { accept: 'application/json', 'x-sveltekit-action': 'true' },
+			body
+		});
+		const result = deserialize(await res.text());
+		skipping = false;
+		confirmSkip = false;
+		if (result.type === 'success') {
+			await invalidateAll();
+			sheet.closeSheet();
+		}
+	}
+
 	function discardDraft() {
 		if (vehicleId) drafts.clear(vehicleId, 'service');
 		showDraftBanner = false;
@@ -89,40 +123,18 @@
 		costValue = '';
 		attachFile = null;
 	}
-
-	const docTypeEntries = DOC_TYPES.filter((t) => t !== 'route').map((t) => [
-		t,
-		'documents.types.' + t
-	]);
-
-	const docMap = $derived(new Map(allDocs.map((d) => [d.id, d])));
-
-	function handleAttachPick(e: Event) {
-		const input = e.target as HTMLInputElement;
-		attachFile = input.files?.[0] ?? null;
-		saveDraft();
-	}
-	function clearAttach() {
-		attachFile = null;
-		saveDraft();
-	}
-	function toggleLink(id: string) {
-		if (newLinkedDocIds.has(id)) newLinkedDocIds.delete(id);
-		else newLinkedDocIds.add(id);
-	}
 </script>
 
 <form
 	method="POST"
-	action="?/logService"
+	{action}
 	enctype="multipart/form-data"
 	class="form"
 	use:enhance={({ formData }) => {
 		if (attachFile) formData.set('attachment_file', attachFile);
-		for (const id of newLinkedDocIds) formData.append('linked_doc_id', id);
 		submitting = true;
 		return async ({ result, update }) => {
-			await update();
+			await update({ navigate: false });
 			submitting = false;
 			if (result.type === 'success') {
 				if (vehicleId) drafts.clear(vehicleId, 'service');
@@ -165,34 +177,7 @@
 	</div>
 
 	{#if trackers.length > 0}
-		<fieldset class="tracker-select">
-			<legend class="field-label">
-				{$_('vehicle.forms.fields.resetCycle', {
-					values: { optional: $_('vehicle.forms.fields.checkToReset') }
-				})}
-			</legend>
-			<div class="tracker-checkboxes">
-				{#each trackers as t (t.id)}
-					<label class="tracker-checkbox">
-						<input type="checkbox" name="reset_trackers" value={t.id} />
-						<span class="tracker-check-label">
-							<span class="tracker-check-name">{t.template.name}</span>
-							{#if (t as any).reminder_only}
-								<span class="tracker-check-status">{$_('maintenance.tracker.reminderBadge')}</span>
-							{:else if t.status === 'due'}
-								<span class="tracker-check-status tracker-check-status--due">
-									{$_('maintenance.tracker.status.due')}
-								</span>
-							{:else if t.status === 'overdue'}
-								<span class="tracker-check-status tracker-check-status--overdue">
-									{$_('maintenance.tracker.status.overdue')}
-								</span>
-							{/if}
-						</span>
-					</label>
-				{/each}
-			</div>
-		</fieldset>
+		<TrackerResetList {trackers} name="reset_trackers" {preselect} />
 	{/if}
 
 	<label class="field">
@@ -239,138 +224,36 @@
 		/>
 	</label>
 
-	<div class="form-attachments">
-		<span class="field-label">
-			{$_('vehicle.forms.fields.attachments', {
-				values: { optional: $_('common.optional') }
-			})}
-		</span>
-		<div class="attach-actions">
-			{#if attachFile}
-				<span class="doc-chip">
-					<span class="doc-chip-name">{attachFile.name}</span>
-					<button
-						type="button"
-						class="doc-chip-remove"
-						onclick={clearAttach}
-						aria-label={$_('common.remove')}
-					>
-						×
-					</button>
-				</span>
-				<select name="attachment_type" class="input attach-type" bind:value={attachType}>
-					{#each docTypeEntries as [val, key] (val)}
-						<option value={val}>{$_(key)}</option>
-					{/each}
-				</select>
-			{:else}
-				<label class="attach-action-btn">
-					<svg
-						width="13"
-						height="13"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path
-							d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"
-						/>
-					</svg>
-					{$_('vehicle.forms.attachFile')}
-					<input
-						type="file"
-						class="attach-file-input"
-						accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
-						onchange={handleAttachPick}
-					/>
-				</label>
-			{/if}
-			<button type="button" class="attach-action-btn" onclick={() => (showLinkNew = !showLinkNew)}>
-				<svg
-					width="13"
-					height="13"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path
-						d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-					/>
-				</svg>
-				{$_('vehicle.forms.linkDocument')}
-			</button>
-		</div>
-		{#if showLinkNew}
-			<div class="link-picker" {@attach reveal}>
-				<div class="link-picker-header">
-					<span class="link-picker-title">{$_('vehicle.forms.attachments.pickerTitle')}</span>
-					<button type="button" class="link-picker-close" onclick={() => (showLinkNew = false)}>
-						×
-					</button>
-				</div>
-				{#if allDocs.length === 0}
-					<p class="link-picker-empty">{$_('vehicle.forms.attachments.noDocuments')}</p>
-				{:else}
-					<ul class="link-picker-list">
-						{#each allDocs as doc (doc.id)}
-							<li>
-								<label class="link-picker-item link-picker-item--check">
-									<input
-										type="checkbox"
-										checked={newLinkedDocIds.has(doc.id)}
-										onchange={() => toggleLink(doc.id)}
-									/>
-									<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
-									<span class="link-picker-item-name">{doc.name}</span>
-								</label>
-							</li>
-						{/each}
-					</ul>
-				{/if}
-			</div>
-		{/if}
-		{#if newLinkedDocIds.size > 0}
-			<div class="attach-chips">
-				{#each [...newLinkedDocIds] as id (id)}
-					{@const doc = docMap.get(id)}
-					{#if doc}
-						<span class="doc-chip">
-							<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
-							<span class="doc-chip-name">
-								{doc.name.length > 24 ? doc.name.slice(0, 24) + '…' : doc.name}
-							</span>
-							<button
-								type="button"
-								class="doc-chip-remove"
-								onclick={() => toggleLink(id)}
-								aria-label={$_('common.remove')}
-							>
-								×
-							</button>
-						</span>
-					{/if}
-				{/each}
-			</div>
-		{/if}
-	</div>
+	<ServiceAttachments {allDocs} bind:file={attachFile} onchange={saveDraft} />
 
 	<div class="form-actions">
 		<button type="submit" class="btn-primary" disabled={submitting}>
 			{submitting ? $_('common.saving') : $_('vehicle.forms.submit.service')}
 		</button>
+		{#if skipTarget}
+			<button type="button" class="btn-ghost" onclick={() => (confirmSkip = true)}>
+				{$_('maintenance.skip.button')}
+			</button>
+		{/if}
 		<button type="button" class="btn-ghost" onclick={() => sheet.closeSheet()}>
 			{$_('common.cancel')}
 		</button>
 	</div>
 </form>
+
+{#if confirmSkip && skipTarget}
+	<ConfirmDialog
+		open={true}
+		title={$_('maintenance.skip.title', { values: { name: skipTarget.template.name } })}
+		description={$_('maintenance.skip.description')}
+		confirmLabel={$_('maintenance.skip.confirm')}
+		cancelLabel={$_('maintenance.skip.cancel')}
+		danger={false}
+		loading={skipping}
+		onconfirm={skip}
+		onclose={() => (confirmSkip = false)}
+	/>
+{/if}
 
 <style>
 	.form {
@@ -401,12 +284,12 @@
 	.input {
 		padding: 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg);
 		color: var(--text);
 		font-size: var(--text-md);
 		width: 100%;
-		min-height: 48px;
+		min-height: var(--field-h);
 		box-sizing: border-box;
 	}
 
@@ -425,216 +308,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.tracker-select {
-		border: 1px solid var(--border-input);
-		border-radius: 10px;
-		padding: var(--space-3);
-		margin: 0;
-	}
-
-	.tracker-checkboxes {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2);
-		margin-top: var(--space-2);
-	}
-
-	.tracker-checkbox {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		cursor: pointer;
-	}
-
-	.tracker-check-label {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		flex: 1;
-	}
-
-	.tracker-check-name {
-		font-size: var(--text-sm);
-		color: var(--text);
-	}
-
-	.tracker-check-status {
-		font-size: var(--text-xs);
-		color: var(--text-muted);
-		background: var(--bg-muted);
-		border: 1px solid var(--border);
-		border-radius: 4px;
-		padding: 0.1rem 0.4rem;
-	}
-
-	.tracker-check-status--due {
-		color: var(--status-due);
-		border-color: color-mix(in srgb, var(--status-due) 30%, transparent);
-		background: color-mix(in srgb, var(--status-due) 8%, var(--bg));
-	}
-
-	.tracker-check-status--overdue {
-		color: var(--status-overdue);
-		border-color: color-mix(in srgb, var(--status-overdue) 30%, transparent);
-		background: color-mix(in srgb, var(--status-overdue) 8%, var(--bg));
-	}
-
-	.form-attachments {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2);
-	}
-
-	.attach-actions {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2);
-	}
-
-	.attach-action-btn {
-		display: flex;
-		align-items: center;
-		gap: 0.375rem;
-		padding: 0.375rem 0.625rem;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		background: none;
-		cursor: pointer;
-		font-size: var(--text-sm);
-		color: var(--text-muted);
-		width: 100%;
-	}
-
-	.attach-action-btn:hover {
-		background: var(--bg-muted);
-		color: var(--text);
-	}
-
-	.attach-file-input {
-		display: none;
-	}
-
-	.attach-type {
-		min-height: 36px;
-		padding: 0.375rem 0.5rem;
-	}
-
-	.attach-chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-
-	.doc-chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		background: var(--bg-muted);
-		border: 1px solid var(--border);
-		border-radius: 6px;
-		padding: 0.25rem 0.5rem;
-		font-size: var(--text-xs);
-	}
-
-	.doc-chip-name {
-		font-size: var(--text-xs);
-		color: var(--text);
-		max-width: 140px;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.doc-chip-type {
-		font-size: var(--text-xs);
-		color: var(--text-muted);
-	}
-
-	.doc-chip-remove {
-		background: none;
-		border: none;
-		cursor: pointer;
-		color: var(--text-subtle);
-		padding: 0;
-		line-height: 1;
-		font-size: 1rem;
-	}
-
-	.doc-chip-remove:hover {
-		color: var(--status-overdue);
-	}
-
-	.link-picker {
-		border: 1px solid var(--border);
-		border-radius: 10px;
-		overflow: hidden;
-	}
-
-	.link-picker-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0.625rem var(--space-3);
-		border-bottom: 1px solid var(--border);
-		background: var(--bg-subtle);
-	}
-
-	.link-picker-title {
-		font-size: var(--text-sm);
-		font-weight: 500;
-		color: var(--text);
-	}
-
-	.link-picker-close {
-		background: none;
-		border: none;
-		cursor: pointer;
-		color: var(--text-subtle);
-		font-size: 1.125rem;
-		line-height: 1;
-		padding: 0;
-	}
-
-	.link-picker-empty {
-		padding: var(--space-3);
-		font-size: var(--text-sm);
-		color: var(--text-muted);
-		margin: 0;
-	}
-
-	.link-picker-list {
-		list-style: none;
-		margin: 0;
-		padding: var(--space-1);
-		max-height: 180px;
-		overflow-y: auto;
-	}
-
-	.link-picker-item {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		padding: 0.375rem var(--space-2);
-		border-radius: 6px;
-		cursor: pointer;
-		font-size: var(--text-sm);
-	}
-
-	.link-picker-item:hover {
-		background: var(--bg-muted);
-	}
-
-	.link-picker-item--check input {
-		accent-color: var(--accent);
-	}
-
-	.link-picker-item-name {
-		flex: 1;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
 	.form-actions {
 		display: flex;
 		gap: var(--space-3);
@@ -645,16 +318,20 @@
 		flex: 1;
 	}
 
+	.form-actions > .btn-primary {
+		flex: 2;
+	}
+
 	.btn-primary {
 		padding: 0.75rem 1.25rem;
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 
 	.btn-primary:hover {
@@ -670,12 +347,12 @@
 		padding: 0.75rem 1.25rem;
 		background: transparent;
 		border: 1px solid var(--border);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		cursor: pointer;
 		color: var(--text-muted);
-		min-height: 48px;
+		min-height: var(--field-h);
 	}
 
 	.btn-ghost:hover {

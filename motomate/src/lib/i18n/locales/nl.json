@@ -349,6 +349,7 @@
 				"cost": "Kosten {optional}",
 				"notes": "Notities",
 				"resetCycle": "Cyclus resetten voor {optional}",
+				"alsoResetCycle": "Ook cyclus resetten voor",
 				"usedTracker": "Onderhoud uitgevoerd voor",
 				"checkToReset": "(vink aan om te resetten)",
 				"currentReading": "Huidige stand ({unit})",
@@ -491,17 +492,33 @@
 				},
 				"report": {
 					"title": "Onderhoudsboekje",
-					"desc": "Download een fysiek kopie van jouw volledige onderhoudshistorie.",
+					"desc": "Downloadt de onderhoudsgeschiedenis als PDF of CSV.",
 					"btn": "Downloaden",
 					"modal": {
 						"title": "Onderhoudsrapport",
 						"desc": "Selecteer wat je wil opnemen in het rapport. We slaan jouw voorkeuren op voor de volgende keer.",
+						"from": "Van",
+						"to": "Tot en met",
 						"download": "PDF downloaden",
+						"downloadCsv": "CSV downloaden",
 						"downloading": "Bezig...",
 						"cancel": "Annuleren",
 						"includeFinance": "Uitgaven meenemen",
 						"includeAttachments": "Bijlagen meenemen",
 						"includeNotes": "Notities meenemen"
+					},
+					"csv": {
+						"date": "Datum",
+						"type": "Soort",
+						"item": "Onderdeel",
+						"odometer": "Kilometerstand",
+						"unit": "Eenheid",
+						"amount": "Bedrag",
+						"currency": "Valuta",
+						"notes": "Notities",
+						"typeService": "Onderhoud",
+						"typeExpense": "Uitgave",
+						"typeNote": "Notitie"
 					},
 					"pdf": {
 						"generatedOn": "Gegenereerd op",
@@ -672,7 +689,8 @@
 			"logNow": "Onderhoud registreren",
 			"edit": "Bewerken",
 			"delete": "Verwijderen",
-			"reminderBadge": "herinnering"
+			"reminderBadge": "herinnering",
+			"historyCount": "{count, plural, =1 {1 onderhoudsregel tonen} other {# onderhoudsregels tonen}}"
 		},
 		"editTracker": {
 			"sections": {
@@ -727,6 +745,7 @@
 		"subtitle": "Houd uitgaven bij",
 		"totalSpent": "Toont wat {name} heeft gekost",
 		"addExpense": "Uitgave toevoegen",
+		"searchPlaceholder": "Uitgaven zoeken...",
 		"noCosts": "Nog geen kosten bijgehouden",
 		"groupBy": "Groeperen op",
 		"groupCategory": "Categorie",
@@ -753,7 +772,6 @@
 		"investment": {
 			"purchasePrice": "Aankoopprijs",
 			"notSet": "Niet ingesteld",
-			"addHint": "Toevoegen in Instellingen → Koop & Verkoop",
 			"expenses": "Uitgaven",
 			"totalInvested": "Totaal geïnvesteerd",
 			"soldFor": "Verkocht voor",
@@ -1455,6 +1473,7 @@
 	"insights": {
 		"title": "Statistieken",
 		"subtitle": "Hoe ver je hebt gereden en wat je hebt uitgegeven",
+		"summary": "{km} gereden en {cost} uitgegeven in deze periode.",
 		"vehicles": {
 			"all": "Alle voertuigen"
 		},
@@ -1469,7 +1488,8 @@
 			"modOdometer": "Teller",
 			"modDelta": "Per maand",
 			"allFleetNote": "Gecombineerde afstandswaarden worden getoond",
-			"summary": "{km} gereden in de geselecteerde periode.",
+			"summary": "{km} gereden in de geselecteerde periode, dat is {avg} per maand.",
+			"summaryCompared": "{km} gereden in de geselecteerde periode, dat is {avg} per maand en {diff} {direction, select, more {meer} other {minder}} dan {range, select, 6m {de 6 maanden ervoor} 1y {het jaar ervoor} other {de 2 jaar ervoor}}.",
 			"showServices": "Servicegebeurtenissen",
 			"viewLog": "Bekijk onderhoudslogboek"
 		},
@@ -1477,8 +1497,12 @@
 			"title": "Uitgaven",
 			"modMonthly": "Maandelijks",
 			"modCumulative": "Cumulatief",
+			"summary": "{cost} uitgegeven in de geselecteerde periode{distance, select, yes {, dat is {perKm} per {unit}} other {}}.",
+			"summaryCompared": "{cost} uitgegeven in de geselecteerde periode{distance, select, yes {, dat is {perKm} per {unit}} other {}} en {diff} {direction, select, more {meer} other {minder}} dan {range, select, 6m {de 6 maanden ervoor} 1y {het jaar ervoor} other {de 2 jaar ervoor}}.",
+			"entries": "{count, plural, =1 {1 registratie} other {# registraties}}",
 			"viewDetails": "Uitgaven bekijken",
-			"currencyNote": "Grafiek toont alleen {currency}. Niet meegerekend: {excluded}."
+			"currencyNote": "Grafiek toont alleen {currency}. Niet meegerekend: {excluded}.",
+			"byCategory": "Per categorie"
 		},
 		"empty": {
 			"title": "Nog geen gegevens",
@@ -1506,6 +1530,7 @@
 		"blockquote": "Citaat",
 		"codeBlock": "Codeblok",
 		"link": "Link",
-		"insertDocLink": "Documentlink invoegen"
+		"insertDocLink": "Documentlink invoegen",
+		"applyLink": "Toepassen"
 	}
 }

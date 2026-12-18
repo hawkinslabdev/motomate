@@ -70,7 +70,7 @@
 			{/if}
 			{#if isPlanned}
 				<span class="sep">·</span>
-				<span class="planned-badge">{$_('travels.entry.planned')}</span>
+				<span class="chip chip-label">{$_('travels.entry.planned')}</span>
 			{/if}
 		</div>
 		{#if travel.remark}
@@ -130,9 +130,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-4);
-		padding: 0.875rem var(--space-2) 0.875rem var(--space-2);
+		padding: 0.875rem 0;
 		border-bottom: 1px solid var(--border);
-		border-left: 3px solid transparent;
 		transition: background 0.15s;
 	}
 	.travel-entry:first-child {
@@ -145,15 +144,10 @@
 		background: var(--bg-subtle);
 	}
 	.travel-entry--selected {
-		border-left-color: var(--accent);
 		background: color-mix(in srgb, var(--accent) 4%, var(--bg));
 	}
 	.travel-entry--selected:hover {
 		background: color-mix(in srgb, var(--accent) 6%, var(--bg));
-	}
-	.travel-entry--planned {
-		border-left-style: dashed;
-		border-left-color: var(--border-strong);
 	}
 	.entry-body {
 		flex: 1;
@@ -180,15 +174,6 @@
 	.route-badge {
 		color: var(--accent);
 	}
-	.planned-badge {
-		font-size: var(--text-xs);
-		color: var(--text-subtle);
-		border: 1px solid var(--border);
-		border-radius: 4px;
-		padding: 0.0625rem 0.375rem;
-		font-weight: 500;
-		letter-spacing: 0.02em;
-	}
 	.entry-remark {
 		font-size: var(--text-sm);
 		color: var(--text-subtle);
@@ -214,11 +199,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 36px;
-		height: 36px;
+		width: var(--control-icon);
+		height: var(--control-icon);
 		background: none;
 		border: 1px solid transparent;
-		border-radius: 6px;
+		border-radius: var(--control-radius);
 		color: var(--text-subtle);
 		cursor: pointer;
 		transition:
@@ -234,8 +219,6 @@
 	@media (max-width: 480px) {
 		.menu-btn {
 			opacity: 1;
-			width: 44px;
-			height: 44px;
 		}
 	}
 	.menu-dropdown {

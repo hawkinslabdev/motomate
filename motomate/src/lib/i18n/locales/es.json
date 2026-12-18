@@ -349,6 +349,7 @@
 				"cost": "Coste {optional}",
 				"notes": "Notas",
 				"resetCycle": "Reiniciar ciclo para {optional}",
+				"alsoResetCycle": "Reiniciar también el ciclo para",
 				"usedTracker": "Mantenimiento realizado para",
 				"checkToReset": "(marcar para reiniciar)",
 				"currentReading": "Lectura actual ({unit})",
@@ -491,17 +492,33 @@
 				},
 				"report": {
 					"title": "Libro de mantenimiento",
-					"desc": "Descarga una copia física de tu historial de mantenimiento completo.",
+					"desc": "Descarga el historial de mantenimiento en PDF o CSV.",
 					"btn": "Descargar",
 					"modal": {
 						"title": "Informe de mantenimiento",
 						"desc": "Selecciona lo que quieres incluir en el informe. Guardamos tus preferencias para la próxima vez.",
+						"from": "Desde",
+						"to": "Hasta",
 						"download": "Descargar PDF",
+						"downloadCsv": "Descargar CSV",
 						"downloading": "Descargando...",
 						"cancel": "Cancelar",
 						"includeFinance": "Incluir gastos",
 						"includeAttachments": "Incluir archivos adjuntos",
 						"includeNotes": "Incluir notas"
+					},
+					"csv": {
+						"date": "Fecha",
+						"type": "Tipo",
+						"item": "Elemento",
+						"odometer": "Odómetro",
+						"unit": "Unidad",
+						"amount": "Importe",
+						"currency": "Moneda",
+						"notes": "Notas",
+						"typeService": "Mantenimiento",
+						"typeExpense": "Gasto",
+						"typeNote": "Nota"
 					},
 					"pdf": {
 						"generatedOn": "Generado el",
@@ -672,7 +689,8 @@
 			"last": "Último {info}",
 			"notScheduled": "Sin programar",
 			"next": "Siguiente {info}",
-			"reminderBadge": "recordatorio"
+			"reminderBadge": "recordatorio",
+			"historyCount": "{count, plural, =1 {Ver 1 registro de servicio} other {Ver # registros de servicio}}"
 		},
 		"editTracker": {
 			"sections": {
@@ -727,6 +745,7 @@
 		"subtitle": "Rastrea gastos",
 		"totalSpent": "Muestra lo que ha costado {name}",
 		"addExpense": "Añadir gasto",
+		"searchPlaceholder": "Buscar gastos...",
 		"noCosts": "Sin costos registrados",
 		"groupBy": "Agrupar por",
 		"groupCategory": "Categoría",
@@ -753,7 +772,6 @@
 		"investment": {
 			"purchasePrice": "Precio de compra",
 			"notSet": "No establecido",
-			"addHint": "Añadir en Configuración → Compra & Venta",
 			"expenses": "Gastos",
 			"totalInvested": "Total invertido",
 			"soldFor": "Vendido por",
@@ -1455,6 +1473,7 @@
 	"insights": {
 		"title": "Estadísticas",
 		"subtitle": "Cuánto has rodado y qué has gastado",
+		"summary": "Has recorrido {km} y gastado {cost} en este periodo.",
 		"vehicles": {
 			"all": "Todos los vehículos"
 		},
@@ -1469,7 +1488,8 @@
 			"modOdometer": "Odómetro",
 			"modDelta": "Por mes",
 			"allFleetNote": "Mostrando lecturas combinadas",
-			"summary": "Has recorrido {km} en el periodo seleccionado.",
+			"summary": "Has recorrido {km} en el periodo seleccionado, es decir, {avg} al mes.",
+			"summaryCompared": "Has recorrido {km} en el periodo seleccionado, es decir, {avg} al mes y {diff} {direction, select, more {más} other {menos}} que {range, select, 6m {los 6 meses anteriores} 1y {el año anterior} other {los 2 años anteriores}}.",
 			"showServices": "Eventos de servicio",
 			"viewLog": "Ver registro de mantenimiento"
 		},
@@ -1477,8 +1497,12 @@
 			"title": "Gastos",
 			"modMonthly": "Mensual",
 			"modCumulative": "Acumulado",
+			"summary": "Has gastado {cost} en el periodo seleccionado{distance, select, yes {, es decir, {perKm} por {unit}} other {}}.",
+			"summaryCompared": "Has gastado {cost} en el periodo seleccionado{distance, select, yes {, es decir, {perKm} por {unit}} other {}} y {diff} {direction, select, more {más} other {menos}} que {range, select, 6m {los 6 meses anteriores} 1y {el año anterior} other {los 2 años anteriores}}.",
+			"entries": "{count, plural, =1 {1 registro} other {# registros}}",
 			"viewDetails": "Ver gastos",
-			"currencyNote": "El gráfico muestra solo {currency}. No incluido: {excluded}."
+			"currencyNote": "El gráfico muestra solo {currency}. No incluido: {excluded}.",
+			"byCategory": "Por categoría"
 		},
 		"empty": {
 			"title": "Sin datos aún",
@@ -1506,6 +1530,7 @@
 		"blockquote": "Cita",
 		"codeBlock": "Bloque de código",
 		"link": "Enlace",
-		"insertDocLink": "Insertar enlace a documento"
+		"insertDocLink": "Insertar enlace a documento",
+		"applyLink": "Aplicar"
 	}
 }

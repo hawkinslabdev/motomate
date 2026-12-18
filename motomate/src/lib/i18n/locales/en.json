@@ -359,6 +359,7 @@
 				"cost": "Cost {optional}",
 				"notes": "Notes",
 				"resetCycle": "Reset cycle for {optional}",
+				"alsoResetCycle": "Also reset cycle for",
 				"usedTracker": "Maintenance done for",
 				"checkToReset": "(check to reset)",
 				"currentReading": "Current reading ({unit})",
@@ -470,17 +471,33 @@
 				},
 				"report": {
 					"title": "Maintenance report",
-					"desc": "Download a physical copy of your complete service history.",
+					"desc": "Downloads the service history as PDF or CSV.",
 					"btn": "Download",
 					"modal": {
 						"title": "Maintenance Report",
 						"desc": "Select what to include in the report. Your preferences are saved for next time.",
+						"from": "From",
+						"to": "To",
 						"download": "Download PDF",
+						"downloadCsv": "Download CSV",
 						"downloading": "Downloading...",
 						"cancel": "Cancel",
 						"includeFinance": "Include expenses",
 						"includeAttachments": "Include attachments",
 						"includeNotes": "Include notes"
+					},
+					"csv": {
+						"date": "Date",
+						"type": "Type",
+						"item": "Item",
+						"odometer": "Odometer",
+						"unit": "Unit",
+						"amount": "Amount",
+						"currency": "Currency",
+						"notes": "Notes",
+						"typeService": "Service",
+						"typeExpense": "Expense",
+						"typeNote": "Note"
 					},
 					"pdf": {
 						"generatedOn": "Generated on",
@@ -672,7 +689,8 @@
 			"edit": "Edit",
 			"delete": "Delete",
 			"notScheduled": "Not scheduled",
-			"reminderBadge": "reminder"
+			"reminderBadge": "reminder",
+			"historyCount": "{count, plural, =1 {Show 1 service entry} other {Show # service entries}}"
 		},
 		"editTracker": {
 			"sections": {
@@ -727,6 +745,7 @@
 		"subtitle": "Track expenses",
 		"totalSpent": "Shows what {name} has cost",
 		"addExpense": "Add expense",
+		"searchPlaceholder": "Search expenses...",
 		"noCosts": "No costs tracked yet",
 		"groupBy": "Group by",
 		"groupCategory": "Category",
@@ -753,7 +772,6 @@
 		"investment": {
 			"purchasePrice": "Purchase price",
 			"notSet": "Not set",
-			"addHint": "Add in Settings → Purchase & Sale",
 			"expenses": "Expenses",
 			"totalInvested": "Total invested",
 			"soldFor": "Sold for",
@@ -1455,6 +1473,7 @@
 	"insights": {
 		"title": "Insights",
 		"subtitle": "How far you've ridden and what you've spent",
+		"summary": "Ridden {km} and spent {cost} in this period.",
 		"vehicles": {
 			"all": "All vehicles"
 		},
@@ -1469,7 +1488,8 @@
 			"modOdometer": "Odometer",
 			"modDelta": "Per month",
 			"allFleetNote": "Showing combined readings",
-			"summary": "Ridden {km} in the selected period.",
+			"summary": "Ridden {km} in the selected period, that's {avg} a month.",
+			"summaryCompared": "Ridden {km} in the selected period, that's {avg} a month and {diff} {direction, select, more {more} other {less}} than {range, select, 6m {the 6 months before} 1y {the year before} other {the 2 years before}}.",
 			"showServices": "Service events",
 			"viewLog": "View maintenance log"
 		},
@@ -1477,8 +1497,12 @@
 			"title": "Spending",
 			"modMonthly": "Monthly",
 			"modCumulative": "Cumulative",
+			"summary": "Spent {cost} in the selected period{distance, select, yes {, that's {perKm} per {unit}} other {}}.",
+			"summaryCompared": "Spent {cost} in the selected period{distance, select, yes {, that's {perKm} per {unit}} other {}} and {diff} {direction, select, more {more} other {less}} than {range, select, 6m {the 6 months before} 1y {the year before} other {the 2 years before}}.",
+			"entries": "{count, plural, =1 {1 entry} other {# entries}}",
 			"viewDetails": "View spending",
-			"currencyNote": "Chart shows {currency} only. Not included: {excluded}."
+			"currencyNote": "Chart shows {currency} only. Not included: {excluded}.",
+			"byCategory": "By category"
 		},
 		"empty": {
 			"title": "No data yet",
@@ -1506,6 +1530,7 @@
 		"blockquote": "Blockquote",
 		"codeBlock": "Code block",
 		"link": "Link",
-		"insertDocLink": "Insert document link"
+		"insertDocLink": "Insert document link",
+		"applyLink": "Apply"
 	}
 }

@@ -51,7 +51,7 @@
 </div>
 
 {#snippet optionRow(key: AppearanceKey)}
-	<div class="row">
+	<div class="row" class:row--desktop-only={key === 'density'}>
 		<span class="row-label" id="{key}-label">{$_(`settings.appearance.${key}.title`)}</span>
 		<div class="seg" role="group" aria-labelledby="{key}-label">
 			{#each APPEARANCE_OPTIONS[key] as opt}
@@ -196,6 +196,11 @@
 			flex: 1;
 			justify-content: center;
 			padding: 0.5rem 0.5rem;
+		}
+	}
+	@media (max-width: 768px) {
+		.row--desktop-only {
+			display: none;
 		}
 	}
 </style>

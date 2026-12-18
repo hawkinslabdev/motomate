@@ -15,7 +15,14 @@ vi.mock('$app/env/private', () => new Proxy({ AUTH_SECRET: 'x'.repeat(32) }, { h
 
 import { eq } from 'drizzle-orm';
 import { db, sqlite } from '#lib/db/index.js';
-import { users, vehicles, workflow_rules, notifications, documents } from '#lib/db/schema.js';
+import {
+	users,
+	vehicles,
+	workflow_rules,
+	notifications,
+	documents,
+	odometer_logs
+} from '#lib/db/schema.js';
 import { runWorkflowChecks } from '#lib/workflow/engine.js';
 import { localToday, activeCooldowns } from '#lib/workflow/engine-utils.js';
 import type { RuleTrigger } from '#lib/db/schema.js';
@@ -60,7 +67,57 @@ describe('activeCooldowns', () => {
 	it('drops entries older than the cooldown', () => {
 		const now = Date.parse('2026-06-10T12:00:00Z');
 		const raw = JSON.stringify({ a: '2026-06-10T00:00:00Z', b: '2026-06-01T00:00:00Z' });
-		expect(activeCooldowns(raw, 24, now)).toEqual({ a: '2026-06-10T00:00:00Z' });
+		expect(activeCooldowns(raw, { type: 'calendar_date', month: 6, day: 10 }, now)).toEqual({
+			a: { at: '2026-06-10T00:00:00Z', n: 1 }
+		});
+	});
+
+	it('keeps expired odometer entries for their send count', () => {
+		const now = Date.parse('2027-06-10T12:00:00Z');
+		const raw = JSON.stringify({ off: { at: '2026-01-01T00:00:00Z', n: 3 } });
+		expect(activeCooldowns(raw, { type: 'no_odometer_update', days: 7 }, now)).toHaveProperty(
+			'off'
+		);
+	});
+});
+
+describe('odometer reminder steps', () => {
+	it('doubles the gap in one row and restarts after a reading', async () => {
+		await seed('u_step', 'UTC', { type: 'no_odometer_update', days: 7 });
+		const start = Date.now();
+		const at = (days: number) => {
+			vi.useFakeTimers({ toFake: ['Date'], now: new Date(start + days * 86_400_000) });
+		};
+		const fired = async () => (await runWorkflowChecks('u_step')).fired;
+
+		at(8);
+		expect(await fired()).toBe(1);
+		at(14);
+		expect(await fired()).toBe(0);
+		at(16);
+		expect(await fired()).toBe(1);
+		at(30);
+		expect(await fired()).toBe(1);
+		at(57);
+		expect(await fired()).toBe(0);
+		at(58);
+		expect(await fired()).toBe(1);
+		at(100);
+		expect(await fired()).toBe(0);
+		expect(await count('u_step')).toBe(1);
+
+		await db.insert(odometer_logs).values({
+			id: 'u_step_log',
+			vehicle_id: 'u_step_v',
+			user_id: 'u_step',
+			odometer: 1000,
+			recorded_at: new Date(start + 100 * 86_400_000).toISOString().slice(0, 10)
+		});
+		at(102);
+		expect(await fired()).toBe(0);
+		at(109);
+		expect(await fired()).toBe(1);
+		expect(await count('u_step')).toBe(2);
 	});
 });
 

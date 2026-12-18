@@ -14,10 +14,13 @@ import {
 	cooldownKey,
 	daysUntilDate,
 	documentCooldownTarget,
-	getCooldownHours,
+	firedEntry,
 	isCalendarDay,
 	localToday,
-	parseFiredAtMap
+	nextAllowedAt,
+	odometerCooldownTarget,
+	parseFiredAtMap,
+	type FiredEntry
 } from '#lib/workflow/engine-utils.js';
 import { lastOdometerActivity } from '#lib/workflow/engine.js';
 
@@ -25,13 +28,12 @@ const DAY_MS = 86_400_000;
 
 // Ready if one due target is out of cooldown; otherwise the earliest cooldown end.
 function dueTargetsInfo(
-	keys: string[],
-	firedAt: Record<string, string>,
-	cooldownMs: number,
+	entries: (FiredEntry | undefined)[],
+	trigger: RuleTrigger,
 	now: number
 ): NextFireInfo | null {
-	if (keys.length === 0) return null;
-	const ends = keys.map((key) => (firedAt[key] ? Date.parse(firedAt[key]) + cooldownMs : 0));
+	if (entries.length === 0) return null;
+	const ends = entries.map((entry) => (entry ? nextAllowedAt(trigger, entry) : 0));
 	if (ends.some((end) => end <= now)) return { kind: 'ready' };
 	return { kind: 'cooldown', until: new Date(Math.min(...ends)).toISOString() };
 }
@@ -52,7 +54,6 @@ export async function computeNextFireInfo(
 	const now = Date.now();
 	const today = localToday(timezone, new Date(now));
 	const firedAt = parseFiredAtMap(rule.last_triggered_at);
-	const cooldownMs = getCooldownHours(rule.trigger) * 3_600_000;
 
 	const excludedVehicleIds = new Set(rule.excluded_vehicle_ids);
 	const scopedVehicles = (
@@ -140,16 +141,17 @@ export async function computeNextFireInfo(
 		}
 
 		case 'no_odometer_update': {
-			const due: string[] = [];
+			const due: (FiredEntry | undefined)[] = [];
 			let soonest: number | null = null;
 			for (const vehicle of scopedVehicles) {
-				const fireAt =
-					Date.parse(await lastOdometerActivity(vehicle)) + normalizedTrigger.days * DAY_MS;
-				if (fireAt <= now) due.push(cooldownKey(vehicle.id));
+				const lastActivity = await lastOdometerActivity(vehicle);
+				const fireAt = Date.parse(lastActivity) + normalizedTrigger.days * DAY_MS;
+				if (fireAt <= now)
+					due.push(firedEntry(firedAt, vehicle.id, odometerCooldownTarget(lastActivity)));
 				else if (soonest === null || fireAt < soonest) soonest = fireAt;
 			}
 			return (
-				dueTargetsInfo(due, firedAt, cooldownMs, now) ??
+				dueTargetsInfo(due, rule.trigger, now) ??
 				(soonest === null
 					? { kind: 'none' }
 					: { kind: 'date', fireAt: new Date(soonest).toISOString() })
@@ -159,15 +161,15 @@ export async function computeNextFireInfo(
 		case 'calendar_date': {
 			const { month, day } = normalizedTrigger;
 			if (isCalendarDay(today, month, day)) {
-				const keys = scopedVehicles.map((v) => cooldownKey(v.id));
-				return dueTargetsInfo(keys, firedAt, cooldownMs, now) ?? { kind: 'none' };
+				const entries = scopedVehicles.map((v) => firedAt[cooldownKey(v.id)]);
+				return dueTargetsInfo(entries, rule.trigger, now) ?? { kind: 'none' };
 			}
 			const next = nextCalendarOccurrence(month, day, today);
 			return next ? { kind: 'date', fireAt: next.toISOString() } : { kind: 'none' };
 		}
 
 		case 'document_expiring': {
-			const due: string[] = [];
+			const due: (FiredEntry | undefined)[] = [];
 			let soonest: number | null = null;
 			for (const vehicle of scopedVehicles) {
 				const docs = await db.query.documents.findMany({
@@ -178,7 +180,9 @@ export async function computeNextFireInfo(
 					const daysUntil = daysUntilDate(doc.expires_at, today);
 					if (daysUntil < 0) continue;
 					if (daysUntil <= normalizedTrigger.daysBefore) {
-						due.push(cooldownKey(vehicle.id, documentCooldownTarget(doc.id, doc.expires_at)));
+						due.push(
+							firedAt[cooldownKey(vehicle.id, documentCooldownTarget(doc.id, doc.expires_at))]
+						);
 						continue;
 					}
 					const fireAt = today.getTime() + (daysUntil - normalizedTrigger.daysBefore) * DAY_MS;
@@ -186,7 +190,7 @@ export async function computeNextFireInfo(
 				}
 			}
 			return (
-				dueTargetsInfo(due, firedAt, cooldownMs, now) ??
+				dueTargetsInfo(due, rule.trigger, now) ??
 				(soonest === null
 					? { kind: 'none' }
 					: { kind: 'date', fireAt: new Date(soonest).toISOString() })

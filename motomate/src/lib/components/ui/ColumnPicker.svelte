@@ -111,8 +111,10 @@
 	.picker-btn {
 		background: none;
 		border: 1px solid var(--border);
-		border-radius: 8px;
-		padding: 0.375rem 0.5rem;
+		border-radius: var(--control-radius);
+		width: var(--control-h);
+		height: var(--control-h);
+		padding: 0;
 		cursor: pointer;
 		color: var(--text-muted);
 		display: flex;

@@ -47,7 +47,7 @@
 		align-items: center;
 		justify-content: center;
 		gap: var(--space-2);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-weight: 500;
 		cursor: pointer;
 		border: 1px solid transparent;
@@ -90,12 +90,12 @@
 	.btn--sm {
 		padding: 0.375rem 0.75rem;
 		font-size: var(--text-sm);
-		min-height: 36px;
+		min-height: var(--control-h-sm);
 	}
 	.btn--md {
-		padding: 0.75rem 1rem;
+		padding: 0.5rem 1rem;
 		font-size: var(--text-sm);
-		min-height: 48px;
+		min-height: var(--control-h);
 	}
 	.btn--lg {
 		padding: 0.875rem 1.5rem;

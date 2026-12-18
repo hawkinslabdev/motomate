@@ -60,7 +60,7 @@
 			<div class="vehicle-name-row">
 				<span class="vehicle-name">{vehicle.name}</span>
 				{#if vehicle.archived_at}
-					<span class="archived-tag">{$_('vehicle.layout.archived')}</span>
+					<span class="chip chip-label">{$_('vehicle.layout.archived')}</span>
 				{/if}
 			</div>
 			<div class="vehicle-meta">
@@ -167,16 +167,6 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-	}
-	.archived-tag {
-		font-size: var(--text-xs);
-		font-weight: 600;
-		padding: 0.125rem 0.5rem;
-		border-radius: 4px;
-		background: var(--bg-muted);
-		color: var(--text-subtle);
-		border: 1px solid var(--border);
-		white-space: nowrap;
 	}
 	.vehicle-meta {
 		font-size: var(--text-sm);

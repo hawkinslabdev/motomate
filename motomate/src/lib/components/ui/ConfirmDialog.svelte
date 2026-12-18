@@ -64,12 +64,12 @@
 		padding: 0.625rem 1rem;
 		background: none;
 		border: 1px solid var(--border);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		color: var(--text-muted);
 		cursor: pointer;
-		min-height: 44px;
+		min-height: var(--control-h);
 		transition:
 			background 0.1s cubic-bezier(0.25, 1, 0.5, 1),
 			color 0.1s cubic-bezier(0.25, 1, 0.5, 1),
@@ -97,12 +97,12 @@
 		padding: 0.625rem 1.25rem;
 		background: var(--accent);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		color: var(--accent-fg);
 		cursor: pointer;
-		min-height: 44px;
+		min-height: var(--control-h);
 		transition:
 			background 0.1s cubic-bezier(0.25, 1, 0.5, 1),
 			transform 0.1s cubic-bezier(0.25, 1, 0.5, 1);

@@ -374,8 +374,10 @@
 				class="link-input"
 				onkeydown={handleLinkKey}
 			/>
-			<button type="button" class="link-btn link-btn--confirm" onclick={confirmLink}>Set</button>
-			<button type="button" class="link-btn" onclick={cancelLink}>Cancel</button>
+			<button type="button" class="link-btn link-btn--confirm" onclick={confirmLink}>
+				{$_('richEditor.applyLink')}
+			</button>
+			<button type="button" class="link-btn" onclick={cancelLink}>{$_('common.cancel')}</button>
 		</div>
 	{/if}
 

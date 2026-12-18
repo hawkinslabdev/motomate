@@ -350,7 +350,7 @@
 	.input {
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg-subtle);
 		color: var(--text);
 		font-size: max(1rem, 16px);
@@ -537,7 +537,7 @@
 		background: var(--accent);
 		color: var(--accent-fg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: 0.875rem;
 		font-weight: 500;
 		cursor: pointer;
@@ -559,7 +559,7 @@
 			border-radius: 0;
 		}
 		.step-nav .btn-primary {
-			min-height: 48px;
+			min-height: var(--field-h);
 			font-size: var(--text-base);
 		}
 		.btn-skip,

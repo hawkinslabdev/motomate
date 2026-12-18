@@ -98,10 +98,10 @@
 		display: inline-flex;
 		align-items: center;
 		padding: 0.5rem 0.875rem;
-		min-height: 44px;
+		min-height: var(--control-h);
 		background: var(--accent);
 		color: var(--accent-fg);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		text-decoration: none;
@@ -115,10 +115,10 @@
 		display: inline-flex;
 		align-items: center;
 		padding: 0.5rem 0.75rem;
-		min-height: 44px;
+		min-height: var(--control-h);
 		background: transparent;
 		color: var(--text-muted);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		text-decoration: none;
@@ -148,13 +148,8 @@
 			padding: 0 var(--space-4) var(--space-4);
 		}
 		.page-actions {
-			flex-direction: column-reverse;
-			width: 100%;
-		}
-		.btn-primary,
-		.btn-ghost {
-			width: 100%;
-			justify-content: center;
+			flex-direction: row-reverse;
+			justify-content: flex-end;
 		}
 	}
 </style>

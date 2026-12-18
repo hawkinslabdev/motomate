@@ -349,6 +349,7 @@
 				"cost": "Kosten {optional}",
 				"notes": "Notizen",
 				"resetCycle": "Zyklus zurücksetzen für {optional}",
+				"alsoResetCycle": "Zyklus auch zurücksetzen für",
 				"usedTracker": "Wartung durchgeführt für",
 				"checkToReset": "(zum Zurücksetzen anhaken)",
 				"currentReading": "Aktueller Stand ({unit})",
@@ -491,17 +492,33 @@
 				},
 				"report": {
 					"title": "Wartungsheft",
-					"desc": "Lade eine physische Kopie deiner vollständigen Wartungshistorie herunter.",
+					"desc": "Lädt die Wartungshistorie als PDF oder CSV herunter.",
 					"btn": "Herunterladen",
 					"modal": {
 						"title": "Wartungsprotokoll",
 						"desc": "Wähle aus, was du in den Bericht aufnehmen möchtest. Wir speichern deine Einstellungen für das nächste Mal.",
+						"from": "Von",
+						"to": "Bis",
 						"download": "PDF herunterladen",
+						"downloadCsv": "CSV herunterladen",
 						"downloading": "Wird geladen...",
 						"cancel": "Abbrechen",
 						"includeFinance": "Kosten einbeziehen",
 						"includeAttachments": "Anhänge einbeziehen",
 						"includeNotes": "Notizen einbeziehen"
+					},
+					"csv": {
+						"date": "Datum",
+						"type": "Art",
+						"item": "Eintrag",
+						"odometer": "Kilometerstand",
+						"unit": "Einheit",
+						"amount": "Betrag",
+						"currency": "Währung",
+						"notes": "Notizen",
+						"typeService": "Wartung",
+						"typeExpense": "Ausgabe",
+						"typeNote": "Notiz"
 					},
 					"pdf": {
 						"generatedOn": "Erstellt am",
@@ -672,7 +689,8 @@
 			"due": "Fällig {info}",
 			"last": "Zuletzt {info}",
 			"notScheduled": "Nicht geplant",
-			"reminderBadge": "Erinnerung"
+			"reminderBadge": "Erinnerung",
+			"historyCount": "{count, plural, =1 {1 Serviceeintrag anzeigen} other {# Serviceeinträge anzeigen}}"
 		},
 		"editTracker": {
 			"sections": {
@@ -727,6 +745,7 @@
 		"subtitle": "Ausgaben verfolgen",
 		"totalSpent": "Zeigt, was {name} gekostet hat",
 		"addExpense": "Ausgabe hinzufügen",
+		"searchPlaceholder": "Ausgaben suchen...",
 		"noCosts": "Noch keine Kosten erfasst",
 		"groupBy": "Gruppieren nach",
 		"groupCategory": "Kategorie",
@@ -753,7 +772,6 @@
 		"investment": {
 			"purchasePrice": "Kaufpreis",
 			"notSet": "Nicht gesetzt",
-			"addHint": "In Einstellungen → Kauf & Verkauf hinzufügen",
 			"expenses": "Ausgaben",
 			"totalInvested": "Gesamtinvestition",
 			"soldFor": "Verkauft für",
@@ -1455,6 +1473,7 @@
 	"insights": {
 		"title": "Statistiken",
 		"subtitle": "Wie weit du gefahren bist und was du ausgegeben hast",
+		"summary": "{km} gefahren und {cost} ausgegeben in diesem Zeitraum.",
 		"vehicles": {
 			"all": "Alle Fahrzeuge"
 		},
@@ -1469,7 +1488,8 @@
 			"modOdometer": "Tachometer",
 			"modDelta": "Pro Monat",
 			"allFleetNote": "Kombinierte Ablesungen werden angezeigt",
-			"summary": "{km} in der gewählten Periode gefahren.",
+			"summary": "{km} in der gewählten Periode gefahren, das sind {avg} pro Monat.",
+			"summaryCompared": "{km} in der gewählten Periode gefahren, das sind {avg} pro Monat und {diff} {direction, select, more {mehr} other {weniger}} als {range, select, 6m {in den 6 Monaten davor} 1y {im Jahr davor} other {in den 2 Jahren davor}}.",
 			"showServices": "Serviceereignisse",
 			"viewLog": "Wartungsprotokoll ansehen"
 		},
@@ -1477,8 +1497,12 @@
 			"title": "Ausgaben",
 			"modMonthly": "Monatlich",
 			"modCumulative": "Kumuliert",
+			"summary": "{cost} in der gewählten Periode ausgegeben{distance, select, yes {, das sind {perKm} pro {unit}} other {}}.",
+			"summaryCompared": "{cost} in der gewählten Periode ausgegeben{distance, select, yes {, das sind {perKm} pro {unit}} other {}} und {diff} {direction, select, more {mehr} other {weniger}} als {range, select, 6m {in den 6 Monaten davor} 1y {im Jahr davor} other {in den 2 Jahren davor}}.",
+			"entries": "{count, plural, =1 {1 Eintrag} other {# Einträge}}",
 			"viewDetails": "Ausgaben anzeigen",
-			"currencyNote": "Diagramm zeigt nur {currency}. Nicht enthalten: {excluded}."
+			"currencyNote": "Diagramm zeigt nur {currency}. Nicht enthalten: {excluded}.",
+			"byCategory": "Nach Kategorie"
 		},
 		"empty": {
 			"title": "Noch keine Daten",
@@ -1506,6 +1530,7 @@
 		"blockquote": "Zitat",
 		"codeBlock": "Codeblock",
 		"link": "Link",
-		"insertDocLink": "Dokumentlink einfügen"
+		"insertDocLink": "Dokumentlink einfügen",
+		"applyLink": "Übernehmen"
 	}
 }

@@ -140,7 +140,9 @@
 					</span>
 				{/if}
 				{#if tracker.reminder_only}
-					<span class="reminder-badge">{$_('maintenance.tracker.reminderBadge')}</span>
+					<span class="chip chip-label reminder-badge">
+						{$_('maintenance.tracker.reminderBadge')}
+					</span>
 				{/if}
 			</div>
 			<div class="tracker-meta">
@@ -205,6 +207,7 @@
 			{#if serviceLogs.length > 0}
 				<button
 					class="history-btn"
+					aria-label={$_('maintenance.tracker.historyCount', { values: { count: serviceLogs.length } })}
 					onclick={(e) => {
 						e.stopPropagation();
 						onhistoryclick?.(tracker.id);
@@ -278,7 +281,7 @@
 <style>
 	.tracker-card {
 		position: relative;
-		padding: 1rem 0.5rem 1rem 1.25rem;
+		padding: 0.875rem 0;
 		background: var(--bg);
 	}
 	.tracker-card::before {
@@ -365,17 +368,8 @@
 		color: var(--status-overdue);
 	}
 	.reminder-badge {
-		display: inline-block;
-		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--text-subtle);
-		background: var(--bg-muted);
-		border: 1px solid var(--border);
-		border-radius: 4px;
-		padding: 0.1em 0.4em;
 		vertical-align: middle;
 		margin-left: 0.4rem;
-		letter-spacing: 0.03em;
 	}
 	.tracker-meta {
 		font-size: var(--text-sm);
@@ -385,9 +379,9 @@
 		flex-wrap: wrap;
 		gap: 0.25rem;
 	}
-	.tracker-meta > span:not(:last-child)::after {
+	.tracker-meta > span + span::before {
 		content: '·';
-		margin-left: 0.25rem;
+		margin-right: 0.25rem;
 		color: var(--text-subtle);
 	}
 	.tracker-last {
@@ -396,24 +390,41 @@
 		margin-top: 0.25rem;
 	}
 	.tracker-actions {
-		display: flex;
+		display: grid;
+		grid-template-columns: auto 4rem;
+		grid-auto-columns: auto;
 		align-items: center;
+		justify-items: end;
 		align-self: center;
 		gap: 0.5rem;
 		flex-shrink: 0;
+	}
+	.tracker-actions > :global(*) {
+		grid-row: 1;
+	}
+	.log-btn {
+		grid-column: 1;
+	}
+	.history-btn {
+		grid-column: 2;
+		justify-self: stretch;
+		justify-content: center;
+	}
+	.options-btn {
+		grid-column: 3;
 	}
 
 	.history-btn {
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
-		padding: 0.375rem 0.5rem;
-		min-height: 44px;
-		font-size: var(--text-xs);
+		padding: 0.375rem 0.625rem;
+		min-height: var(--control-h);
+		font-size: var(--text-sm);
 		font-weight: 500;
 		background: none;
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: var(--control-radius);
 		cursor: pointer;
 		color: var(--text-subtle);
 		transition:
@@ -431,12 +442,12 @@
 	.log-btn {
 		flex-shrink: 0;
 		padding: 0.375rem 0.75rem;
-		min-height: 44px;
+		min-height: var(--control-h);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		background: none;
 		border: 1px solid var(--border);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		cursor: pointer;
 		color: var(--text-muted);
 		white-space: nowrap;
@@ -476,12 +487,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 36px;
-		height: 36px;
+		width: var(--control-icon);
+		height: var(--control-icon);
 		flex-shrink: 0;
 		background: none;
 		border: 1px solid transparent;
-		border-radius: 6px;
+		border-radius: var(--control-radius);
 		color: var(--text-subtle);
 		font-size: 1rem;
 		cursor: pointer;
@@ -499,8 +510,6 @@
 	@media (max-width: 480px) {
 		.options-btn {
 			opacity: 1;
-			width: 44px;
-			height: 44px;
 		}
 	}
 	.options-btn:hover {
@@ -608,7 +617,15 @@
 		}
 		.tracker-card--due .tracker-actions,
 		.tracker-card--overdue .tracker-actions {
-			align-self: flex-end;
+			align-self: stretch;
+		}
+		.tracker-card--due .tracker-actions,
+		.tracker-card--overdue .tracker-actions {
+			grid-template-columns: 1fr 4rem auto;
+		}
+		.tracker-card--due .log-btn,
+		.tracker-card--overdue .log-btn {
+			justify-self: stretch;
 		}
 	}
 

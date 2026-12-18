@@ -340,7 +340,7 @@
 	.input {
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--border-input);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg-subtle);
 		color: var(--text);
 		font-size: var(--text-md);
@@ -399,7 +399,7 @@
 		background: var(--accent);
 		color: var(--bg);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		font-weight: 500;
 		cursor: pointer;
 		font-size: var(--text-sm);
@@ -544,7 +544,7 @@
 		gap: 0.5rem;
 		padding: 0.625rem 1rem;
 		border: 1px solid var(--border-strong);
-		border-radius: 10px;
+		border-radius: var(--control-radius);
 		background: var(--bg-subtle);
 		color: var(--text);
 		font-size: var(--text-sm);

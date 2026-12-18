@@ -4,6 +4,7 @@
 	import type { PageData } from './$types';
 	import type { MoneyTotal } from '#lib/utils/money.js';
 	import { untrack, tick } from 'svelte';
+	import Sliders from '#lib/components/icons/Sliders.svelte';
 	import { page } from '$app/state';
 	import { goto, beforeNavigate } from '$app/navigation';
 	import {
@@ -196,8 +197,19 @@
 	let financePage = $state(1);
 	const FINANCE_PAGE_SIZE = 25;
 
+	let searchQuery = $state('');
+	let filtersOpen = $state(false);
+
 	const sortedTransactions = $derived.by(() => {
-		const list = [...data.allTransactions];
+		const q = searchQuery.trim().toLowerCase();
+		const list = q
+			? data.allTransactions.filter((tx) =>
+					[getTransactionTitle(tx), tx.notes ?? '', getCategoryLabel(tx.category ?? 'service')]
+						.join(' ')
+						.toLowerCase()
+						.includes(q)
+				)
+			: [...data.allTransactions];
 		list.sort((a, b) => {
 			let cmp = 0;
 			if (financeSortBy === 'date') cmp = a.date.localeCompare(b.date);
@@ -371,6 +383,16 @@
 		<p class="section-sub">{$_('finance.totalSpent', { values: { name: data.vehicle.name } })}</p>
 	</div>
 	<div class="page-actions">
+		<button
+			type="button"
+			class="btn-ghost filters-toggle"
+			class:filters-toggle--active={!!searchQuery}
+			onclick={() => (filtersOpen = !filtersOpen)}
+			aria-label={$_('common.filter')}
+			aria-expanded={filtersOpen}
+		>
+			<Sliders />
+		</button>
 		<a href="/insights?v={data.vehicle.id}" class="btn-ghost">{$_('layout.nav.insights')} →</a>
 		<button type="button" class="btn-primary" onclick={openAddForm}>
 			+ {$_('finance.addExpense')}
@@ -411,12 +433,16 @@
 					</div>
 				</div>
 			{:else}
-				<div class="invest-card invest-card--hint">
+				<div class="invest-card">
 					<div class="invest-label select-none">{$_('finance.investment.purchasePrice')}</div>
-					<div class="invest-amount invest-amount--hint mono">
-						{$_('finance.investment.notSet')}
-					</div>
-					<p class="invest-hint select-none">{$_('finance.investment.addHint')}</p>
+					<a
+						href="/vehicles/{data.vehicle.id}/edit?focus=purchase_price"
+						class="invest-amount invest-amount--hint"
+					>
+						{$_('finance.investment.notSet')}<span class="invest-chevron" aria-hidden="true">
+							›
+						</span>
+					</a>
 				</div>
 			{/if}
 
@@ -466,7 +492,16 @@
 		</div>
 
 		{#if (data.byYear && data.byYear.length > 0) || (data.byCategory && data.byCategory.length > 0)}
-			<div class="filters">
+			<div class="filters" class:filters--closed={!filtersOpen && !searchQuery}>
+				<div class="search-box">
+					<input
+						type="text"
+						class="search-input"
+						placeholder={$_('finance.searchPlaceholder')}
+						bind:value={searchQuery}
+						oninput={() => (financePage = 1)}
+					/>
+				</div>
 				<div class="filter-controls">
 					<select bind:value={groupBy} class="filter-select" aria-label={$_('finance.groupBy')}>
 						<option value="category">{$_('finance.groupBy')}: {$_('finance.groupCategory')}</option>
@@ -734,7 +769,9 @@
 										</span>
 									{/if}
 									<span class="sep">·</span>
-									<span class="tx-category">{getCategoryLabel(tx.category ?? 'service')}</span>
+									<span class="chip">
+										<span class="chip-label">{getCategoryLabel(tx.category ?? 'service')}</span>
+									</span>
 								</div>
 								{#if tx.type === 'finance'}
 									{@const attached = resolvedAttachments(tx)}
@@ -1044,21 +1081,32 @@
 		color: var(--text);
 	}
 	.invest-amount.invest-amount--hint {
+		display: inline-flex;
+		flex-direction: row;
+		align-items: baseline;
+		gap: 0.25rem;
 		color: var(--text-subtle);
 		font-family: var(--font-sans);
 		font-size: var(--text-base);
 		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.invest-amount--hint:hover,
+	.invest-amount--hint:focus-visible {
+		color: var(--accent);
+	}
+	.invest-chevron {
+		transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+	}
+	.invest-amount--hint:hover .invest-chevron {
+		transform: translateX(2px);
 	}
 	.invest-amount--profit {
 		color: var(--status-ok);
 	}
 	.invest-amount--loss {
 		color: var(--status-overdue);
-	}
-	.invest-hint {
-		font-size: var(--text-xs);
-		color: var(--text-subtle);
-		margin: 0;
 	}
 
 	/* Inline edit form */
@@ -1246,13 +1294,6 @@
 	.sep {
 		color: var(--text-subtle);
 	}
-	.tx-category {
-		background: var(--bg-muted);
-		border: 1px solid var(--border);
-		border-radius: 4px;
-		padding: 0.0625rem 0.375rem;
-		font-size: var(--text-xs);
-	}
 	.transaction-amount {
 		font-size: var(--text-base);
 		font-weight: 500;
@@ -1272,11 +1313,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 36px;
-		height: 36px;
+		width: var(--control-icon);
+		height: var(--control-icon);
 		background: none;
 		border: 1px solid transparent;
-		border-radius: 6px;
+		border-radius: var(--control-radius);
 		color: var(--text-subtle);
 		font-size: 1rem;
 		line-height: 1;
@@ -1321,7 +1362,7 @@
 		color: var(--text);
 		cursor: pointer;
 		text-align: left;
-		min-height: 40px;
+		min-height: var(--control-h);
 	}
 	.entry-menu-item:hover {
 		background: var(--bg-muted);
@@ -1386,8 +1427,6 @@
 	@media (max-width: 640px) {
 		.entry-menu-btn {
 			opacity: 1;
-			width: 44px;
-			height: 44px;
 		}
 		.grouped-amount {
 			padding-right: 56px;

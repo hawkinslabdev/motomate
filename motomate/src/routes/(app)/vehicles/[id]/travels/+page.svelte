@@ -459,7 +459,7 @@
 		color: var(--text-muted);
 		font-size: var(--text-sm);
 		cursor: pointer;
-		min-height: 40px;
+		min-height: var(--control-h);
 		white-space: nowrap;
 	}
 	.filter-clear-btn:hover {

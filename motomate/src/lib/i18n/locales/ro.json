@@ -359,6 +359,7 @@
 				"cost": "Cost {optional}",
 				"notes": "Note",
 				"resetCycle": "Resetează ciclul pentru {optional}",
+				"alsoResetCycle": "Resetează și ciclul pentru",
 				"usedTracker": "Întreținere efectuată pentru",
 				"checkToReset": "(bifează pentru resetare)",
 				"currentReading": "Citire curentă ({unit})",
@@ -470,17 +471,33 @@
 				},
 				"report": {
 					"title": "Raport de întreținere",
-					"desc": "Descarcă o copie fizică a istoricului tău complet de service.",
+					"desc": "Descarcă istoricul de întreținere ca PDF sau CSV.",
 					"btn": "Descarcă",
 					"modal": {
 						"title": "Raport de întreținere",
 						"desc": "Selectează ce dorești să incluzi în raport. Preferințele tale vor fi salvate pentru data viitoare.",
+						"from": "De la",
+						"to": "Până la",
 						"download": "Descarcă PDF",
+						"downloadCsv": "Descarcă CSV",
 						"downloading": "Se descarcă...",
 						"cancel": "Anulează",
 						"includeFinance": "Include cheltuielile",
 						"includeAttachments": "Include atașamentele",
 						"includeNotes": "Include notițele"
+					},
+					"csv": {
+						"date": "Dată",
+						"type": "Tip",
+						"item": "Element",
+						"odometer": "Kilometraj",
+						"unit": "Unitate",
+						"amount": "Sumă",
+						"currency": "Monedă",
+						"notes": "Note",
+						"typeService": "Service",
+						"typeExpense": "Cheltuială",
+						"typeNote": "Notă"
 					},
 					"pdf": {
 						"generatedOn": "Generat la data de",
@@ -672,7 +689,8 @@
 			"edit": "Editează",
 			"delete": "Șterge",
 			"notScheduled": "Neprogramat",
-			"reminderBadge": "memento"
+			"reminderBadge": "memento",
+			"historyCount": "{count, plural, =1 {Afișează 1 intervenție} other {Afișează # intervenții}}"
 		},
 		"editTracker": {
 			"sections": {
@@ -727,6 +745,7 @@
 		"subtitle": "Urmărește cheltuielile",
 		"totalSpent": "Arată cât a costat {name}",
 		"addExpense": "Adaugă cheltuială",
+		"searchPlaceholder": "Caută cheltuieli...",
 		"noCosts": "Nicio cheltuială înregistrată încă",
 		"groupBy": "Grupează după",
 		"groupCategory": "Categorie",
@@ -753,7 +772,6 @@
 		"investment": {
 			"purchasePrice": "Preț achiziție",
 			"notSet": "Nesetat",
-			"addHint": "Adaugă în Setări → Achiziție & Vânzare",
 			"expenses": "Cheltuieli",
 			"totalInvested": "Total investit",
 			"soldFor": "Vândut pentru",
@@ -1455,10 +1473,14 @@
 	"insights": {
 		"costs": {
 			"modCumulative": "Cumulativ",
+			"summary": "Cheltuiți {cost} în perioada selectată{distance, select, yes {, adică {perKm} pe {unit}} other {}}.",
+			"summaryCompared": "Cheltuiți {cost} în perioada selectată{distance, select, yes {, adică {perKm} pe {unit}} other {}} și cu {diff} {direction, select, more {mai mult} other {mai puțin}} decât {range, select, 6m {în cele 6 luni anterioare} 1y {în anul anterior} other {în cei 2 ani anteriori}}.",
+			"entries": "{count, plural, =1 {1 înregistrare} other {# înregistrări}}",
 			"modMonthly": "Lunar",
 			"title": "Cheltuieli",
 			"viewDetails": "Vezi cheltuielile",
-			"currencyNote": "Graficul afișează doar {currency}. Neinclus: {excluded}."
+			"currencyNote": "Graficul afișează doar {currency}. Neinclus: {excluded}.",
+			"byCategory": "Pe categorii"
 		},
 		"empty": {
 			"costs": "Adaugă cheltuieli pentru a vedea ce ai cheltuit.",
@@ -1470,11 +1492,13 @@
 			"modDelta": "Pe lună",
 			"modOdometer": "Odometru",
 			"showServices": "Evenimente service",
-			"summary": "Parcurși {km} în perioada selectată.",
+			"summary": "Parcurși {km} în perioada selectată, adică {avg} pe lună.",
+			"summaryCompared": "Parcurși {km} în perioada selectată, adică {avg} pe lună și cu {diff} {direction, select, more {mai mult} other {mai puțin}} decât {range, select, 6m {în cele 6 luni anterioare} 1y {în anul anterior} other {în cei 2 ani anteriori}}.",
 			"title": "Kilometraj",
 			"viewLog": "Vezi jurnalul de întreținere"
 		},
 		"subtitle": "Cât ai parcurs și cât ai cheltuit",
+		"summary": "Parcurși {km} și cheltuiți {cost} în această perioadă.",
 		"timeRange": {
 			"1y": "1 an",
 			"2y": "2 ani",
@@ -1506,6 +1530,7 @@
 		"blockquote": "Citat",
 		"codeBlock": "Bloc de cod",
 		"link": "Link",
-		"insertDocLink": "Inserează link document"
+		"insertDocLink": "Inserează link document",
+		"applyLink": "Aplică"
 	}
 }
