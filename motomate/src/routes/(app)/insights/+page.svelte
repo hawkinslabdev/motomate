@@ -6,10 +6,19 @@
 	import { formatCurrency, formatMoneyTotal, formatNumber } from '#lib/utils/format.js';
 	import { primaryCurrency, totalByCurrency } from '#lib/utils/money.js';
 	import { createPrefsSync } from '#lib/utils/prefs-sync.js';
+	import {
+		cleanReadings,
+		monthRange,
+		monthStart,
+		monthlyDistance,
+		monthlyOdometer,
+		shiftMonth
+	} from '#lib/utils/mileage.js';
 	import { _ } from '#lib/i18n/index.js';
 	import LineChart from '#lib/components/charts/LineChart.svelte';
 	import BarChart from '#lib/components/charts/BarChart.svelte';
 	import ViewToggle from '#lib/components/ui/ViewToggle.svelte';
+	import MaintenanceReportModal from '#lib/components/vehicle/MaintenanceReportModal.svelte';
 	import VehicleAvatar from '#lib/components/ui/VehicleAvatar.svelte';
 
 	let { data }: { data: PageData } = $props();
@@ -45,55 +54,80 @@
 
 	const selectedVehicle = $derived(data.vehicles.find((v) => v.id === selectedVehicleId) ?? null);
 
-	const cutoffDate = $derived.by(() => {
-		if (timeRange === 'all') return null;
-		const d = new Date();
-		if (timeRange === '6m') d.setMonth(d.getMonth() - 6);
-		else if (timeRange === '1y') d.setFullYear(d.getFullYear() - 1);
-		else if (timeRange === '2y') d.setFullYear(d.getFullYear() - 2);
-		return d.toISOString().slice(0, 10);
+	const currentYm = new Date().toISOString().slice(0, 7);
+
+	const inScope = (vehicleId: string) =>
+		selectedVehicleId === 'all' || vehicleId === selectedVehicleId;
+
+	const scopedOdo = $derived(data.odometerLogs.filter((l) => inScope(l.vehicle_id)));
+
+	const startYm = $derived.by(() => {
+		if (timeRange !== 'all') {
+			const d = new Date();
+			d.setUTCDate(1);
+			d.setUTCMonth(d.getUTCMonth() - (timeRange === '6m' ? 5 : timeRange === '1y' ? 11 : 23));
+			return d.toISOString().slice(0, 7);
+		}
+		const dates = [
+			...scopedOdo.map((l) => l.recorded_at),
+			...data.expenses.filter((t) => inScope(t.vehicle_id)).map((t) => t.performed_at)
+		];
+		return dates.length ? dates.reduce((a, b) => (a < b ? a : b)).slice(0, 7) : currentYm;
 	});
 
-	const filteredOdo = $derived(
-		data.odometerLogs
-			.filter((l) => selectedVehicleId === 'all' || l.vehicle_id === selectedVehicleId)
-			.filter((l) => !cutoffDate || l.recorded_at >= cutoffDate)
-			.sort((a, b) => a.recorded_at.localeCompare(b.recorded_at))
-	);
+	const months = $derived(monthRange(startYm, currentYm));
+	const rangeStart = $derived(startYm + '-01');
+
 	const filteredFinance = $derived(
 		data.expenses
-			.filter((t) => selectedVehicleId === 'all' || t.vehicle_id === selectedVehicleId)
-			.filter((t) => !cutoffDate || t.performed_at >= cutoffDate)
+			.filter((t) => inScope(t.vehicle_id) && t.performed_at >= rangeStart)
 			.sort((a, b) => a.performed_at.localeCompare(b.performed_at))
 	);
 	const filteredServices = $derived(
-		data.serviceLogs
-			.filter((s) => selectedVehicleId === 'all' || s.vehicle_id === selectedVehicleId)
-			.filter((s) => !cutoffDate || s.performed_at >= cutoffDate)
+		data.serviceLogs.filter((s) => inScope(s.vehicle_id) && s.performed_at >= rangeStart)
 	);
 
-	const mileagePoints = $derived.by(() => {
-		if (filteredOdo.length === 0) return [];
-		const byMonth = new Map<string, number>();
-		let runningMax = 0;
-		for (const l of filteredOdo) {
-			if (l.odometer < runningMax) continue;
-			runningMax = l.odometer;
-			byMonth.set(l.recorded_at.slice(0, 7), runningMax);
-		}
-		const sorted = [...byMonth.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-		if (mileageMode === 'odometer') {
-			return sorted.map(([label, value]) => ({ label, value }));
-		}
-		const result: { label: string; value: number }[] = [];
-		for (let i = 1; i < sorted.length; i++) {
-			result.push({
-				label: sorted[i][0],
-				value: Math.max(0, sorted[i][1] - sorted[i - 1][1])
-			});
-		}
-		return result;
+	const unitByVehicle = $derived(new Map(data.vehicles.map((v) => [v.id, v.odometer_unit])));
+
+	const odometerUnit = $derived.by(() => {
+		if (selectedVehicle) return selectedVehicle.odometer_unit;
+		const units = new Set(data.vehicles.map((v) => v.odometer_unit));
+		return units.size === 1 ? [...units][0] : 'km';
 	});
+
+	const readingsByVehicle = $derived.by(() => {
+		const byVehicle = new Map<string, typeof scopedOdo>();
+		for (const l of scopedOdo) {
+			const unit = unitByVehicle.get(l.vehicle_id);
+			if ((unit === 'h') !== (odometerUnit === 'h')) continue;
+			const odometer = unit === 'mi' && odometerUnit === 'km' ? l.odometer * 1.609344 : l.odometer;
+			byVehicle.set(l.vehicle_id, [...(byVehicle.get(l.vehicle_id) ?? []), { ...l, odometer }]);
+		}
+		return [...byVehicle.values()].map(cleanReadings);
+	});
+
+	const monthlyKm = $derived.by(() => {
+		const sum = months.map(() => 0);
+		for (const points of readingsByVehicle) {
+			monthlyDistance(points, months).forEach((v, i) => (sum[i] += v));
+		}
+		return sum;
+	});
+
+	const mileagePoints = $derived.by(() => {
+		if (mileageMode === 'delta') {
+			return months.map((label, i) => ({ label, value: monthlyKm[i] }));
+		}
+		const perVehicle = readingsByVehicle.map((points) => monthlyOdometer(points, months));
+		return months
+			.map((label, i) => {
+				const values = perVehicle.map((v) => v[i]).filter((v): v is number => v !== null);
+				return values.length ? { label, value: values.reduce((s, v) => s + v, 0) } : null;
+			})
+			.filter((p): p is { label: string; value: number } => p !== null);
+	});
+
+	const hasMileage = $derived(readingsByVehicle.some((points) => points.length >= 2));
 
 	const totalCostMoney = $derived(
 		totalByCurrency(
@@ -113,6 +147,8 @@
 		filteredFinance.filter((t) => (t.currency || currency) === costCurrency)
 	);
 
+	const chartCents = $derived(chartEntries.reduce((s, t) => s + t.amount_cents, 0));
+
 	const costPoints = $derived.by(() => {
 		if (chartEntries.length === 0) return [];
 		const byMonth = new Map<string, number>();
@@ -120,25 +156,67 @@
 			const ym = t.performed_at.slice(0, 7);
 			byMonth.set(ym, (byMonth.get(ym) ?? 0) + t.amount_cents);
 		}
-		const sorted = [...byMonth.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-		if (costMode === 'monthly') {
-			return sorted.map(([label, cents]) => ({ label, value: cents / 100 }));
-		}
 		let running = 0;
-		return sorted.map(([label, cents]) => {
-			running += cents / 100;
-			return { label, value: running };
+		return months.map((label) => {
+			const value = (byMonth.get(label) ?? 0) / 100;
+			running += value;
+			return { label, value: costMode === 'monthly' ? value : running };
 		});
 	});
 
-	const totalKm = $derived.by(() => {
-		if (filteredOdo.length === 0) return null;
-		if (mileageMode === 'delta') return mileagePoints.reduce((s, p) => s + p.value, 0);
-		const vals = mileagePoints.map((p) => p.value);
-		return vals.length ? Math.max(...vals) - Math.min(...vals) : 0;
+	const costByCategory = $derived.by(() => {
+		const byCategory = new Map<string, { cents: number; count: number }>();
+		for (const t of chartEntries) {
+			const row = byCategory.get(t.category) ?? { cents: 0, count: 0 };
+			byCategory.set(t.category, { cents: row.cents + t.amount_cents, count: row.count + 1 });
+		}
+		return [...byCategory.entries()]
+			.map(([category, { cents, count }]) => ({
+				category,
+				cents,
+				count,
+				share: chartCents ? cents / chartCents : 0
+			}))
+			.sort((a, b) => b.cents - a.cents);
 	});
 
+	const totalKm = $derived(hasMileage ? monthlyKm.reduce((s, v) => s + v, 0) : null);
+
+	const avgKmPerMonth = $derived(totalKm === null ? null : totalKm / months.length);
+
+	const costPerKm = $derived(totalKm && chartCents ? chartCents / totalKm : null);
+
 	const totalCost = $derived(filteredFinance.reduce((s, t) => s + t.amount_cents, 0));
+
+	const prevMonths = $derived(
+		timeRange === 'all'
+			? []
+			: monthRange(shiftMonth(startYm, -months.length), shiftMonth(startYm, -1))
+	);
+
+	const prevKm = $derived.by(() => {
+		if (prevMonths.length === 0) return null;
+		const tracked = readingsByVehicle.filter(
+			(points) => points.length && points[0].t < monthStart(startYm)
+		);
+		if (tracked.length === 0) return null;
+		return tracked
+			.flatMap((points) => monthlyDistance(points, prevMonths))
+			.reduce((s, v) => s + v, 0);
+	});
+
+	const prevCents = $derived.by(() => {
+		if (prevMonths.length === 0) return null;
+		const prevStart = prevMonths[0] + '-01';
+		const entries = data.expenses.filter(
+			(t) =>
+				inScope(t.vehicle_id) &&
+				(t.currency || currency) === costCurrency &&
+				t.performed_at >= prevStart &&
+				t.performed_at < rangeStart
+		);
+		return entries.length ? entries.reduce((s, t) => s + t.amount_cents, 0) : null;
+	});
 
 	const serviceEventMarkers = $derived.by(() => {
 		if (!showServiceEvents) return [];
@@ -152,7 +230,18 @@
 			});
 	});
 
-	const odometerUnit = $derived(selectedVehicle?.odometer_unit ?? 'km');
+	let showReportModal = $state(false);
+
+	const pageSummary = $derived(
+		totalKm !== null || totalCost > 0
+			? $_('insights.summary', {
+					values: {
+						km: formatNumber(Math.round(totalKm ?? 0), locale) + ' ' + odometerUnit,
+						cost: formatMoneyTotal(totalCostMoney, locale)
+					}
+				})
+			: $_('insights.subtitle')
+	);
 
 	const mileageFormatter = $derived.by(() => {
 		return (v: number) => formatNumber(Math.round(v), locale) + ' ' + odometerUnit;
@@ -273,13 +362,40 @@
 							</svg>
 						</a>
 					</div>
-					<p class="page-sub">{$_('insights.subtitle')}</p>
+					<p class="page-sub">{pageSummary}</p>
 				</div>
 			</div>
 		{:else}
 			<div>
 				<h1 class="page-title">{$_('insights.title')}</h1>
-				<p class="page-sub">{$_('insights.subtitle')}</p>
+				<p class="page-sub">{pageSummary}</p>
+			</div>
+		{/if}
+		{#if selectedVehicle}
+			<div class="page-actions">
+				<button
+					type="button"
+					class="report-btn"
+					aria-label={$_('vehicle.edit.settings.report.title')}
+					data-tooltip={$_('vehicle.edit.settings.report.title')}
+					onclick={() => (showReportModal = true)}
+				>
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M12 4v11"></path>
+						<path d="M7 10l5 5 5-5"></path>
+						<path d="M5 20h14"></path>
+					</svg>
+				</button>
 			</div>
 		{/if}
 	</div>
@@ -360,12 +476,24 @@
 		{#if selectedVehicleId === 'all' && mileageMode === 'odometer' && data.vehicles.length > 1}
 			<p class="chart-note">{$_('insights.mileage.allFleetNote')}</p>
 		{/if}
-		{#if mileageMode === 'delta' && totalKm !== null && totalKm > 0}
+		{#if totalKm !== null && avgKmPerMonth !== null && totalKm > 0}
 			<p class="chart-summary">
-				{$_('insights.mileage.summary', { values: { km: mileageFormatter(Math.round(totalKm)) } })}
+				{prevKm !== null && Math.round(totalKm - prevKm) !== 0
+					? $_('insights.mileage.summaryCompared', {
+							values: {
+								km: mileageFormatter(totalKm),
+								avg: mileageFormatter(avgKmPerMonth),
+								diff: mileageFormatter(Math.abs(totalKm - prevKm)),
+								direction: totalKm > prevKm ? 'more' : 'less',
+								range: timeRange
+							}
+						})
+					: $_('insights.mileage.summary', {
+							values: { km: mileageFormatter(totalKm), avg: mileageFormatter(avgKmPerMonth) }
+						})}
 			</p>
 		{/if}
-		{#if mileagePoints.length < 2}
+		{#if !hasMileage || mileagePoints.length < 2}
 			<div class="chart-empty">
 				<p class="chart-empty-title">{$_('insights.empty.title')}</p>
 				<p class="chart-empty-desc">{$_('insights.empty.mileage')}</p>
@@ -374,6 +502,7 @@
 			<div class="chart-wrap">
 				<LineChart
 					points={mileagePoints}
+					fromZero={mileageMode === 'delta'}
 					events={serviceEventMarkers}
 					formatValue={mileageFormatter}
 					{locale}
@@ -415,6 +544,29 @@
 				})}
 			</p>
 		{/if}
+		{#if chartCents > 0}
+			<p class="chart-summary">
+				{$_(
+					prevCents !== null && prevCents !== chartCents
+						? 'insights.costs.summaryCompared'
+						: 'insights.costs.summary',
+					{
+						values: {
+							cost: formatCurrency(chartCents, costCurrency, locale),
+							distance: costPerKm !== null ? 'yes' : 'no',
+							perKm:
+								costPerKm !== null
+									? formatCurrency(Math.round(costPerKm), costCurrency, locale)
+									: '',
+							unit: odometerUnit,
+							diff: formatCurrency(Math.abs(chartCents - (prevCents ?? 0)), costCurrency, locale),
+							direction: chartCents > (prevCents ?? 0) ? 'more' : 'less',
+							range: timeRange
+						}
+					}
+				)}
+			</p>
+		{/if}
 		{#if costPoints.length === 0}
 			<div class="chart-empty">
 				<p class="chart-empty-title">{$_('insights.empty.title')}</p>
@@ -435,8 +587,52 @@
 				<LineChart points={costPoints} formatValue={costFormatter} {locale} />
 			</div>
 		{/if}
+		{#if costByCategory.length > 1}
+			<div class="category-breakdown">
+				<h3 class="category-title">{$_('insights.costs.byCategory')}</h3>
+				<ul class="category-list">
+					{#each costByCategory as row (row.category)}
+						<li class="category-row">
+							<span class="category-name">{$_('finance.categories.' + row.category)}</span>
+							<span
+								class="category-track"
+								role="presentation"
+								onpointermove={(e) => {
+									const el = e.currentTarget;
+									el.style.setProperty(
+										'--tip-x',
+										`${e.clientX - el.getBoundingClientRect().left}px`
+									);
+								}}
+								data-tooltip={$_('insights.costs.entries', { values: { count: row.count } })}
+							>
+								<span class="category-bar">
+									<span class="category-bar-fill" style="width: {row.share * 100}%"></span>
+								</span>
+							</span>
+							<span class="category-amount mono">
+								{formatCurrency(row.cents, costCurrency, locale)}
+							</span>
+							<span class="category-share mono">
+								{formatNumber(Math.round(row.share * 100), locale)}%
+							</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
 	</div>
 </div>
+
+{#if selectedVehicle}
+	<MaintenanceReportModal
+		bind:open={showReportModal}
+		vehicleId={selectedVehicle.id}
+		options={data.reportOptions[selectedVehicle.id]}
+		from={timeRange === 'all' ? '' : rangeStart}
+		to={new Date().toISOString().slice(0, 10)}
+	/>
+{/if}
 
 <style>
 	.insights-page {
@@ -450,6 +646,37 @@
 
 	.page-header {
 		margin-bottom: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		flex-wrap: wrap;
+	}
+
+	.report-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--border);
+		border-radius: var(--control-radius);
+		background: var(--bg);
+		color: var(--text-muted);
+		cursor: pointer;
+		transition:
+			border-color 0.15s,
+			color 0.15s;
+	}
+
+	.report-btn:hover {
+		border-color: var(--border-strong);
+		color: var(--text);
+	}
+
+	.report-btn:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
 	}
 
 	.page-header-vehicle {
@@ -664,6 +891,85 @@
 	.chart-wrap {
 		width: 100%;
 		overflow: hidden;
+	}
+
+	.category-breakdown {
+		border-top: 1px solid var(--border);
+		padding-top: var(--space-4);
+	}
+
+	.category-title {
+		font-size: var(--text-sm);
+		font-weight: 500;
+		color: var(--text-muted);
+		margin: 0 0 var(--space-3);
+	}
+
+	.category-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.category-row {
+		display: grid;
+		grid-template-columns: minmax(7rem, 10rem) 1fr 7.5rem 3.5rem;
+		align-items: center;
+		gap: var(--space-3);
+		font-size: var(--text-sm);
+	}
+
+	.category-name {
+		color: var(--text);
+	}
+
+	.category-track {
+		display: block;
+		padding-block: 0.5rem;
+		cursor: default;
+	}
+
+	.category-track::after {
+		left: var(--tip-x, 50%);
+		top: calc(100% + 2px);
+	}
+
+	.category-bar {
+		display: block;
+		height: 6px;
+		border-radius: 3px;
+		background: var(--bg-muted);
+		overflow: hidden;
+	}
+
+	.category-bar-fill {
+		display: block;
+		height: 100%;
+		background: var(--accent);
+	}
+
+	.category-amount,
+	.category-share {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		color: var(--text);
+	}
+
+	.category-share {
+		color: var(--text-subtle);
+	}
+
+	@media (max-width: 640px) {
+		.category-row {
+			grid-template-columns: 1fr 7.5rem 3rem;
+		}
+
+		.category-track {
+			display: none;
+		}
 	}
 
 	.chart-empty {

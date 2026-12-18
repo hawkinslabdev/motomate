@@ -2,16 +2,38 @@ import type { PageServerLoad } from './$types';
 import { getVehiclesByUser, getOdometerLogs } from '#lib/db/repositories/vehicles.js';
 import { getVehicleExpenses } from '#lib/db/repositories/finance-transactions.js';
 import { getServiceLogsByVehicle } from '#lib/db/repositories/service-logs.js';
+import { getTrackersByVehicle } from '#lib/db/repositories/maintenance.js';
+import { getNotesByVehicle } from '#lib/db/repositories/notes.js';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const user = locals.user!;
 	const vehicles = await getVehiclesByUser(user.id);
 
-	const [odoByVehicle, expensesByVehicle, serviceByVehicle] = await Promise.all([
-		Promise.all(vehicles.map((v) => getOdometerLogs(v.id, user.id))),
-		Promise.all(vehicles.map((v) => getVehicleExpenses(v.id, user.id))),
-		Promise.all(vehicles.map((v) => getServiceLogsByVehicle(v.id, user.id)))
-	]);
+	const [odoByVehicle, expensesByVehicle, serviceByVehicle, trackersByVehicle, notesByVehicle] =
+		await Promise.all([
+			Promise.all(vehicles.map((v) => getOdometerLogs(v.id, user.id))),
+			Promise.all(vehicles.map((v) => getVehicleExpenses(v.id, user.id))),
+			Promise.all(vehicles.map((v) => getServiceLogsByVehicle(v.id, user.id))),
+			Promise.all(vehicles.map((v) => getTrackersByVehicle(v.id, user.id))),
+			Promise.all(vehicles.map((v) => getNotesByVehicle(v.id, user.id)))
+		]);
+
+	const prefs = user.settings?.page_prefs;
+	const reportOptions = Object.fromEntries(
+		vehicles.map((v, i) => {
+			const opts = (prefs as any)?.maintenance_report_opts?.[v.id] ?? {};
+			return [
+				v.id,
+				{
+					trackers: trackersByVehicle[i].map((t) => ({ id: t.id, name: t.template.name })),
+					excludedTrackerIds: (prefs?.maintenance_report_pdf?.[v.id] as string[] | undefined) ?? [],
+					includeAttachments: (opts.includeAttachments ?? true) as boolean,
+					includeNotes: (opts.includeNotes ?? false) as boolean,
+					hasNotes: notesByVehicle[i].length > 0
+				}
+			];
+		})
+	);
 
 	return {
 		user,
@@ -49,6 +71,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 			performed_at: s.performed_at,
 			notes: s.notes ?? null
 		})),
+		reportOptions,
 		page_prefs: user.settings?.page_prefs?.insights ?? null
 	};
 };

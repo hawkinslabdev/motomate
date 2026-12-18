@@ -21,7 +21,8 @@
 		locale = 'en',
 		ariaLabel = 'Line chart',
 		oneventclick,
-		viewLogLabel
+		viewLogLabel,
+		fromZero = true
 	}: {
 		points: Point[];
 		events?: EventMarker[];
@@ -32,13 +33,18 @@
 		ariaLabel?: string;
 		oneventclick?: () => void;
 		viewLogLabel?: string;
+		fromZero?: boolean;
 	} = $props();
 
 	const W = 600;
 	const PAD = { top: 20, right: 20, bottom: 40, left: 56 };
 	const INNER_W = W - PAD.left - PAD.right;
 
-	const minVal = $derived(points.length ? Math.min(...points.map((p) => p.value)) : 0);
+	const minVal = $derived.by(() => {
+		if (!points.length) return 0;
+		const min = Math.min(...points.map((p) => p.value));
+		return fromZero ? Math.min(0, min) : min;
+	});
 	const maxVal = $derived(points.length ? Math.max(...points.map((p) => p.value)) : 1);
 	const valRange = $derived(Math.max(maxVal - minVal, 1));
 
@@ -89,7 +95,9 @@
 		const step = Math.floor(points.length / 6);
 		const indices: number[] = [];
 		for (let i = 0; i < points.length; i += step) indices.push(i);
-		if (indices[indices.length - 1] !== points.length - 1) indices.push(points.length - 1);
+		const last = points.length - 1;
+		if (last - indices[indices.length - 1] <= step * 0.75) indices.pop();
+		if (indices[indices.length - 1] !== last) indices.push(last);
 		return indices;
 	});
 
@@ -227,7 +235,7 @@
 			<text
 				x={px}
 				y={height - PAD.bottom + 16}
-				text-anchor="middle"
+				text-anchor={i === points.length - 1 ? 'end' : i === 0 ? 'start' : 'middle'}
 				font-family="'JetBrains Mono', ui-monospace, monospace"
 				font-size="9"
 				fill="var(--text-subtle)"

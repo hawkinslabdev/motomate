@@ -57,7 +57,9 @@
 		const step = Math.floor(bars.length / 6);
 		const indices: number[] = [];
 		for (let i = 0; i < bars.length; i += step) indices.push(i);
-		if (indices[indices.length - 1] !== bars.length - 1) indices.push(bars.length - 1);
+		const last = bars.length - 1;
+		if (last - indices[indices.length - 1] <= step * 0.75) indices.pop();
+		if (indices[indices.length - 1] !== last) indices.push(last);
 		return indices;
 	});
 
@@ -177,6 +179,7 @@
 				fill={accentColor}
 				fill-opacity={hoveredBar === i ? 1 : 0.8}
 				onpointerenter={(e) => onBarPointerEnter(e, i)}
+				onpointermove={(e) => onBarPointerEnter(e, i)}
 				onclick={() => onbarclick?.(bar.label)}
 				onkeydown={(e) => {
 					if (e.key === 'Enter' || e.key === ' ') onbarclick?.(bar.label);

@@ -285,7 +285,7 @@
 					<div class="vehicle-name-row">
 						<h1 class="vehicle-name">{vehicle.name}</h1>
 						{#if vehicle.archived_at}
-							<span class="archived-tag">{$_('vehicle.layout.archived')}</span>
+							<span class="chip chip-label">{$_('vehicle.layout.archived')}</span>
 						{/if}
 					</div>
 					<div class="vehicle-subtitle">
@@ -302,7 +302,27 @@
 										{part}
 									</span>{:else}{part}{/if}{/each}
 						</span>
-						<span class="odo-unit">{vehicle.odometer_unit}</span>
+						<a
+							href="/insights?v={vehicle.id}"
+							class="odo-unit"
+							aria-label="{vehicle.odometer_unit}, {$_('layout.nav.insights')}"
+							data-tooltip={$_('layout.nav.insights')}
+						>
+							{vehicle.odometer_unit}<svg
+								class="odo-link-icon"
+								width="14"
+								height="14"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M7 17L17 7"></path><path d="M7 7h10v10"></path>
+							</svg>
+						</a>
 					</div>
 				</div>
 
@@ -850,15 +870,6 @@
 		overflow-wrap: break-word;
 		word-break: break-word;
 	}
-	.archived-tag {
-		font-size: var(--text-xs);
-		font-weight: 600;
-		padding: 0.125rem 0.5rem;
-		border-radius: 4px;
-		background: var(--bg-muted);
-		color: var(--text-subtle);
-		border: 1px solid var(--border);
-	}
 	.vehicle-subtitle {
 		font-size: var(--text-sm);
 		color: var(--text-muted);
@@ -872,6 +883,31 @@
 		align-items: baseline;
 		gap: 0.375rem;
 		margin-top: 0.625rem;
+	}
+	.odo-link-icon {
+		display: inline-block;
+		margin-left: 2px;
+		vertical-align: -1px;
+		color: var(--text-subtle);
+		transition: color 0.15s;
+	}
+	.odo-unit:hover,
+	.odo-unit:hover .odo-link-icon {
+		color: var(--text);
+		background: var(--bg-muted);
+	}
+	.odo-unit:hover .odo-link-icon {
+		background: none;
+	}
+	.odo-unit:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	@media (pointer: coarse) {
+		.odo-unit {
+			padding-block: 0.75rem;
+			margin-block: -0.75rem;
+		}
 	}
 	.odo-num {
 		font-family: var(--font-mono);
@@ -887,8 +923,15 @@
 	.odo-unit {
 		font-size: var(--text-sm);
 		color: var(--text-subtle);
+		white-space: nowrap;
+		text-decoration: none;
+		padding: 0.125rem 0.375rem;
+		margin-left: -0.25rem;
+		border-radius: 6px;
+		transition:
+			color 0.15s,
+			background 0.15s;
 	}
-
 	/* Tabs */
 	.vehicle-tabs-bar {
 		display: flex;
@@ -1671,8 +1714,8 @@
 		align-items: center;
 		justify-content: center;
 		gap: var(--space-2);
-		min-height: 44px;
-		border-radius: 10px;
+		min-height: var(--control-h);
+		border-radius: var(--control-radius);
 		font-size: var(--text-sm);
 		font-weight: 500;
 		text-decoration: none;
@@ -1703,7 +1746,7 @@
 	}
 	:global(:where(.vehicle-content) .filters-toggle) {
 		display: none;
-		min-width: 44px;
+		min-width: var(--control-h);
 		padding: 0.5rem;
 	}
 	:global(:where(.vehicle-content) .filters-toggle--active) {
@@ -1723,6 +1766,9 @@
 		:global(:where(.vehicle-content) .filters--closed > :not(.view-controls)) {
 			display: none !important;
 		}
+		:global(:where(.vehicle-content) .filters--closed:not(:has(> .view-controls))) {
+			display: none;
+		}
 		:global(:where(.vehicle-content) .page-header) {
 			flex-direction: column;
 			align-items: stretch;
@@ -1730,6 +1776,16 @@
 		:global(:where(.vehicle-content) .page-actions) {
 			flex-direction: row-reverse;
 			justify-content: flex-end;
+		}
+		:global(:where(.vehicle-content) .page-actions > .btn-primary) {
+			flex: 1;
+		}
+		:global(:where(.vehicle-content) .view-controls) {
+			margin-left: 0;
+			width: 100%;
+		}
+		:global(:where(.vehicle-content) .view-controls .view-toggle) {
+			flex: 1;
 		}
 	}
 	:global(:where(.vehicle-content) .month-divider) {
