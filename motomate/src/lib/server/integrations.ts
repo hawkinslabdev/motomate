@@ -205,7 +205,6 @@ export function onDocumentCreated(userId: string, doc: Document): void {
 					tags: tagId !== undefined ? [tagId] : undefined,
 					correspondent: correspondentId
 				});
-				await advancePaperlessCursor(userId, doc.created_at);
 				await reportSuccess(userId, 'paperless');
 			} catch (e) {
 				if (e instanceof PaperlessRejection)
@@ -231,17 +230,6 @@ export function onDocumentRenamed(userId: string, doc: Document): void {
 			await reportFailure(user, 'paperless', e);
 		}
 	})().catch((e) => console.error('[integrations] rename hook failed', doc.id, e));
-}
-
-// Keeps the backfill cursor level with what the live hook already sent, so a later sync does not repost it.
-async function advancePaperlessCursor(userId: string, createdAt: string): Promise<void> {
-	const user = await getUserById(userId);
-	const current = user?.settings?.integrations;
-	if (!current?.paperless) return;
-	if (current.paperless.last_sync_at && current.paperless.last_sync_at >= createdAt) return;
-	await updateUserSettings(userId, {
-		integrations: { ...current, paperless: { ...current.paperless, last_sync_at: createdAt } }
-	});
 }
 
 export type SyncSummary = {
@@ -352,17 +340,15 @@ export async function syncAll(
 				await noteSkipped(doc, skip);
 				continue;
 			}
-			// resend skips the cursor above, so check paperless directly instead for an existing match
-			if (opts.resend) {
-				const already =
-					(await bestEffort('duplicate check', () =>
-						paperlessDocumentExists(paperless, `${doc.id}__`)
-					)) ||
-					(await bestEffort('duplicate check', () => paperlessDocumentExists(paperless, doc.name)));
-				if (already) {
-					summary.docsAlreadySent++;
-					continue;
-				}
+			// The cursor only advances on a clean run, so a retry or resend checks paperless for an existing match first
+			const already =
+				(await bestEffort('duplicate check', () =>
+					paperlessDocumentExists(paperless, `${doc.id}__`)
+				)) ||
+				(await bestEffort('duplicate check', () => paperlessDocumentExists(paperless, doc.name)));
+			if (already) {
+				summary.docsAlreadySent++;
+				continue;
 			}
 			const vName = vehicleName.get(doc.vehicle_id);
 			const tagId = vName

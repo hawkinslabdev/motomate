@@ -23,6 +23,7 @@
 - Fix: Consistent height and corner radius for buttons and inputs
 - Fix: Compact spacing on mobile views
 - Fix: Translated link editor and document rename buttons
+- Fix: Paperless sync skips documents already archived and retries documents that failed to upload
 - Security: Stricter CSP allowing only approved page scripts and blocking unauthorized inline scripts
 - Security: Updated dependencies
 

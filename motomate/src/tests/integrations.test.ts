@@ -477,6 +477,21 @@ describe('syncAll', () => {
 		expect(vi.mocked(paperlessPost)).not.toHaveBeenCalled();
 	});
 
+	it('does not re-upload on a normal run what a failed earlier run already sent', async () => {
+		vi.mocked(getUserById).mockResolvedValue({ id: 'u1', settings: settings() } as never);
+		vi.mocked(getDocumentsByUser).mockResolvedValue([
+			doc('a', '2026-01-01 10:00:00'),
+			doc('b', '2026-01-02 10:00:00')
+		] as never);
+		vi.mocked(paperlessDocumentExists).mockImplementation(async (_cfg, query) => query === 'a__');
+
+		const summary = await syncAll('u1');
+
+		expect(summary.docsAlreadySent).toBe(1);
+		expect(summary.docsPushed).toBe(1);
+		expect(vi.mocked(paperlessPost).mock.calls[0][1].filename).toBe('b__b.pdf');
+	});
+
 	it('does not re-upload a document synced before filenames carried the id (bare filename match)', async () => {
 		vi.mocked(getUserById).mockResolvedValue({ id: 'u1', settings: settings() } as never);
 		vi.mocked(getDocumentsByUser).mockResolvedValue([doc('a', '2026-01-01 10:00:00')] as never);
