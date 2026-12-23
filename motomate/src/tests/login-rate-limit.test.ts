@@ -68,7 +68,7 @@ describe('login rate limiting behind a shared client address', () => {
 	});
 
 	it('lets a correct password through after the shared address runs out', async () => {
-		for (let i = 0; i < 100; i++) await attempt(`junk-${i}@example.com`);
+		await Promise.all(Array.from({ length: 100 }, (_, i) => attempt(`junk-${i}@example.com`)));
 
 		expect((await attempt('fresh@example.com')).status).toBe(400);
 		expect((await attempt('fresh@example.com')).status).toBe(429);
