@@ -29,3 +29,9 @@ export function rateLimit(key: string, max: number, windowMs: number): boolean {
 	bucket.count++;
 	return true;
 }
+
+// Returns one attempt to bucket.
+export function refundRateLimit(key: string): void {
+	const bucket = store.get(key);
+	if (bucket && bucket.count > 0) bucket.count--;
+}

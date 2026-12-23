@@ -47,17 +47,17 @@ export const actions: Actions = {
 			return fail(403, { error: errors.registrationClosed, email: '' });
 		}
 
-		// Coarse: behind a proxy this bucket is shared by every visitor, so it cannot be tight.
-		const ip = getClientAddress();
-		if (!rateLimit(`register:ip:${ip}`, 50, 60 * 60_000)) {
-			return fail(429, { error: errors.rateLimited, email: '' });
-		}
-
 		if (!(await verifyAltcha(data.altcha))) {
 			return fail(400, {
 				error: errors.verificationFailed,
 				email: String(data.email ?? '')
 			});
+		}
+
+		// Coarse: behind a proxy this bucket is shared by all visitors.
+		const ip = getClientAddress();
+		if (!rateLimit(`register:ip:${ip}`, 50, 60 * 60_000)) {
+			return fail(429, { error: errors.rateLimited, email: '' });
 		}
 
 		const parsed = CreateUserSchema.safeParse({ email: data.email, password: data.password });

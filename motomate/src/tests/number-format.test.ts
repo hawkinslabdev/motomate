@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { UserSettingsSchema } from '#lib/validators/schemas.js';
 import {
 	browserNumberFormat,
 	formatCurrency,
@@ -24,6 +25,25 @@ describe('number format', () => {
 		expect(formatDateLong('2026-01-05', formatLocale('en', 'dot'))).toBe(
 			formatDateLong('2026-01-05', 'en')
 		);
+	});
+});
+
+describe('invalid locale and currency', () => {
+	it('formats with en and EUR', () => {
+		expect(formatNumber(1234, 'en%20')).toBe('1,234');
+		expect(formatCurrency(150, '123', 'en%20')).toBe('€1.50');
+		expect(formatDateLong('2026-01-05', 'en%20')).toBe(formatDateLong('2026-01-05', 'en'));
+	});
+
+	it('resets them on the next setting write and keeps valid values', () => {
+		expect(UserSettingsSchema.parse({ locale: 'en%20', currency: '123' })).toMatchObject({
+			locale: 'en',
+			currency: 'EUR'
+		});
+		expect(UserSettingsSchema.parse({ locale: 'nl-NL', currency: 'SEK' })).toMatchObject({
+			locale: 'nl-NL',
+			currency: 'SEK'
+		});
 	});
 });
 

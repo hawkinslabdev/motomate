@@ -13,7 +13,7 @@ import {
 import { verifyAltcha } from '#lib/auth/altcha.js';
 import { getOidcConfig } from '#lib/auth/oidc.js';
 import { LoginSchema, MagicLinkRequestSchema } from '#lib/validators/schemas.js';
-import { rateLimit } from '#lib/auth/rate-limit.js';
+import { rateLimit, refundRateLimit } from '#lib/auth/rate-limit.js';
 import type { Actions, PageServerLoad } from './$types';
 import { hash, verify } from '@node-rs/argon2';
 import { locales as localeMap } from '#lib/i18n/locales.js';
@@ -75,10 +75,6 @@ export const actions: Actions = {
 		const messages = localeMessages[userLocale] ?? localeMessages['en'];
 		const errors = messages.auth.login.errors;
 
-		// Behind a proxy all requests share one address, so this is a coarse backstop; the per-account bucket does the real work
-		if (!rateLimit(`login:ip:${ip}`, 100, 15 * 60_000)) {
-			return fail(429, { error: errors.rateLimited, email: '' });
-		}
 		const remember = data.remember === 'on';
 		const parsed = LoginSchema.safeParse(data);
 
@@ -89,7 +85,11 @@ export const actions: Actions = {
 			});
 		}
 
-		if (!rateLimit(`login:email:${parsed.data.email}`, 10, 15 * 60_000)) {
+		// Behind a proxy all visitors can share one address. A full address bucket cuts each account to one failure instead of blocking everyone.
+		const ipKey = `login:ip:${ip}`;
+		const emailKey = `login:email:${parsed.data.email}`;
+		const ipOk = rateLimit(ipKey, 100, 15 * 60_000);
+		if (!rateLimit(emailKey, ipOk ? 10 : 1, 15 * 60_000)) {
 			return fail(429, { error: errors.rateLimited, email: parsed.data.email });
 		}
 
@@ -102,6 +102,8 @@ export const actions: Actions = {
 		if (!user || !user.password_hash || !valid) {
 			return fail(400, { error: errors.invalidCredentials, email: parsed.data.email });
 		}
+		refundRateLimit(emailKey);
+		if (ipOk) refundRateLimit(ipKey);
 
 		if (PUBLIC_DEMO_ENABLED === 'true') {
 			// Demo mode: always reset locale to English so shared account is never mutated by visitor browser locale.
@@ -162,12 +164,12 @@ export const actions: Actions = {
 
 		const ip = getClientAddress();
 
-		if (!rateLimit(`magic:ip:${ip}`, 50, 60 * 60_000)) {
-			return fail(429, { error: errors.rateLimited });
-		}
-
 		if (!(await verifyAltcha(data.altcha))) {
 			return fail(400, { error: errors.verificationFailed });
+		}
+
+		if (!rateLimit(`magic:ip:${ip}`, 50, 60 * 60_000)) {
+			return fail(429, { error: errors.rateLimited });
 		}
 		const parsed = MagicLinkRequestSchema.safeParse(data);
 

@@ -5,7 +5,7 @@ description: "Address, email, registration and reminder settings"
 
 # Configuration
 
-Settings are environment variables in the `environment` section of `docker-compose.yml`. Most installations need the address and email settings. Apply a change with:
+Settings are environment variables in the `environment` section of `docker-compose.yml`. The [example file](https://github.com/hawkinslabdev/motomate/blob/main/docker-compose.yml) lists the common ones. Most installations need the address and email settings. Apply a change with:
 
 ```bash
 docker compose up -d
@@ -20,6 +20,17 @@ docker compose up -d
 | `AUTH_COOKIE_SECURE` | `true` for HTTPS. |
 
 For a reverse proxy, also set `ADDRESS_HEADER=x-forwarded-for` and `XFF_DEPTH` to the number of proxies.
+
+### Optional hardening
+
+With HTTPS through a reverse proxy on the same server, these settings limit cookies to HTTPS and close port `3000` to other devices:
+
+```yaml [docker-compose.yml]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - AUTH_COOKIE_SECURE=true
+```
 
 ## Email
 

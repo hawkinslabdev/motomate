@@ -27,7 +27,8 @@ services:
       # - MCP_ENABLED=false
       # - MCP_OIDC=true
 
-      # Very optional. Set both when running behind a complicated reverse proxy setup.
+      # Set both behind a reverse proxy. Without them all visitors share one rate limit.
+      # The proxy must append the client address to the header. XFF_DEPTH is the number of proxies.
       # - ADDRESS_HEADER=x-forwarded-for
       # - XFF_DEPTH=1
     restart: unless-stopped

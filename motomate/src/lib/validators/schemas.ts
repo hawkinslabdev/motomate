@@ -170,6 +170,9 @@ export const IntegrationsSchema = z
 	})
 	.optional();
 
+const CurrencySchema = z.string().regex(/^[A-Za-z]{3}$/);
+
+// Invalid stored values fall back.
 export const UserSettingsSchema = z.object({
 	theme: z.enum(['system', 'light', 'dark']).default('system'),
 	appearance: z
@@ -181,9 +184,13 @@ export const UserSettingsSchema = z.object({
 			motion: z.enum(APPEARANCE_OPTIONS.motion).optional()
 		})
 		.optional(),
-	currency: z.string().length(3).default('EUR'),
+	currency: CurrencySchema.default('EUR').catch('EUR'),
 	odometer_unit: DistanceUnitSchema.default(DEFAULT_ODOMETER_UNIT),
-	locale: z.string().default('en'),
+	locale: z
+		.string()
+		.regex(/^[a-z]{2}(-[A-Z]{2})?$/)
+		.default('en')
+		.catch('en'),
 	number_format: z.enum(NUMBER_FORMATS).nullable().optional(),
 	due_soon_window: z.enum(DUE_SOON_WINDOWS).optional(),
 	session_days: z.number().int().min(1).max(365).optional(),
@@ -207,7 +214,7 @@ export const CreateUserSchema = z.object({
 });
 
 export const LoginSchema = z.object({
-	email: z.string().email('Please enter a valid email address').toLowerCase().trim(),
+	email: z.string().max(254).email('Please enter a valid email address').toLowerCase().trim(),
 	password: z.string().min(1, 'Enter your password')
 });
 
@@ -260,9 +267,9 @@ export const UpdateVehicleSchema = CreateVehicleSchema.extend({
 		sort_order: optInt(),
 		cover_image_key: z.string().max(500).nullish(),
 		purchase_price_cents: z.number().int().min(0).nullable().optional(),
-		purchase_price_currency: z.string().length(3).nullable().optional(),
+		purchase_price_currency: CurrencySchema.nullable().optional(),
 		sold_price_cents: z.number().int().min(0).nullable().optional(),
-		sold_price_currency: z.string().length(3).nullable().optional()
+		sold_price_currency: CurrencySchema.nullable().optional()
 	});
 
 export const CreateTaskTemplateSchema = z.object({
@@ -284,7 +291,7 @@ export const CreateServiceLogSchema = z.object({
 	performed_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD'),
 	odometer_at_service: reqInt(0),
 	cost_cents: optInt(0),
-	currency: z.string().length(3).default('EUR'),
+	currency: CurrencySchema.default('EUR'),
 	notes: optStr(2000),
 	parts_used: z
 		.array(
@@ -364,7 +371,7 @@ export const CreateTravelSchema = z.object({
 	title: z.string().min(1).max(200).trim(),
 	remark: optStr(2000),
 	total_expenses_cents: optInt(0),
-	currency: z.string().length(3).default('EUR'),
+	currency: CurrencySchema.default('EUR'),
 	gpx_document_ids: z.array(z.string()).default([])
 });
 

@@ -33,6 +33,15 @@ export function browserNumberFormat(acceptLanguage: string | null): NumberFormat
 	return null;
 }
 
+function safeLocale(locale: string): string {
+	try {
+		Intl.getCanonicalLocales(locale);
+		return locale;
+	} catch {
+		return 'en';
+	}
+}
+
 function applySeparators(fmt: Intl.NumberFormat, value: number, locale: string): string {
 	const style = NUMBER_FORMATS.find((f) => locale.endsWith(`-x-${f}`));
 	if (!style) return fmt.format(value);
@@ -47,7 +56,7 @@ function applySeparators(fmt: Intl.NumberFormat, value: number, locale: string):
 export function formatNumber(value: number, locale = 'en'): string {
 	let fmt = _numFmtCache.get(locale);
 	if (!fmt) {
-		fmt = new Intl.NumberFormat(locale);
+		fmt = new Intl.NumberFormat(safeLocale(locale));
 		_numFmtCache.set(locale, fmt);
 	}
 	return applySeparators(fmt, value, locale);
@@ -63,9 +72,9 @@ export function formatCurrency(cents: number, currency = 'EUR', locale = 'en'): 
 	const key = `${locale}:${currency}`;
 	let fmt = _currFmtCache.get(key);
 	if (!fmt) {
-		fmt = new Intl.NumberFormat(locale, {
+		fmt = new Intl.NumberFormat(safeLocale(locale), {
 			style: 'currency',
-			currency,
+			currency: /^[A-Za-z]{3}$/.test(currency) ? currency : 'EUR',
 			minimumFractionDigits: 2,
 			maximumFractionDigits: 2
 		});
@@ -95,13 +104,17 @@ export function formatDateShort(dateStr: string, locale = 'en'): string {
 		month: 'short',
 		...(includeYear && { year: 'numeric' })
 	};
-	return d.toLocaleDateString(locale, opts);
+	return d.toLocaleDateString(safeLocale(locale), opts);
 }
 
 /* Format a date string as "5 January 2026" */
 export function formatDateLong(dateStr: string, locale = 'en'): string {
 	const d = new Date(dateStr + 'T00:00:00');
-	return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+	return d.toLocaleDateString(safeLocale(locale), {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric'
+	});
 }
 
 /* Parse an ISO or SQLite datetime string as UTC */
@@ -115,7 +128,7 @@ export function parseUtc(dateStr: string): Date {
 /* Format a datetime string as "5 Jan 2026, 14:30" */
 export function formatDateTime(dateStr: string, locale = 'en', timezone?: string): string {
 	const d = parseUtc(dateStr);
-	return d.toLocaleString(locale, {
+	return d.toLocaleString(safeLocale(locale), {
 		day: 'numeric',
 		month: 'short',
 		year: 'numeric',
@@ -132,5 +145,5 @@ export function formatYearMonth(
 	month: 'long' | 'short' = 'long'
 ): string {
 	const [y, m] = ym.split('-');
-	return new Date(+y, +m - 1).toLocaleDateString(locale, { month, year: 'numeric' });
+	return new Date(+y, +m - 1).toLocaleDateString(safeLocale(locale), { month, year: 'numeric' });
 }
