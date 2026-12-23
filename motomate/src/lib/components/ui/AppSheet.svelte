@@ -58,12 +58,10 @@
 	<div class="sheet-backdrop" onclick={handleBackdrop} aria-hidden="true"></div>
 
 	<div
-		class="sheet-panel"
-		class:sheet-panel--wide={sheet.wide}
+		class={['sheet-panel', { 'sheet-panel--wide': sheet.wide, 'sheet-panel--dragging': dragging }]}
 		role="dialog"
 		aria-modal="true"
 		aria-labelledby="sheet-title"
-		class:sheet-panel--dragging={dragging}
 		style:transform={dragY ? `translateY(${dragY}px)` : undefined}
 	>
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -98,8 +96,8 @@
 
 		<div class="sheet-body">
 			{#if sheet.formComponent}
-				{@const Cmp = sheet.formComponent}
-				{@const props = (sheet.formData ?? {}) as Record<string, unknown>}
+				{const Cmp = $derived(sheet.formComponent)}
+				{const props = $derived((sheet.formData ?? {}) as Record<string, unknown>)}
 				<Cmp {...props} />
 			{/if}
 		</div>

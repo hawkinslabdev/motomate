@@ -41,7 +41,7 @@
 		<h1 class="page-title">{$_('vehicle.add.title')}</h1>
 	</div>
 
-	<form method="POST" use:enhance class="vehicle-form">
+	<form method="POST" {@attach enhance()} class="vehicle-form">
 		<div class="form-section">
 			<h2 class="section-eyebrow">{$_('vehicle.add.sections.type')}</h2>
 			<div class="type-cards">

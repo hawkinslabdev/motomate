@@ -142,7 +142,7 @@
 		method="POST"
 		action={isEdit ? '?/update' : '?/create'}
 		class="note-form"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			submitting = true;
 			return async ({ result, update }) => {
 				await update();
@@ -152,7 +152,7 @@
 					sheet.closeSheet();
 				}
 			};
-		}}
+		})}
 	>
 		{#if isEdit}
 			<input type="hidden" name="id" value={editData!.id} />

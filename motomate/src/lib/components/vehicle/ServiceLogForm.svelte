@@ -130,7 +130,7 @@
 	{action}
 	enctype="multipart/form-data"
 	class="form"
-	use:enhance={({ formData }) => {
+	{@attach enhance(({ formData }) => {
 		if (attachFile) formData.set('attachment_file', attachFile);
 		submitting = true;
 		return async ({ result, update }) => {
@@ -141,7 +141,7 @@
 				sheet.closeSheet();
 			}
 		};
-	}}
+	})}
 >
 	{#if showDraftBanner}
 		<DraftBanner

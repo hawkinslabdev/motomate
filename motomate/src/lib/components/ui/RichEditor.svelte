@@ -177,8 +177,7 @@
 		<div class="toolbar-group">
 			<button
 				type="button"
-				class="tb-btn tb-bold"
-				class:tb-btn--active={active.bold}
+				class={['tb-btn tb-bold', { 'tb-btn--active': active.bold }]}
 				onclick={() => editor?.chain().focus().toggleBold().run()}
 				data-tooltip={$_('richEditor.bold')}
 				aria-label={$_('richEditor.bold')}
@@ -187,8 +186,7 @@
 			</button>
 			<button
 				type="button"
-				class="tb-btn tb-italic"
-				class:tb-btn--active={active.italic}
+				class={['tb-btn tb-italic', { 'tb-btn--active': active.italic }]}
 				onclick={() => editor?.chain().focus().toggleItalic().run()}
 				data-tooltip={$_('richEditor.italic')}
 				aria-label={$_('richEditor.italic')}
@@ -202,8 +200,7 @@
 		<div class="toolbar-group">
 			<button
 				type="button"
-				class="tb-btn"
-				class:tb-btn--active={active.h2}
+				class={['tb-btn', { 'tb-btn--active': active.h2 }]}
 				onclick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
 				data-tooltip={$_('richEditor.heading2')}
 				aria-label={$_('richEditor.heading2')}
@@ -212,8 +209,7 @@
 			</button>
 			<button
 				type="button"
-				class="tb-btn"
-				class:tb-btn--active={active.h3}
+				class={['tb-btn', { 'tb-btn--active': active.h3 }]}
 				onclick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()}
 				data-tooltip={$_('richEditor.heading3')}
 				aria-label={$_('richEditor.heading3')}
@@ -227,8 +223,7 @@
 		<div class="toolbar-group">
 			<button
 				type="button"
-				class="tb-btn"
-				class:tb-btn--active={active.bullet}
+				class={['tb-btn', { 'tb-btn--active': active.bullet }]}
 				onclick={() => editor?.chain().focus().toggleBulletList().run()}
 				data-tooltip={$_('richEditor.bulletList')}
 				aria-label={$_('richEditor.bulletList')}
@@ -242,8 +237,7 @@
 			</button>
 			<button
 				type="button"
-				class="tb-btn"
-				class:tb-btn--active={active.ordered}
+				class={['tb-btn', { 'tb-btn--active': active.ordered }]}
 				onclick={() => editor?.chain().focus().toggleOrderedList().run()}
 				data-tooltip={$_('richEditor.numberedList')}
 				aria-label={$_('richEditor.numberedList')}
@@ -257,8 +251,7 @@
 			</button>
 			<button
 				type="button"
-				class="tb-btn"
-				class:tb-btn--active={active.blockquote}
+				class={['tb-btn', { 'tb-btn--active': active.blockquote }]}
 				onclick={() => editor?.chain().focus().toggleBlockquote().run()}
 				data-tooltip={$_('richEditor.blockquote')}
 				aria-label={$_('richEditor.blockquote')}
@@ -271,8 +264,7 @@
 			</button>
 			<button
 				type="button"
-				class="tb-btn tb-mono"
-				class:tb-btn--active={active.codeBlock}
+				class={['tb-btn tb-mono', { 'tb-btn--active': active.codeBlock }]}
 				onclick={() => editor?.chain().focus().toggleCodeBlock().run()}
 				data-tooltip={$_('richEditor.codeBlock')}
 				aria-label={$_('richEditor.codeBlock')}
@@ -286,8 +278,7 @@
 		<div class="toolbar-group">
 			<button
 				type="button"
-				class="tb-btn"
-				class:tb-btn--active={active.link || showLinkInput}
+				class={['tb-btn', { 'tb-btn--active': active.link || showLinkInput }]}
 				onclick={openLinkDialog}
 				data-tooltip={$_('richEditor.link')}
 				aria-label={$_('richEditor.link')}
@@ -317,8 +308,7 @@
 			{#if docs.length > 0}
 				<button
 					type="button"
-					class="tb-btn tb-doc"
-					class:tb-btn--active={showDocPicker}
+					class={['tb-btn tb-doc', { 'tb-btn--active': showDocPicker }]}
 					onclick={() => {
 						showDocPicker = !showDocPicker;
 						if (showDocPicker) setTimeout(() => docSearchEl?.focus(), 0);
@@ -408,8 +398,7 @@
 
 	<div
 		bind:this={editorEl}
-		class="editor-content"
-		class:editor-content--hidden={editorFailed}
+		class={['editor-content', { 'editor-content--hidden': editorFailed }]}
 		style="min-height:{minHeight}"
 		data-placeholder={placeholder}
 	></div>

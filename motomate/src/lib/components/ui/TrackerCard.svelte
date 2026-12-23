@@ -125,10 +125,14 @@
 </script>
 
 <div
-	class="tracker-card"
-	class:tracker-card--due={tracker.status === 'due'}
-	class:tracker-card--overdue={tracker.status === 'overdue'}
-	class:tracker-card--logged={isRecentlyLogged}
+	class={[
+		'tracker-card',
+		{
+			'tracker-card--due': tracker.status === 'due',
+			'tracker-card--overdue': tracker.status === 'overdue',
+			'tracker-card--logged': isRecentlyLogged
+		}
+	]}
 >
 	<div class="tracker-main">
 		<div class="tracker-info">
@@ -194,8 +198,7 @@
 		<div class="tracker-actions">
 			{#if tracker.status !== 'ok'}
 				<button
-					class="log-btn"
-					class:log-btn--active={isLogging}
+					class={['log-btn', { 'log-btn--active': isLogging }]}
 					onclick={(e) => {
 						e.stopPropagation();
 						onlogclick?.(tracker.id);
@@ -207,7 +210,9 @@
 			{#if serviceLogs.length > 0}
 				<button
 					class="history-btn"
-					aria-label={$_('maintenance.tracker.historyCount', { values: { count: serviceLogs.length } })}
+					aria-label={$_('maintenance.tracker.historyCount', {
+						values: { count: serviceLogs.length }
+					})}
 					onclick={(e) => {
 						e.stopPropagation();
 						onhistoryclick?.(tracker.id);
@@ -253,8 +258,8 @@
 						<span class="history-month-line"></span>
 					</div>
 					{#each logs as log}
-						<div class="history-entry" class:history-entry--reminder={log.is_reminder}>
-							<span class="history-dot" class:history-dot--reminder={log.is_reminder}></span>
+						<div class={['history-entry', { 'history-entry--reminder': log.is_reminder }]}>
+							<span class={['history-dot', { 'history-dot--reminder': log.is_reminder }]}></span>
 							<span class="history-title">
 								{log.is_reminder ? $_('maintenance.tracker.reminderBadge') : tracker.template.name}
 							</span>

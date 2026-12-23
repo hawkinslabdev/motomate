@@ -312,8 +312,10 @@
 	<div class="page-actions">
 		<button
 			type="button"
-			class="btn-ghost filters-toggle"
-			class:filters-toggle--active={!!searchQuery || categoryFilter !== 'all'}
+			class={[
+				'btn-ghost filters-toggle',
+				{ 'filters-toggle--active': !!searchQuery || categoryFilter !== 'all' }
+			]}
 			onclick={() => (filtersOpen = !filtersOpen)}
 			aria-label={$_('common.filter')}
 			aria-expanded={filtersOpen}
@@ -332,8 +334,10 @@
 
 <!-- Filters -->
 <div
-	class="filters"
-	class:filters--closed={!filtersOpen && !(!!searchQuery || categoryFilter !== 'all')}
+	class={[
+		'filters',
+		{ 'filters--closed': !filtersOpen && !(!!searchQuery || categoryFilter !== 'all') }
+	]}
 >
 	<div class="search-box">
 		<input
@@ -398,10 +402,14 @@
 		{#each data.docs as doc (doc.id)}
 			<div
 				id="doc-{doc.id}"
-				class="doc-row"
-				class:doc-row--expiring={isExpiringSoon(doc.expires_at)}
-				class:doc-row--expired={isExpired(doc.expires_at)}
-				class:doc-row--highlight={highlightId === doc.id}
+				class={[
+					'doc-row',
+					{
+						'doc-row--expiring': isExpiringSoon(doc.expires_at),
+						'doc-row--expired': isExpired(doc.expires_at),
+						'doc-row--highlight': highlightId === doc.id
+					}
+				]}
 			>
 				<div class="doc-icon">{@html fileIconSvg(doc.mime_type)}</div>
 				<div class="doc-info">
@@ -410,7 +418,7 @@
 							method="POST"
 							action="?/rename"
 							class="edit-name-form"
-							use:enhance={() => {
+							{@attach enhance(() => {
 								const id = doc.id;
 								const next = editingName.trim();
 								if (next) titleOverrides[id] = next;
@@ -418,7 +426,7 @@
 									if (result.type === 'failure') delete titleOverrides[id];
 									await update({ refreshAll: false });
 								};
-							}}
+							})}
 						>
 							<input type="hidden" name="id" value={doc.id} />
 							<input type="text" name="name" bind:value={editingName} class="edit-name-input" />
@@ -493,10 +501,14 @@
 				{#each docs as doc (doc.id)}
 					<div
 						id="doc-{doc.id}"
-						class="timeline-entry"
-						class:timeline-entry--expiring={isExpiringSoon(doc.expires_at)}
-						class:timeline-entry--expired={isExpired(doc.expires_at)}
-						class:timeline-entry--highlight={highlightId === doc.id}
+						class={[
+							'timeline-entry',
+							{
+								'timeline-entry--expiring': isExpiringSoon(doc.expires_at),
+								'timeline-entry--expired': isExpired(doc.expires_at),
+								'timeline-entry--highlight': highlightId === doc.id
+							}
+						]}
 					>
 						<span class="entry-dot"></span>
 						<div class="entry-content">

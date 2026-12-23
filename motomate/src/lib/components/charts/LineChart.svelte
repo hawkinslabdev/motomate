@@ -209,7 +209,9 @@
 		</defs>
 
 		{#each yTicks as tick (tick)}
-			{@const py = PAD.top + ((maxVal - tick) / valRange) * (height - PAD.top - PAD.bottom)}
+			{const py = $derived(
+				PAD.top + ((maxVal - tick) / valRange) * (height - PAD.top - PAD.bottom)
+			)}
 			<line
 				x1={PAD.left}
 				x2={W - PAD.right}
@@ -231,7 +233,7 @@
 		{/each}
 
 		{#each xTickIndices as i (i)}
-			{@const px = toX(i, points.length)}
+			{const px = $derived(toX(i, points.length))}
 			<text
 				x={px}
 				y={height - PAD.bottom + 16}
@@ -245,9 +247,10 @@
 		{/each}
 
 		{#if points.length >= 2}
-			{@const baseline = height - PAD.bottom}
-			{@const getY = (v: number) =>
-				PAD.top + ((maxVal - v) / valRange) * (height - PAD.top - PAD.bottom)}
+			{const baseline = $derived(height - PAD.bottom)}
+			{const getY = $derived(
+				(v: number) => PAD.top + ((maxVal - v) / valRange) * (height - PAD.top - PAD.bottom)
+			)}
 			<path d={areaPath(points, getY, baseline)} fill="url(#area-grad-line)" />
 			<path
 				d={smoothLinePath(points, getY)}
@@ -261,17 +264,19 @@
 
 		{#if points.length <= 24}
 			{#each points as p, i (p.label)}
-				{@const px = toX(i, points.length)}
-				{@const py = PAD.top + ((maxVal - p.value) / valRange) * (height - PAD.top - PAD.bottom)}
+				{const px = $derived(toX(i, points.length))}
+				{const py = $derived(
+					PAD.top + ((maxVal - p.value) / valRange) * (height - PAD.top - PAD.bottom)
+				)}
 				<circle cx={px} cy={py} r="3" fill={accentColor} />
 			{/each}
 		{/if}
 
 		{#each events as ev (ev.label)}
-			{@const idx = points.findIndex((p) => p.label === ev.label)}
+			{const idx = $derived(points.findIndex((p) => p.label === ev.label))}
 			{#if idx !== -1}
-				{@const px = toX(idx, points.length)}
-				{@const isHovered = hoveredEvent === ev.label}
+				{const px = $derived(toX(idx, points.length))}
+				{const isHovered = $derived(hoveredEvent === ev.label)}
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 				<line
 					role={oneventclick ? 'button' : undefined}

@@ -169,60 +169,57 @@
 		}
 	}
 
-	function swipeable(node: HTMLElement, params: { onDismiss: () => void }) {
-		let startX = 0;
-		let startY = 0;
-		let currentX = 0;
-		let isHorizontal: boolean | null = null;
+	function swipeable(onDismiss: () => void) {
+		return (node: HTMLElement) => {
+			let startX = 0;
+			let startY = 0;
+			let currentX = 0;
+			let isHorizontal: boolean | null = null;
 
-		function onStart(e: TouchEvent) {
-			startX = e.touches[0].clientX;
-			startY = e.touches[0].clientY;
-			currentX = 0;
-			isHorizontal = null;
-			node.style.transition = 'none';
-		}
-
-		function onMove(e: TouchEvent) {
-			const dx = e.touches[0].clientX - startX;
-			const dy = e.touches[0].clientY - startY;
-			if (isHorizontal === null && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
-				isHorizontal = Math.abs(dx) > Math.abs(dy);
+			function onStart(e: TouchEvent) {
+				startX = e.touches[0].clientX;
+				startY = e.touches[0].clientY;
+				currentX = 0;
+				isHorizontal = null;
+				node.style.transition = 'none';
 			}
-			if (!isHorizontal) return;
-			e.preventDefault();
-			currentX = dx;
-			node.style.transform = `translateX(${dx}px)`;
-			node.style.opacity = String(Math.max(0, 1 - Math.abs(dx) / 120));
-		}
 
-		function onEnd() {
-			if (!isHorizontal) return;
-			if (Math.abs(currentX) > 80) {
-				node.style.transition = 'transform 0.18s ease, opacity 0.18s ease';
-				node.style.transform = `translateX(${currentX > 0 ? '120%' : '-120%'})`;
-				node.style.opacity = '0';
-				setTimeout(() => params.onDismiss(), 180);
-			} else {
-				node.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
-				node.style.transform = '';
-				node.style.opacity = '';
+			function onMove(e: TouchEvent) {
+				const dx = e.touches[0].clientX - startX;
+				const dy = e.touches[0].clientY - startY;
+				if (isHorizontal === null && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+					isHorizontal = Math.abs(dx) > Math.abs(dy);
+				}
+				if (!isHorizontal) return;
+				e.preventDefault();
+				currentX = dx;
+				node.style.transform = `translateX(${dx}px)`;
+				node.style.opacity = String(Math.max(0, 1 - Math.abs(dx) / 120));
 			}
-		}
 
-		node.addEventListener('touchstart', onStart, { passive: true });
-		node.addEventListener('touchmove', onMove, { passive: false });
-		node.addEventListener('touchend', onEnd, { passive: true });
+			function onEnd() {
+				if (!isHorizontal) return;
+				if (Math.abs(currentX) > 80) {
+					node.style.transition = 'transform 0.18s ease, opacity 0.18s ease';
+					node.style.transform = `translateX(${currentX > 0 ? '120%' : '-120%'})`;
+					node.style.opacity = '0';
+					setTimeout(() => onDismiss(), 180);
+				} else {
+					node.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+					node.style.transform = '';
+					node.style.opacity = '';
+				}
+			}
 
-		return {
-			update(p: { onDismiss: () => void }) {
-				params = p;
-			},
-			destroy() {
+			node.addEventListener('touchstart', onStart, { passive: true });
+			node.addEventListener('touchmove', onMove, { passive: false });
+			node.addEventListener('touchend', onEnd, { passive: true });
+
+			return () => {
 				node.removeEventListener('touchstart', onStart);
 				node.removeEventListener('touchmove', onMove);
 				node.removeEventListener('touchend', onEnd);
-			}
+			};
 		};
 	}
 
@@ -445,7 +442,7 @@
 <svelte:window onkeydown={handleKeydown} onclick={handleClickOutside} />
 
 <div class="app-shell">
-	<div class="demo-banner" class:active={data.demoMode}>
+	<div class={['demo-banner', { active: data.demoMode }]}>
 		{#if data.demoMode}
 			{$_('common.demoBanner')}
 		{/if}
@@ -461,8 +458,7 @@
 				{#each navLinks as link}
 					<a
 						href={link.href}
-						class="topnav-link"
-						class:active={page.url.pathname.startsWith(link.href)}
+						class={['topnav-link', { active: page.url.pathname.startsWith(link.href) }]}
 						aria-current={page.url.pathname.startsWith(link.href) ? 'page' : undefined}
 					>
 						{$_(link.labelKey)}
@@ -474,8 +470,7 @@
 				<div class="action-item theme-menu-container">
 					<button
 						type="button"
-						class="theme-trigger"
-						class:open={themeMenuOpen}
+						class={['theme-trigger', { open: themeMenuOpen }]}
 						onclick={toggleThemeMenu}
 						aria-label={$_('layout.theme.title')}
 						aria-expanded={themeMenuOpen}
@@ -502,10 +497,9 @@
 							{#each themes as t}
 								<button
 									type="button"
-									class="theme-item"
+									class={['theme-item', { selected: currentTheme === t.id }]}
 									role="menuitemradio"
 									aria-checked={currentTheme === t.id}
-									class:selected={currentTheme === t.id}
 									onclick={() => setTheme(t.id)}
 								>
 									<span class="icon-wrapper">
@@ -557,9 +551,8 @@
 								<div class="notif-list">
 									{#each notifItems as item (item.id)}
 										<div
-											class="notif-item"
-											class:notif-item--unread={!item.read_at}
-											use:swipeable={{ onDismiss: () => dismissNotif(item) }}
+											class={['notif-item', { 'notif-item--unread': !item.read_at }]}
+											{@attach swipeable(() => dismissNotif(item))}
 										>
 											<a
 												class="notif-hit"
@@ -644,8 +637,7 @@
 				<div class="avatar-menu-container">
 					<button
 						type="button"
-						class="topnav-avatar"
-						class:open={avatarMenuOpen}
+						class={['topnav-avatar', { open: avatarMenuOpen }]}
 						onclick={() => (avatarMenuOpen = !avatarMenuOpen)}
 						aria-label={$_('layout.profileMenu')}
 						aria-expanded={avatarMenuOpen}
@@ -705,8 +697,7 @@
 	<nav class="bottom-tabs" hidden={onboarding}>
 		<a
 			href="/dashboard"
-			class="bottom-tab"
-			class:active={page.url.pathname.startsWith('/dashboard')}
+			class={['bottom-tab', { active: page.url.pathname.startsWith('/dashboard') }]}
 			aria-current={page.url.pathname.startsWith('/dashboard') ? 'page' : undefined}
 		>
 			<svg
@@ -727,8 +718,7 @@
 
 		<div class="bottom-tab bottom-tab--fab">
 			<button
-				class="fab-btn"
-				class:fab-btn--open={quickAddOpen}
+				class={['fab-btn', { 'fab-btn--open': quickAddOpen }]}
 				onclick={openQuickAdd}
 				aria-label={$_('layout.addEntry.title')}
 			>
@@ -748,8 +738,7 @@
 
 		<a
 			href="/vehicles"
-			class="bottom-tab"
-			class:active={page.url.pathname.startsWith('/vehicles')}
+			class={['bottom-tab', { active: page.url.pathname.startsWith('/vehicles') }]}
 			aria-current={page.url.pathname.startsWith('/vehicles') ? 'page' : undefined}
 		>
 			<svg

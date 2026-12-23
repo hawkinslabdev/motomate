@@ -385,8 +385,7 @@
 	<div class="page-actions">
 		<button
 			type="button"
-			class="btn-ghost filters-toggle"
-			class:filters-toggle--active={!!searchQuery}
+			class={['btn-ghost filters-toggle', { 'filters-toggle--active': !!searchQuery }]}
 			onclick={() => (filtersOpen = !filtersOpen)}
 			aria-label={$_('common.filter')}
 			aria-expanded={filtersOpen}
@@ -476,9 +475,13 @@
 							{getProfitLossLabel(data.profitLoss.cents)}
 						</div>
 						<div
-							class="invest-amount mono"
-							class:invest-amount--profit={data.profitLoss.cents >= 0}
-							class:invest-amount--loss={data.profitLoss.cents < 0}
+							class={[
+								'invest-amount mono',
+								{
+									'invest-amount--profit': data.profitLoss.cents >= 0,
+									'invest-amount--loss': data.profitLoss.cents < 0
+								}
+							]}
 						>
 							{data.profitLoss.cents >= 0 ? '+' : ''}{formatCurrency(
 								data.profitLoss.cents,
@@ -492,7 +495,7 @@
 		</div>
 
 		{#if (data.byYear && data.byYear.length > 0) || (data.byCategory && data.byCategory.length > 0)}
-			<div class="filters" class:filters--closed={!filtersOpen && !searchQuery}>
+			<div class={['filters', { 'filters--closed': !filtersOpen && !searchQuery }]}>
 				<div class="search-box">
 					<input
 						type="text"
@@ -568,14 +571,17 @@
 							<tr>
 								{#each orderedVisibleCols as col (col.key)}
 									<th
-										class="tx-th"
-										class:tx-th--sortable={col.key === 'date' ||
-											col.key === 'category' ||
-											col.key === 'amount'}
-										class:tx-th--right={col.key === 'amount'}
-										class:tx-th--center={col.key === 'attachments'}
-										class:tx-th--dragging={dragColKey === col.key}
-										class:tx-th--dragover={dragOverKey === col.key}
+										class={[
+											'tx-th',
+											{
+												'tx-th--sortable':
+													col.key === 'date' || col.key === 'category' || col.key === 'amount',
+												'tx-th--right': col.key === 'amount',
+												'tx-th--center': col.key === 'attachments',
+												'tx-th--dragging': dragColKey === col.key,
+												'tx-th--dragover': dragOverKey === col.key
+											}
+										]}
 										draggable="true"
 										ondragstart={() => onColDragStart(col.key)}
 										ondragover={(e) => onColDragOver(e, col.key)}
@@ -599,7 +605,10 @@
 						</thead>
 						<tbody>
 							{#each pagedTransactions as tx}
-								<tr id="tx-{tx.id}" class="tx-row" class:tx-row--highlight={highlightId === tx.id}>
+								<tr
+									id="tx-{tx.id}"
+									class={['tx-row', { 'tx-row--highlight': highlightId === tx.id }]}
+								>
 									{#each orderedVisibleCols as col (col.key)}
 										{#if col.key === 'date'}
 											<td class="tx-td mono">{formatDateShort(tx.date, locale)}</td>
@@ -624,7 +633,7 @@
 										{:else if col.key === 'attachments'}
 											<td class="tx-td tx-td--center">
 												{#if tx.type === 'finance'}
-													{@const attached = resolvedAttachments(tx)}
+													{const attached = $derived(resolvedAttachments(tx))}
 													{#if attached.length > 0}
 														<a
 															href="/vehicles/{data.vehicle.id}/documents?highlight={attached[0]
@@ -642,10 +651,11 @@
 									{/each}
 									<td class="tx-td tx-td--center">
 										{#if tx.type === 'finance'}
-											<div class="entry-actions" class:entry-actions--open={entryMenu === tx.id}>
+											<div
+												class={['entry-actions', { 'entry-actions--open': entryMenu === tx.id }]}
+											>
 												<button
-													class="entry-menu-btn"
-													class:active={entryMenu === tx.id}
+													class={['entry-menu-btn', { active: entryMenu === tx.id }]}
 													onclick={() => toggleEntryMenu(tx.id)}
 													aria-label={$_('common.entryOptions')}
 													aria-haspopup="true"
@@ -695,7 +705,7 @@
 					>
 						<div class="col-context-title">Columns</div>
 						{#each financeColumns as col}
-							<label class="col-context-item" class:col-context-item--fixed={!col.hideable}>
+							<label class={['col-context-item', { 'col-context-item--fixed': !col.hideable }]}>
 								<input
 									type="checkbox"
 									checked={financeColumnVisible[col.key] !== false}
@@ -745,8 +755,7 @@
 						{/if}
 						<div
 							id="tx-{tx.id}"
-							class="transaction-row"
-							class:transaction-row--highlight={highlightId === tx.id}
+							class={['transaction-row', { 'transaction-row--highlight': highlightId === tx.id }]}
 						>
 							<div class="transaction-icon">
 								<span class="dot"></span>
@@ -774,7 +783,7 @@
 									</span>
 								</div>
 								{#if tx.type === 'finance'}
-									{@const attached = resolvedAttachments(tx)}
+									{const attached = $derived(resolvedAttachments(tx))}
 									{#if attached.length > 0}
 										<div class="tx-attachments">
 											{#each attached as doc}
@@ -796,10 +805,9 @@
 								{formatCurrency(tx.amountCents, tx.currency, locale)}
 							</div>
 							{#if tx.type === 'finance'}
-								<div class="entry-actions" class:entry-actions--open={entryMenu === tx.id}>
+								<div class={['entry-actions', { 'entry-actions--open': entryMenu === tx.id }]}>
 									<button
-										class="entry-menu-btn"
-										class:active={entryMenu === tx.id}
+										class={['entry-menu-btn', { active: entryMenu === tx.id }]}
 										onclick={() => toggleEntryMenu(tx.id)}
 										aria-label={$_('common.entryOptions')}
 										aria-haspopup="true"

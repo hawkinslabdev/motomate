@@ -154,7 +154,7 @@
 	action={editData ? '?/editTransaction' : '?/addTransaction'}
 	enctype="multipart/form-data"
 	class="tx-form"
-	use:enhance={({ formData }) => {
+	{@attach enhance(({ formData }) => {
 		if (attachFile) formData.set('attachment_file', attachFile);
 		for (const id of newLinkedDocIds) formData.append('linked_doc_id', id);
 		submitting = true;
@@ -167,7 +167,7 @@
 				sheet.closeSheet();
 			}
 		};
-	}}
+	})}
 >
 	{#if !editData && onSwitchType}
 		<button type="button" class="switch-type-link" onclick={onSwitchType}>
@@ -344,7 +344,7 @@
 		{#if newLinkedDocIds.size > 0}
 			<div class="attach-chips">
 				{#each [...newLinkedDocIds] as id (id)}
-					{@const doc = docMap.get(id)}
+					{const doc = $derived(docMap.get(id))}
 					{#if doc}
 						<span class="doc-chip">
 							<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>

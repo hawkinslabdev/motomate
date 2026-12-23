@@ -139,7 +139,7 @@
 			<span>MotoMate</span>
 		</div>
 		<div class="hero-copy">
-			<p class="hero-greeting" class:is-ready={hour !== null}>{greeting}</p>
+			<p class={['hero-greeting', { 'is-ready': hour !== null }]}>{greeting}</p>
 			<p class="hero-tagline">{$_('auth.tagline')}</p>
 		</div>
 		<svg
@@ -190,9 +190,8 @@
 
 	<main class="auth-main">
 		<div
-			class="auth-tools"
+			class={['auth-tools', { 'tips-hidden': tipsHidden }]}
 			role="group"
-			class:tips-hidden={tipsHidden}
 			onpointerleave={() => (tipsHidden = false)}
 		>
 			<div class="lang-toggle-wrap">
@@ -236,8 +235,7 @@
 						<div class="lang-list">
 							{#each matchingLanguages as lang (lang.code)}
 								<button
-									class="lang-item"
-									class:lang-item--active={currentLocale === lang.code}
+									class={['lang-item', { 'lang-item--active': currentLocale === lang.code }]}
 									onclick={() => setLanguage(lang.code)}
 								>
 									<span class="lang-item-code">{lang.code.toUpperCase()}</span>

@@ -22,11 +22,9 @@ export function guardUnsaved(message: () => string) {
 		const save = () => forms.set(form, snapshot(form));
 		tick().then(save);
 		form.addEventListener('submit', save);
-		return {
-			destroy() {
-				form.removeEventListener('submit', save);
-				forms.delete(form);
-			}
+		return () => {
+			form.removeEventListener('submit', save);
+			forms.delete(form);
 		};
 	};
 }

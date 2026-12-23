@@ -47,7 +47,7 @@
 	method="POST"
 	action="?/updateTracker"
 	class="edit-form"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		submitting = true;
 		return async ({ result, update }) => {
 			await update();
@@ -56,7 +56,7 @@
 				sheet.closeSheet();
 			}
 		};
-	}}
+	})}
 >
 	<input type="hidden" name="id" value={tracker.id} />
 

@@ -127,7 +127,7 @@
 		style="display:block"
 	>
 		{#each yTicks as tick (tick)}
-			{@const py = PAD.top + ((maxVal - tick) / valRange) * INNER_H}
+			{const py = $derived(PAD.top + ((maxVal - tick) / valRange) * INNER_H)}
 			<line
 				x1={PAD.left}
 				x2={W - PAD.right}
@@ -149,7 +149,7 @@
 		{/each}
 
 		{#each xTickIndices as i (i)}
-			{@const px = toX(i)}
+			{const px = $derived(toX(i))}
 			<text
 				x={px}
 				y={height - PAD.bottom + 16}
@@ -163,9 +163,9 @@
 		{/each}
 
 		{#each bars as bar, i (bar.label)}
-			{@const px = toX(i)}
-			{@const py = toY(bar.value)}
-			{@const bh = Math.max(0, baseline - py)}
+			{const px = $derived(toX(i))}
+			{const py = $derived(toY(bar.value))}
+			{const bh = $derived(Math.max(0, baseline - py))}
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 			<rect
 				role={onbarclick ? 'button' : 'graphics-symbol'}

@@ -418,8 +418,7 @@
 			onclickcapture={guardPillClick}
 		>
 			<button
-				class="pill"
-				class:pill--active={selectedVehicleId === 'all'}
+				class={['pill', { 'pill--active': selectedVehicleId === 'all' }]}
 				data-vehicle-id="all"
 				onclick={(e) => selectVehicle('all', e)}
 			>
@@ -427,8 +426,7 @@
 			</button>
 			{#each data.vehicles as v (v.id)}
 				<button
-					class="pill"
-					class:pill--active={selectedVehicleId === v.id}
+					class={['pill', { 'pill--active': selectedVehicleId === v.id }]}
 					data-vehicle-id={v.id}
 					onclick={(e) => selectVehicle(v.id, e)}
 				>

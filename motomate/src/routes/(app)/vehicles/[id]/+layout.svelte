@@ -268,8 +268,7 @@
 			<div class="vehicle-identity">
 				<button
 					type="button"
-					class="vehicle-avatar"
-					class:vehicle-avatar--image={hasAvatarImage}
+					class={['vehicle-avatar', { 'vehicle-avatar--image': hasAvatarImage }]}
 					onclick={() => (showAvatarPopover = true)}
 					aria-label={$_('vehicle.changeAvatar')}
 				>
@@ -451,8 +450,7 @@
 
 					<button
 						type="button"
-						class="pin-mobile"
-						class:pin-mobile--pinned={pinnedDoc !== null}
+						class={['pin-mobile', { 'pin-mobile--pinned': pinnedDoc !== null }]}
 						aria-haspopup="dialog"
 						aria-expanded={showPinPicker}
 						aria-label={pinnedDoc
@@ -575,13 +573,15 @@
 										<form
 											method="POST"
 											action="/vehicles/{vehicle.id}/edit?/pinDocument"
-											use:enhance={handlePinSubmit}
+											{@attach enhance(handlePinSubmit)}
 										>
 											<input type="hidden" name="doc_id" value={doc.id} />
 											<button
 												type="submit"
-												class="pin-picker-item"
-												class:pin-picker-item--active={pinnedDoc?.id === doc.id}
+												class={[
+													'pin-picker-item',
+													{ 'pin-picker-item--active': pinnedDoc?.id === doc.id }
+												]}
 											>
 												<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>
 												<span class="pin-picker-name">{doc.title || doc.name}</span>
@@ -595,7 +595,7 @@
 								<form
 									method="POST"
 									action="/vehicles/{vehicle.id}/edit?/pinDocument"
-									use:enhance={handleLabelSave}
+									{@attach enhance(handleLabelSave)}
 									class="pin-label-form"
 								>
 									<input type="hidden" name="doc_id" value={pinnedDoc.id} />
@@ -622,7 +622,7 @@
 								<form
 									method="POST"
 									action="/vehicles/{vehicle.id}/edit?/pinDocument"
-									use:enhance={handlePinSubmit}
+									{@attach enhance(handlePinSubmit)}
 								>
 									<input type="hidden" name="doc_id" value="" />
 									<button type="submit" class="pin-picker-item pin-picker-item--remove">
@@ -638,8 +638,7 @@
 
 		<div class="vehicle-tabs-bar">
 			<nav
-				class="vehicle-tabs"
-				class:vehicle-tabs--fade={tabsOverflowEnd}
+				class={['vehicle-tabs', { 'vehicle-tabs--fade': tabsOverflowEnd }]}
 				bind:this={tabsEl}
 				onscroll={updateTabsFade}
 				aria-label={$_('vehicle.sectionsNav')}
@@ -647,8 +646,7 @@
 				{#each visibleTabs as tab (tab.id)}
 					<a
 						href={tab.href}
-						class="vtab"
-						class:vtab--active={activeTabId === tab.id}
+						class={['vtab', { 'vtab--active': activeTabId === tab.id }]}
 						aria-current={activeTabId === tab.id ? 'page' : undefined}
 					>
 						{$_(tab.labelKey)}
@@ -681,10 +679,9 @@
 						class="tab-menu-panel"
 						method="POST"
 						action="/vehicles/{vehicle.id}/edit?/setTabs"
-						use:enhance={() =>
-							async ({ update }) => {
-								await update({ reset: false, navigate: false });
-							}}
+						{@attach enhance(() => async ({ update }) => {
+							await update({ reset: false, navigate: false });
+						})}
 					>
 						<p class="tab-menu-title">{$_('vehicle.edit.settings.tabs.title')}</p>
 						{#each HIDEABLE_VEHICLE_TABS as tab (tab)}
@@ -707,7 +704,7 @@
 		</div>
 	</div>
 
-	<div class="vehicle-content" class:loading={navigating.to !== null}>
+	<div class={['vehicle-content', { loading: navigating.to !== null }]}>
 		{@render children()}
 	</div>
 
@@ -742,13 +739,15 @@
 						<form
 							method="POST"
 							action="/vehicles/{vehicle.id}/edit?/updateAvatar"
-							use:enhance={handleAvatarSubmit}
+							{@attach enhance(handleAvatarSubmit)}
 						>
 							<input type="hidden" name="emoji" value={e} />
 							<button
 								type="submit"
-								class="emoji-btn"
-								class:emoji-btn--selected={e === avatarEmoji && !hasAvatarImage}
+								class={[
+									'emoji-btn',
+									{ 'emoji-btn--selected': e === avatarEmoji && !hasAvatarImage }
+								]}
 							>
 								{e}
 							</button>
@@ -768,12 +767,12 @@
 					method="POST"
 					action="/vehicles/{vehicle.id}/edit?/updateAvatar"
 					enctype="multipart/form-data"
-					use:enhance={({ formData, cancel }) => {
+					{@attach enhance(({ formData, cancel }) => {
 						const file = formData.get('file') as File;
 						if (!file || file.size === 0) return cancel();
 
 						return handleAvatarSubmit();
-					}}
+					})}
 				>
 					<input
 						bind:this={fileInput}
@@ -789,7 +788,7 @@
 					<form
 						method="POST"
 						action="/vehicles/{vehicle.id}/edit?/updateAvatar"
-						use:enhance={handleAvatarSubmit}
+						{@attach enhance(handleAvatarSubmit)}
 					>
 						<input type="hidden" name="remove" value="true" />
 						<button type="submit" class="popover-btn popover-btn--danger">

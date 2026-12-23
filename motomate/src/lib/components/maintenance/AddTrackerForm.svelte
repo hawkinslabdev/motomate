@@ -34,7 +34,7 @@
 	method="POST"
 	action="?/addTask"
 	class="add-task-form"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		submitting = true;
 		return async ({ result, update }) => {
 			await update();
@@ -43,7 +43,7 @@
 				sheet.closeSheet();
 			}
 		};
-	}}
+	})}
 >
 	<div class="form-fields">
 		<label class="field">

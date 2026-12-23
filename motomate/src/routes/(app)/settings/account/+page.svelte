@@ -99,8 +99,7 @@
 						type="password"
 						autocomplete="current-password"
 						placeholder={$_('settings.account.password.current')}
-						class="input"
-						class:input--action={!!data.stepUpProvider}
+						class={['input', { 'input--action': !!data.stepUpProvider }]}
 						required
 					/>
 					{#if data.stepUpProvider}
@@ -195,7 +194,7 @@
 		method="POST"
 		action="?/changeEmail"
 		class="pref-form"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			savingEmail = true;
 			return async ({ result, update }) => {
 				await update();
@@ -203,7 +202,7 @@
 				if (result.type === 'success') toasts.success($_('settings.account.email.saved'));
 				else if (result.type === 'failure') toasts.error(String(result.data?.emailError ?? ''));
 			};
-		}}
+		})}
 	>
 		<label class="field">
 			<span class="field-label">{$_('settings.account.email.new')}</span>
@@ -236,7 +235,7 @@
 			method="POST"
 			action="?/changePassword"
 			class="pref-form"
-			use:enhance={({ formElement }) => {
+			{@attach enhance(({ formElement }) => {
 				savingPassword = true;
 				return async ({ result, update }) => {
 					await update();
@@ -248,7 +247,7 @@
 						toasts.error(String(result.data?.passwordError ?? ''));
 					}
 				};
-			}}
+			})}
 		>
 			{@render proofField('password')}
 			<label class="field">
@@ -309,8 +308,7 @@
 			{exportLoading !== null ? $_('common.loading') : $_('settings.account.export.btn')}
 			{#if exportLoading === null}
 				<svg
-					class="caret"
-					class:caret--open={exportOpen}
+					class={['caret', { 'caret--open': exportOpen }]}
 					viewBox="0 0 12 12"
 					fill="currentColor"
 					aria-hidden="true"

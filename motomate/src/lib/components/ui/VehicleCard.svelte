@@ -41,8 +41,7 @@
 <div class="vehicle-card-wrapper">
 	<a
 		href="/vehicles/{vehicle.id}"
-		class="vehicle-card"
-		class:vehicle-card--archived={!!vehicle.archived_at}
+		class={['vehicle-card', { 'vehicle-card--archived': !!vehicle.archived_at }]}
 	>
 		<div class="vehicle-avatar" aria-hidden="true">
 			{#if hasAvatarImage}
@@ -77,8 +76,7 @@
 	</a>
 	{#if !vehicle.archived_at && onFavorite}
 		<button
-			class="favorite-btn"
-			class:favorite-btn--active={isFavorite}
+			class={['favorite-btn', { 'favorite-btn--active': isFavorite }]}
 			onclick={handleFavoriteClick}
 			data-tooltip={isFavorite ? $_('vehicles.unfavorite') : $_('vehicles.favorite')}
 			aria-label={isFavorite ? $_('vehicles.unfavorite') : $_('vehicles.favorite')}

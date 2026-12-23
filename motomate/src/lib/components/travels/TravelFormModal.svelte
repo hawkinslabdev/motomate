@@ -149,7 +149,7 @@
 				method="POST"
 				action={mode === 'create' ? '?/create' : '?/edit'}
 				enctype="multipart/form-data"
-				use:enhance={({ formData }) => {
+				{@attach enhance(({ formData }) => {
 					// Inject selected files into formData
 					for (const [i, file] of Object.entries(selectedFiles)) {
 						if (file) formData.set(`gpx_file_${i}`, file);
@@ -159,7 +159,7 @@
 						await update();
 						submitting = false;
 					};
-				}}
+				})}
 			>
 				<input type="hidden" name="vehicle_id" value={vehicleId} />
 				{#if mode === 'edit' && travel}
@@ -267,9 +267,9 @@
 					<!-- Per-day slots: show saved file or upload zone -->
 					<div class="gpx-slots">
 						{#each Array.from({ length: slots }, (_, i) => i) as i}
-							{@const existingDoc = existingGpxDocs.find((d) => d.index === i)}
-							{@const isRemoved = removedSlots[i] !== undefined}
-							{@const newFile = selectedFiles[i]}
+							{const existingDoc = $derived(existingGpxDocs.find((d) => d.index === i))}
+							{const isRemoved = $derived(removedSlots[i] !== undefined)}
+							{const newFile = $derived(selectedFiles[i])}
 							<div class="gpx-slot">
 								<span class="gpx-slot-day">
 									{$_('travels.form.gpxSlot', { values: { n: i + 1 } })}
@@ -336,8 +336,10 @@
 										</div>
 										<button
 											type="button"
-											class="exclude-toggle"
-											class:exclude-toggle--excluded={excludedDays.includes(i)}
+											class={[
+												'exclude-toggle',
+												{ 'exclude-toggle--excluded': excludedDays.includes(i) }
+											]}
 											data-tooltip={excludedDays.includes(i)
 												? $_('travels.map.showDay')
 												: $_('travels.map.hideDay')}
@@ -400,8 +402,10 @@
 										</div>
 										<button
 											type="button"
-											class="exclude-toggle"
-											class:exclude-toggle--excluded={excludedDays.includes(i)}
+											class={[
+												'exclude-toggle',
+												{ 'exclude-toggle--excluded': excludedDays.includes(i) }
+											]}
 											data-tooltip={excludedDays.includes(i)
 												? $_('travels.map.showDay')
 												: $_('travels.map.hideDay')}
@@ -429,8 +433,8 @@
 									</div>
 								{:else if selectedExistingIds[i]}
 									<!-- Borrowed existing doc from library -->
-									{@const borrowedDoc = availableRouteDocs.find(
-										(d) => d.id === selectedExistingIds[i]
+									{const borrowedDoc = $derived(
+										availableRouteDocs.find((d) => d.id === selectedExistingIds[i])
 									)}
 									<div class="gpx-slot-row">
 										<div class="file-chip">
@@ -467,8 +471,10 @@
 										</div>
 										<button
 											type="button"
-											class="exclude-toggle"
-											class:exclude-toggle--excluded={excludedDays.includes(i)}
+											class={[
+												'exclude-toggle',
+												{ 'exclude-toggle--excluded': excludedDays.includes(i) }
+											]}
 											data-tooltip={excludedDays.includes(i)
 												? $_('travels.map.showDay')
 												: $_('travels.map.hideDay')}

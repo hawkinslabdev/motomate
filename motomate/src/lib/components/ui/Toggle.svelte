@@ -10,9 +10,7 @@
 <button
 	{type}
 	role="switch"
-	class="toggle-btn"
-	class:toggle-btn--on={checked}
-	class:toggle-btn--sm={small}
+	class={['toggle-btn', { 'toggle-btn--on': checked, 'toggle-btn--sm': small }]}
 	aria-checked={checked}
 	aria-label={label}
 	onclick={() => {

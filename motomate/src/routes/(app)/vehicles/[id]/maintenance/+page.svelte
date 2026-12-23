@@ -323,7 +323,7 @@
 	</div>
 	<div class="page-actions">
 		{#if data.trackers.length === 0}
-			<form method="POST" action="?/applyDefaults" use:enhance>
+			<form method="POST" action="?/applyDefaults" {@attach enhance()}>
 				<button type="submit" class="btn-ghost">
 					{$_('maintenance.applyDefaults')}
 				</button>
@@ -332,8 +332,7 @@
 		{#if sortedTrackers.length > 0 || viewMode === 'history'}
 			<button
 				type="button"
-				class="btn-ghost filters-toggle"
-				class:filters-toggle--active={!!searchQuery}
+				class={['btn-ghost filters-toggle', { 'filters-toggle--active': !!searchQuery }]}
 				onclick={() => (filtersOpen = !filtersOpen)}
 				aria-label={$_('common.filter')}
 				aria-expanded={filtersOpen}
@@ -357,7 +356,7 @@
 </div>
 
 {#if sortedTrackers.length > 0 || searchQuery || viewMode === 'history'}
-	<div class="filters" class:filters--closed={!filtersOpen && !searchQuery}>
+	<div class={['filters', { 'filters--closed': !filtersOpen && !searchQuery }]}>
 		<div class="search-box">
 			<input
 				type="text"
@@ -407,52 +406,60 @@
 				description={$_('maintenance.history.noHistoryDesc')}
 			/>
 		{:else}
-			{@const filteredHistory = (() => {
-				let logs = [...(data.allServiceLogs ?? [])];
-				if (searchQuery) {
-					const q = searchQuery.toLowerCase();
-					logs = logs.filter((log) => {
-						if (log.notes?.toLowerCase().includes(q)) return true;
-						const allIds = new Set([
-							...(log.tracker_id ? [log.tracker_id] : []),
-							...(log.serviced_tracker_ids ?? [])
-						]);
-						return [...allIds].some((id) => {
-							const tracker = data.trackers.find((t) => t.id === id);
-							return tracker?.template.name?.toLowerCase().includes(q);
+			{const filteredHistory = $derived(
+				(() => {
+					let logs = [...(data.allServiceLogs ?? [])];
+					if (searchQuery) {
+						const q = searchQuery.toLowerCase();
+						logs = logs.filter((log) => {
+							if (log.notes?.toLowerCase().includes(q)) return true;
+							const allIds = new Set([
+								...(log.tracker_id ? [log.tracker_id] : []),
+								...(log.serviced_tracker_ids ?? [])
+							]);
+							return [...allIds].some((id) => {
+								const tracker = data.trackers.find((t) => t.id === id);
+								return tracker?.template.name?.toLowerCase().includes(q);
+							});
 						});
-					});
-				}
-				return logs;
-			})()}
-			{@const historySorted = (() => {
-				const logs = [...filteredHistory];
-				if (historySortBy === 'name') {
-					logs.sort((a, b) => {
-						const getName = (log: (typeof logs)[number]) => {
-							if (log.tracker_id) {
-								return data.trackers.find((t) => t.id === log.tracker_id)?.template.name ?? '';
-							}
-							const first = (log.serviced_tracker_ids ?? [])[0];
+					}
+					return logs;
+				})()
+			)}
+			{const historySorted = $derived(
+				(() => {
+					const logs = [...filteredHistory];
+					if (historySortBy === 'name') {
+						logs.sort((a, b) => {
+							const getName = (log: (typeof logs)[number]) => {
+								if (log.tracker_id) {
+									return data.trackers.find((t) => t.id === log.tracker_id)?.template.name ?? '';
+								}
+								const first = (log.serviced_tracker_ids ?? [])[0];
 
-							return first ? (data.trackers.find((t) => t.id === first)?.template.name ?? '') : '';
-						};
-						return getName(a).localeCompare(getName(b));
-					});
-				} else {
-					logs.sort((a, b) => b.performed_at.localeCompare(a.performed_at));
-				}
-				return logs;
-			})()}
-			{@const historyGrouped = (() => {
-				const map = new Map<string, typeof historySorted>();
-				for (const log of historySorted) {
-					const key = log.performed_at.slice(0, 7);
-					if (!map.has(key)) map.set(key, []);
-					map.get(key)!.push(log);
-				}
-				return [...map.entries()];
-			})()}
+								return first
+									? (data.trackers.find((t) => t.id === first)?.template.name ?? '')
+									: '';
+							};
+							return getName(a).localeCompare(getName(b));
+						});
+					} else {
+						logs.sort((a, b) => b.performed_at.localeCompare(a.performed_at));
+					}
+					return logs;
+				})()
+			)}
+			{const historyGrouped = $derived(
+				(() => {
+					const map = new Map<string, typeof historySorted>();
+					for (const log of historySorted) {
+						const key = log.performed_at.slice(0, 7);
+						if (!map.has(key)) map.set(key, []);
+						map.get(key)!.push(log);
+					}
+					return [...map.entries()];
+				})()
+			)}
 			{#if historySorted.length === 0}
 				<EmptyState
 					title={$_('maintenance.empty.noMatch')}
@@ -491,9 +498,10 @@
 								<span class="timeline-month-line"></span>
 							</div>
 							{#each logs as log}
-								{@const tracker = data.trackers.find((t) => t.id === log.tracker_id)}
-								{@const isFullService =
-									!log.tracker_id && (log.serviced_tracker_ids ?? []).length > 0}
+								{const tracker = $derived(data.trackers.find((t) => t.id === log.tracker_id))}
+								{const isFullService = $derived(
+									!log.tracker_id && (log.serviced_tracker_ids ?? []).length > 0
+								)}
 								<div class="timeline-entry" data-log-id={log.id}>
 									<span class="timeline-dot"></span>
 									<span class="timeline-title">
@@ -522,10 +530,9 @@
 											</span>
 										{/if}
 									</span>
-									<div class="entry-actions" class:entry-actions--open={logMenu === log.id}>
+									<div class={['entry-actions', { 'entry-actions--open': logMenu === log.id }]}>
 										<button
-											class="entry-menu-btn"
-											class:active={logMenu === log.id}
+											class={['entry-menu-btn', { active: logMenu === log.id }]}
 											onclick={() => (logMenu = logMenu === log.id ? null : log.id)}
 											aria-label={$_('common.entryOptions')}
 											aria-haspopup="menu"
@@ -615,9 +622,10 @@
 									});
 									return logs;
 								})() as log}
-									{@const tracker = data.trackers.find((t) => t.id === log.tracker_id)}
-									{@const isFullService =
-										!log.tracker_id && (log.serviced_tracker_ids ?? []).length > 0}
+									{const tracker = $derived(data.trackers.find((t) => t.id === log.tracker_id))}
+									{const isFullService = $derived(
+										!log.tracker_id && (log.serviced_tracker_ids ?? []).length > 0
+									)}
 									<tr class="htx-row">
 										<td class="htx-td mono">{formatDateShort(log.performed_at, locale)}</td>
 										<td class="htx-td">
@@ -647,10 +655,9 @@
 											</td>
 										{/if}
 										<td class="htx-td htx-td--center">
-											<div class="entry-actions" class:entry-actions--open={logMenu === log.id}>
+											<div class={['entry-actions', { 'entry-actions--open': logMenu === log.id }]}>
 												<button
-													class="entry-menu-btn"
-													class:active={logMenu === log.id}
+													class={['entry-menu-btn', { active: logMenu === log.id }]}
 													onclick={() => (logMenu = logMenu === log.id ? null : log.id)}
 													aria-label={$_('common.entryOptions')}
 													aria-haspopup="true"
@@ -716,14 +723,13 @@
 
 	<div class="tracker-list">
 		{#each sortedTrackers as tracker}
-			{@const t = tracker}
-			{@const otherTrackers = data.trackers
-				.filter((ot) => ot.id !== t.id)
-				.sort(compareTrackerStatus)}
+			{const t = $derived(tracker)}
+			{const otherTrackers = $derived(
+				data.trackers.filter((ot) => ot.id !== t.id).sort(compareTrackerStatus)
+			)}
 			<div
-				class="tracker-item"
+				class={['tracker-item', { 'tracker-item--target': targetTracker === t.id }]}
 				id="tracker-{t.id}"
-				class:tracker-item--target={targetTracker === t.id}
 			>
 				<div class="tracker-card-row">
 					<TrackerCard
@@ -789,8 +795,7 @@
 
 				<!-- Log service entry form -->
 				<div
-					class="expand-wrap"
-					class:open={loggingTracker === t.id}
+					class={['expand-wrap', { open: loggingTracker === t.id }]}
 					inert={loggingTracker !== t.id}
 				>
 					<div class="expand-inner">
@@ -798,7 +803,7 @@
 							method="POST"
 							action="?/log"
 							enctype="multipart/form-data"
-							use:enhance={({ formData }) => {
+							{@attach enhance(({ formData }) => {
 								if (logFile) formData.set('attachment_file', logFile);
 								const justLogged = loggingTracker;
 								return async ({ result, update }) => {
@@ -816,7 +821,7 @@
 									}
 									loggingTracker = null;
 								};
-							}}
+							})}
 							class="log-form"
 							data-log-form={t.id}
 						>

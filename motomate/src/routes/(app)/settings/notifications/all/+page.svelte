@@ -47,7 +47,7 @@
 	<h2 class="section-title section-title--keep">{$_('settings.notifications.allTitle')}</h2>
 	<div class="intro-actions">
 		{#if hasUnread}
-			<form method="POST" action="?/markAllRead" use:enhance>
+			<form method="POST" action="?/markAllRead" {@attach enhance()}>
 				<button type="submit" class="text-action">
 					{$_('settings.notifications.markAllRead')}
 				</button>
@@ -57,11 +57,11 @@
 			<form
 				method="POST"
 				action="?/deleteRead"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					return async ({ update }) => {
 						await update({ reset: false });
 					};
-				}}
+				})}
 			>
 				<button type="submit" class="text-action text-action--danger">
 					{$_('settings.notifications.deleteRead')}
@@ -74,15 +74,13 @@
 <!-- Filter tabs -->
 <div class="filter-tabs">
 	<button
-		class="filter-tab"
-		class:filter-tab--active={data.filter === 'all'}
+		class={['filter-tab', { 'filter-tab--active': data.filter === 'all' }]}
 		onclick={() => setFilter('all')}
 	>
 		{$_('settings.notifications.filterAll')}
 	</button>
 	<button
-		class="filter-tab"
-		class:filter-tab--active={data.filter === 'unread'}
+		class={['filter-tab', { 'filter-tab--active': data.filter === 'unread' }]}
 		onclick={() => setFilter('unread')}
 	>
 		{$_('settings.notifications.filterUnread')}
@@ -94,9 +92,9 @@
 {:else}
 	<div class="notif-list">
 		{#each data.notifications as n (n.id)}
-			{@const href = notificationHref(n)}
-			<div class="notif-row" class:notif-row--unread={!n.read_at}>
-				<div class="notif-dot" class:notif-dot--unread={!n.read_at}></div>
+			{const href = $derived(notificationHref(n))}
+			<div class={['notif-row', { 'notif-row--unread': !n.read_at }]}>
+				<div class={['notif-dot', { 'notif-dot--unread': !n.read_at }]}></div>
 				<div class="notif-body">
 					{#if href}
 						<a class="notif-title notif-link" {href}>{n.title}</a>
@@ -111,11 +109,11 @@
 						<form
 							method="POST"
 							action="?/markRead"
-							use:enhance={({ formData: _fd }) => {
+							{@attach enhance(({ formData: _fd }) => {
 								return async ({ update }) => {
 									await update({ reset: false });
 								};
-							}}
+							})}
 						>
 							<input type="hidden" name="id" value={n.id} />
 							<button type="submit" class="row-btn">
@@ -126,11 +124,11 @@
 					<form
 						method="POST"
 						action="?/delete"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							return async ({ update }) => {
 								await update({ reset: false });
 							};
-						}}
+						})}
 					>
 						<input type="hidden" name="id" value={n.id} />
 						<button type="submit" class="row-btn row-btn--danger">

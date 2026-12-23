@@ -181,14 +181,14 @@
 {:else}
 	<div class="rule-list">
 		{#each data.rules as rule}
-			{@const firedAt = lastFiredAt(rule.last_triggered_at)}
+			{const firedAt = $derived(lastFiredAt(rule.last_triggered_at))}
 			<div class="rule-row">
 				<div class="rule-row-top">
 					<!-- Toggle -->
 					<form
 						method="POST"
 						action="?/toggle"
-						use:enhance={({ formData }) => {
+						{@attach enhance(({ formData }) => {
 							const id = formData.get('id') as string;
 							const val = formData.get('enabled') === 'true';
 							optimistic[id] = val;
@@ -196,7 +196,7 @@
 								if (result.type !== 'success') delete optimistic[id];
 								await update({ reset: false });
 							};
-						}}
+						})}
 					>
 						<input type="hidden" name="id" value={rule.id} />
 						<input type="hidden" name="enabled" value={String(!isEnabled(rule))} />
@@ -204,7 +204,9 @@
 					</form>
 
 					<div class="rule-info">
-						<div class="rule-name" class:rule-name--muted={!isEnabled(rule)}>{$_(rule.name)}</div>
+						<div class={['rule-name', { 'rule-name--muted': !isEnabled(rule) }]}>
+							{$_(rule.name)}
+						</div>
 						<div class="rule-meta">
 							<span>{triggerSummary(rule)}</span>
 							<span class="sep">·</span>
@@ -229,8 +231,10 @@
 							</span>
 							<span class="sep">·</span>
 							<span
-								class="rule-next-fire"
-								class:rule-next-fire--ready={rule.nextFire.kind === 'ready'}
+								class={[
+									'rule-next-fire',
+									{ 'rule-next-fire--ready': rule.nextFire.kind === 'ready' }
+								]}
 								title={nextFireLabel(rule.nextFire)}
 							>
 								{$_('settings.workflows.nextFire')}: {nextFireLabel(rule.nextFire)}
@@ -350,7 +354,7 @@
 						<form
 							method="POST"
 							action="?/editTrigger"
-							use:enhance={() => {
+							{@attach enhance(() => {
 								return async ({ result, update }) => {
 									await update({ reset: false });
 									if (result.type === 'success') {
@@ -358,7 +362,7 @@
 										editTrigger = null;
 									}
 								};
-							}}
+							})}
 						>
 							<input type="hidden" name="id" value={rule.id} />
 							<input type="hidden" name="trigger" value={JSON.stringify(editTrigger)} />
@@ -513,7 +517,7 @@
 	<span class="action-title">{$_('settings.workflows.actions.title')}</span>
 	<span class="action-desc">{$_('settings.workflows.actions.description')}</span>
 	<div class="action-row">
-		<form method="POST" action="?/seedPresets" use:enhance>
+		<form method="POST" action="?/seedPresets" {@attach enhance()}>
 			<button type="submit" class="save-btn">{$_('settings.workflows.loadPresets')}</button>
 		</form>
 		<button type="button" class="test-btn" onclick={runCheck} disabled={runningCheck}>
@@ -528,7 +532,7 @@
 		id="delete-rule-form"
 		method="POST"
 		action="?/delete"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			deleteLoading = true;
 			return async ({ update }) => {
 				await update();
@@ -536,7 +540,7 @@
 				deletingRule = null;
 				toasts.success($_('settings.workflows.deleted'));
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="id" value={deletingRule.id} />
 	</form>
@@ -564,7 +568,7 @@
 		id="exclude-vehicles-form"
 		method="POST"
 		action="?/setExcludedVehicles"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			excludeSaving = true;
 			return async ({ update }) => {
 				await update({ reset: false });
@@ -572,7 +576,7 @@
 				excludingRule = null;
 				toasts.success($_('settings.workflows.excludeVehiclesSaved'));
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="id" value={excludingRule.id} />
 		<input type="hidden" name="excluded_vehicle_ids" value={JSON.stringify([...excludedDraft])} />
@@ -598,8 +602,7 @@
 						>
 							<span class="exclude-name">{vehicle.name}</span>
 							<span
-								class="toggle-btn"
-								class:toggle-btn--on={!excludedDraft.has(vehicle.id)}
+								class={['toggle-btn', { 'toggle-btn--on': !excludedDraft.has(vehicle.id) }]}
 								aria-hidden="true"
 							>
 								<span class="toggle-thumb"></span>

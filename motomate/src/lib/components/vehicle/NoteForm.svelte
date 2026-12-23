@@ -50,7 +50,7 @@
 	method="POST"
 	action={editData ? '?/editOdometerLog' : '?/logNote'}
 	class="form"
-	use:enhance={() => {
+	{@attach enhance(() => {
 		submitting = true;
 		return async ({ result, update }) => {
 			await update();
@@ -60,7 +60,7 @@
 				sheet.closeSheet();
 			}
 		};
-	}}
+	})}
 >
 	{#if editData}
 		<input type="hidden" name="id" value={editData.id} />

@@ -44,8 +44,7 @@
 	{#each tabs as tab}
 		<a
 			href={tab.href}
-			class="settings-nav-link"
-			class:settings-nav-link--active={page.url.pathname === tab.href}
+			class={['settings-nav-link', { 'settings-nav-link--active': page.url.pathname === tab.href }]}
 			onclick={onLinkClick}
 		>
 			{$_(tab.labelKey)}
@@ -80,8 +79,10 @@
 
 	<a
 		href="/settings/changelog"
-		class="settings-nav-version"
-		class:settings-nav-version--active={page.url.pathname === '/settings/changelog'}
+		class={[
+			'settings-nav-version',
+			{ 'settings-nav-version--active': page.url.pathname === '/settings/changelog' }
+		]}
 		data-tooltip={$_('settings.nav.changelog')}
 		onclick={onLinkClick}
 	>
@@ -101,8 +102,7 @@
 		<div class="settings-nav-mobile">
 			<button
 				type="button"
-				class="settings-nav-trigger"
-				class:settings-nav-trigger--open={navOpen}
+				class={['settings-nav-trigger', { 'settings-nav-trigger--open': navOpen }]}
 				onclick={() => (navOpen = !navOpen)}
 				aria-expanded={navOpen}
 				aria-haspopup="true"

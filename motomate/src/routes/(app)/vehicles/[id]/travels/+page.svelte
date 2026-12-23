@@ -305,8 +305,10 @@
 	<div class="page-actions">
 		<button
 			type="button"
-			class="btn-ghost filters-toggle"
-			class:filters-toggle--active={!!searchQuery || filterBy !== 'all'}
+			class={[
+				'btn-ghost filters-toggle',
+				{ 'filters-toggle--active': !!searchQuery || filterBy !== 'all' }
+			]}
 			onclick={() => (filtersOpen = !filtersOpen)}
 			aria-label={$_('common.filter')}
 			aria-expanded={filtersOpen}
@@ -321,8 +323,10 @@
 
 {#if hasHistory}
 	<div
-		class="filters"
-		class:filters--closed={!filtersOpen && !(!!searchQuery || filterBy !== 'all')}
+		class={[
+			'filters',
+			{ 'filters--closed': !filtersOpen && !(!!searchQuery || filterBy !== 'all') }
+		]}
 	>
 		<div class="search-box">
 			<input
@@ -429,13 +433,13 @@
 		method="POST"
 		action="?/delete"
 		hidden
-		use:enhance={() => {
+		{@attach enhance(() => {
 			deleteSubmitting = true;
 			return async ({ update }) => {
 				await update();
 				deleteSubmitting = false;
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="id" value={deletingTravel.id} />
 	</form>

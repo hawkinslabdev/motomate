@@ -208,8 +208,7 @@
 	<div class="page-actions">
 		<button
 			type="button"
-			class="btn-ghost filters-toggle"
-			class:filters-toggle--active={!!searchQuery}
+			class={['btn-ghost filters-toggle', { 'filters-toggle--active': !!searchQuery }]}
 			onclick={() => (filtersOpen = !filtersOpen)}
 			aria-label={$_('common.filter')}
 			aria-expanded={filtersOpen}
@@ -228,7 +227,7 @@
 		description={$_('vehicle.notes.empty.desc')}
 	/>
 {:else}
-	<div class="filters" class:filters--closed={!filtersOpen && !searchQuery}>
+	<div class={['filters', { 'filters--closed': !filtersOpen && !searchQuery }]}>
 		<div class="search-box">
 			<input
 				type="text"
@@ -276,7 +275,7 @@
 						<span class="timeline-month-line"></span>
 					</div>
 					{#each groupNotes as note (note.id)}
-						{@const docs = resolvedDocRefs(note)}
+						{const docs = $derived(resolvedDocRefs(note))}
 						<div class="note-card">
 							<div class="note-main">
 								<div
@@ -317,11 +316,11 @@
 	{:else}
 		<div class="note-rows">
 			{#each filteredSortedNotes as note (note.id)}
-				{@const docs = resolvedDocRefs(note)}
-				{@const rowExcerpt = notesColumnVisible.excerpt ? noteExcerpt(note.content) : ''}
-				{@const hasExcerpt = !!rowExcerpt}
-				{@const hasDate = !!notesColumnVisible.date}
-				{@const hasDocs = !!(notesColumnVisible.documents && docs.length > 0)}
+				{const docs = $derived(resolvedDocRefs(note))}
+				{const rowExcerpt = $derived(notesColumnVisible.excerpt ? noteExcerpt(note.content) : '')}
+				{const hasExcerpt = $derived(!!rowExcerpt)}
+				{const hasDate = $derived(!!notesColumnVisible.date)}
+				{const hasDocs = $derived(!!(notesColumnVisible.documents && docs.length > 0))}
 				<div class="note-row">
 					<button type="button" class="note-row-info" onclick={() => openViewNote(note)}>
 						<span class="note-row-name">

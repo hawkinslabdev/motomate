@@ -229,7 +229,7 @@
 			method="POST"
 			action="?/createApiKey"
 			class="create-form"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				creating = true;
 				return async ({ result, update }) => {
 					await update();
@@ -237,7 +237,7 @@
 					if (result.type === 'success') formOpen = false;
 					await refreshAll();
 				};
-			}}
+			})}
 		>
 			<label class="field">
 				<span class="field-label">{$_('settings.developer.apiKeys.nameLabel')}</span>
@@ -295,11 +295,15 @@
 	{#if data.keys.length > 0}
 		<ul class="key-list">
 			{#each data.keys as key (key.id)}
-				{@const status = keyStatus(key)}
+				{const status = $derived(keyStatus(key))}
 				<li
-					class="key-entry"
-					class:key-entry--due={status === 'due'}
-					class:key-entry--overdue={status === 'expired' || status === 'revoked'}
+					class={[
+						'key-entry',
+						{
+							'key-entry--due': status === 'due',
+							'key-entry--overdue': status === 'expired' || status === 'revoked'
+						}
+					]}
 				>
 					<div class="key-main">
 						<div class="key-row">
@@ -315,7 +319,7 @@
 						</div>
 						<p class="key-meta-line">
 							<span class="mono">{key.key_prefix}…</span>&nbsp;·
-							<span class:key-meta--warn={status !== 'ok'}>{expiryLabel(key)}</span>&nbsp;·
+							<span class={{ 'key-meta--warn': status !== 'ok' }}>{expiryLabel(key)}</span>&nbsp;·
 							<span>{$_('settings.developer.apiKeys.lastUsed')} {lastUsedLabel(key)}</span>
 						</p>
 						{#if confirmingRevoke === key.id || confirmingRotate === key.id || confirmingDelete === key.id}
@@ -335,11 +339,10 @@
 											: confirmingRotate === key.id
 												? '?/rotateApiKey'
 												: '?/deleteApiKey'}
-										use:enhance={() =>
-											async ({ update }) => {
-												await update();
-												await refreshAll();
-											}}
+										{@attach enhance(() => async ({ update }) => {
+											await update();
+											await refreshAll();
+										})}
 									>
 										<input type="hidden" name="key_id" value={key.id} />
 										<button
@@ -369,7 +372,13 @@
 						{/if}
 					</div>
 					{#if data.mcpAvailable && !key.revoked_at}
-						<form id="mcp-{key.id}" method="POST" action="?/setKeyMcp" hidden use:enhance={refresh}>
+						<form
+							id="mcp-{key.id}"
+							method="POST"
+							action="?/setKeyMcp"
+							hidden
+							{@attach enhance(refresh)}
+						>
 							<input type="hidden" name="key_id" value={key.id} />
 							<input type="hidden" name="mcp" value={String(!key.mcp)} />
 						</form>
@@ -380,11 +389,10 @@
 							method="POST"
 							action="?/restoreApiKey"
 							hidden
-							use:enhance={() =>
-								async ({ update }) => {
-									await update();
-									await refreshAll();
-								}}
+							{@attach enhance(() => async ({ update }) => {
+								await update();
+								await refreshAll();
+							})}
 						>
 							<input type="hidden" name="key_id" value={key.id} />
 						</form>
@@ -417,7 +425,7 @@
 
 {#if data.mcpAvailable}
 	<section class="dev-card" aria-labelledby="mcp-title">
-		<form method="POST" action="?/toggleMcp" class="dev-card-head" use:enhance={refresh}>
+		<form method="POST" action="?/toggleMcp" class="dev-card-head" {@attach enhance(refresh)}>
 			<div class="dev-card-text">
 				<h3 id="mcp-title" class="dev-card-title">{$_('settings.developer.mcp.title')}</h3>
 				<p class="dev-card-desc">{$_('settings.developer.mcp.description')}</p>
@@ -435,7 +443,7 @@
 				method="POST"
 				action="?/toggleMcpDelete"
 				class="dev-card-head mcp-row"
-				use:enhance={refresh}
+				{@attach enhance(refresh)}
 			>
 				<div class="dev-card-text">
 					<span class="dev-card-title">{$_('settings.developer.mcp.allowDelete')}</span>

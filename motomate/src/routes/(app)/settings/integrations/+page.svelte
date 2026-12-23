@@ -82,7 +82,7 @@
 		method="POST"
 		action="?/saveS3"
 		class="channel-card"
-		use:enhance={({ action }) => {
+		{@attach enhance(({ action }) => {
 			const isTest = action.search === '?/test';
 			savingS3 = true;
 			return async ({ result, update }) => {
@@ -94,7 +94,7 @@
 				}
 				savingS3 = false;
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="enabled" value={String(s3Enabled)} />
 
@@ -208,7 +208,7 @@
 		method="POST"
 		action="?/savePaperless"
 		class="channel-card"
-		use:enhance={({ action }) => {
+		{@attach enhance(({ action }) => {
 			const isTest = action.search === '?/test';
 			savingPaperless = true;
 			return async ({ result, update }) => {
@@ -220,7 +220,7 @@
 				}
 				savingPaperless = false;
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="enabled" value={String(paperlessEnabled)} />
 
@@ -312,13 +312,13 @@
 		<form
 			method="POST"
 			action="?/sync"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				syncing = true;
 				return async ({ update }) => {
 					await update({ reset: false });
 					syncing = false;
 				};
-			}}
+			})}
 		>
 			<div class="action-row">
 				<button

@@ -42,11 +42,10 @@
 	method="POST"
 	action="?/upload"
 	enctype="multipart/form-data"
-	class="upload-form"
-	class:upload-form--dragging={dragging}
+	class={['upload-form', { 'upload-form--dragging': dragging }]}
 	ondragover={handleDragOver}
 	ondrop={handleDrop}
-	use:enhance={({ formData, cancel }) => {
+	{@attach enhance(({ formData, cancel }) => {
 		if (!selectedFile) {
 			cancel();
 			return;
@@ -60,7 +59,7 @@
 				sheet.closeSheet();
 			}
 		};
-	}}
+	})}
 >
 	{#if selectedFile}
 		<div class="file-chip">

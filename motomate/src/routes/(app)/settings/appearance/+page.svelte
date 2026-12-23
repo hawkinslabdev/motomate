@@ -51,14 +51,13 @@
 </div>
 
 {#snippet optionRow(key: AppearanceKey)}
-	<div class="row" class:row--desktop-only={key === 'density'}>
+	<div class={['row', { 'row--desktop-only': key === 'density' }]}>
 		<span class="row-label" id="{key}-label">{$_(`settings.appearance.${key}.title`)}</span>
 		<div class="seg" role="group" aria-labelledby="{key}-label">
 			{#each APPEARANCE_OPTIONS[key] as opt}
 				<button
 					type="button"
-					class="seg-opt"
-					class:seg-opt--active={selected(key) === opt}
+					class={['seg-opt', { 'seg-opt--active': selected(key) === opt }]}
 					aria-pressed={selected(key) === opt}
 					onclick={() => setOption(key, opt)}
 				>
@@ -80,8 +79,7 @@
 			{#each themeOptions as opt}
 				<button
 					type="button"
-					class="seg-opt"
-					class:seg-opt--active={selectedTheme === opt}
+					class={['seg-opt', { 'seg-opt--active': selectedTheme === opt }]}
 					aria-pressed={selectedTheme === opt}
 					onclick={() => setTheme(opt)}
 				>

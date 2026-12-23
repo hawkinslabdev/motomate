@@ -24,7 +24,7 @@
 </script>
 
 {#if href}
-	<a {href} class="btn btn--{variant} btn--{size} {className}" class:loading>
+	<a {href} class={[`btn btn--${variant} btn--${size} ${className}`, { loading }]}>
 		{#if loading}<span class="spinner" aria-hidden="true"></span>{/if}
 		{@render children?.()}
 	</a>
@@ -32,8 +32,7 @@
 	<button
 		{type}
 		{disabled}
-		class="btn btn--{variant} btn--{size} {className}"
-		class:loading
+		class={[`btn btn--${variant} btn--${size} ${className}`, { loading }]}
 		{onclick}
 	>
 		{#if loading}<span class="spinner" aria-hidden="true"></span>{/if}

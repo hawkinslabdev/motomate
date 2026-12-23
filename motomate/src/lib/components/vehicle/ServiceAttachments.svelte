@@ -146,7 +146,7 @@
 	{#if newLinkedDocIds.size > 0}
 		<div class="attach-chips">
 			{#each [...newLinkedDocIds] as id (id)}
-				{@const doc = docMap.get(id)}
+				{const doc = $derived(docMap.get(id))}
 				{#if doc}
 					<span class="doc-chip">
 						<span class="doc-chip-type">{$_('documents.types.' + doc.doc_type)}</span>

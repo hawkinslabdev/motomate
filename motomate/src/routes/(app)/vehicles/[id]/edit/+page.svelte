@@ -168,7 +168,7 @@
 		<form
 			method="POST"
 			action="?/odometer"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				return async ({ result, update }) => {
 					await update({ reset: false });
 					if (result.type === 'success') {
@@ -177,7 +177,7 @@
 						toasts.error((result.data as any).error);
 					}
 				};
-			}}
+			})}
 			class="inline-form"
 		>
 			<label class="field">
@@ -213,8 +213,8 @@
 		<form
 			method="POST"
 			action="?/update"
-			use:unsaved
-			use:enhance={({ formData }) => {
+			{@attach unsaved}
+			{@attach enhance(({ formData }) => {
 				formData.delete('purchase_price');
 				formData.delete('sold_price');
 				formData.append('purchase_price', String(purchasePrice || ''));
@@ -230,7 +230,7 @@
 						toasts.error((result.data as any).error);
 					}
 				};
-			}}
+			})}
 			class="details-form"
 		>
 			<div class="form-grid">
@@ -242,8 +242,7 @@
 						name="name"
 						bind:value={name}
 						required
-						class="input"
-						class:input--err={form?.errors?.name}
+						class={['input', { 'input--err': form?.errors?.name }]}
 					/>
 					{#if form?.errors?.name}<span class="field-err">{form.errors.name[0]}</span>{/if}
 				</label>
@@ -256,8 +255,7 @@
 						type="number"
 						bind:value={year}
 						required
-						class="input mono"
-						class:input--err={form?.errors?.year}
+						class={['input mono', { 'input--err': form?.errors?.year }]}
 					/>
 					{#if form?.errors?.year}<span class="field-err">{form.errors.year[0]}</span>{/if}
 				</label>
@@ -269,8 +267,7 @@
 						name="make"
 						bind:value={make}
 						required
-						class="input"
-						class:input--err={form?.errors?.make}
+						class={['input', { 'input--err': form?.errors?.make }]}
 					/>
 					{#if form?.errors?.make}<span class="field-err">{form.errors.make[0]}</span>{/if}
 				</label>
@@ -282,8 +279,7 @@
 						name="model"
 						bind:value={model}
 						required
-						class="input"
-						class:input--err={form?.errors?.model}
+						class={['input', { 'input--err': form?.errors?.model }]}
 					/>
 					{#if form?.errors?.model}<span class="field-err">{form.errors.model[0]}</span>{/if}
 				</label>
@@ -314,7 +310,7 @@
 				<div class="form-grid">
 					<label class="field">
 						<span class="field-label">{$_('vehicle.edit.purchasePrice')}</span>
-						<div class="field-input-group" class:field-input-group--target={purchaseTarget}>
+						<div class={['field-input-group', { 'field-input-group--target': purchaseTarget }]}>
 							<span class="input-prefix">{currency}</span>
 							<input
 								bind:this={purchaseInput}
@@ -379,7 +375,7 @@
 					method="POST"
 					action="?/convertUnit"
 					bind:this={unitConversionForm}
-					use:enhance={() => {
+					{@attach enhance(() => {
 						unitConverting = true;
 						return async ({ result, update }) => {
 							await update({ reset: false });
@@ -393,7 +389,7 @@
 								toasts.error((result.data as any).error);
 							}
 						};
-					}}
+					})}
 				>
 					<div class="unit-converter">
 						<div class="unit-converter__context">
@@ -415,8 +411,10 @@
 							<div class="unit-toggle" aria-label={$_('vehicle.edit.measurementUnit.title')}>
 								{#each DISTANCE_UNITS as unit}
 									<label
-										class:unit-toggle__option--active={selectedDistanceUnit === unit}
-										class="unit-toggle__option"
+										class={[
+											'unit-toggle__option',
+											{ 'unit-toggle__option--active': selectedDistanceUnit === unit }
+										]}
 									>
 										<input
 											type="radio"

@@ -40,10 +40,14 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
-	class="travel-entry"
-	class:travel-entry--selected={selected}
-	class:travel-entry--planned={isPlanned}
-	class:travel-entry--clickable={!!onselect}
+	class={[
+		'travel-entry',
+		{
+			'travel-entry--selected': selected,
+			'travel-entry--planned': isPlanned,
+			'travel-entry--clickable': !!onselect
+		}
+	]}
 	onclick={() => onselect?.(travel)}
 	onkeydown={(e) => {
 		if (onselect && (e.key === 'Enter' || e.key === ' ')) onselect(travel);

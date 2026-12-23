@@ -48,7 +48,7 @@
 	<form
 		method="POST"
 		novalidate
-		use:enhance={({ formData }) => {
+		{@attach enhance(({ formData }) => {
 			formData.set('theme', localStorage.getItem('theme') ?? 'system');
 			formData.set('locale', localStorage.getItem('locale') ?? 'en');
 			loading = true;
@@ -56,7 +56,7 @@
 				await update();
 				loading = false;
 			};
-		}}
+		})}
 		class="auth-form"
 	>
 		<label class="field">
@@ -67,8 +67,7 @@
 				autocomplete="email"
 				bind:value={emailValue}
 				required
-				class="input"
-				class:input--err={form?.fieldErrors?.email}
+				class={['input', { 'input--err': form?.fieldErrors?.email }]}
 				aria-invalid={form?.fieldErrors?.email ? 'true' : undefined}
 				aria-describedby={form?.fieldErrors?.email ? 'reg-email-err' : undefined}
 			/>
@@ -84,8 +83,7 @@
 				autocomplete="new-password"
 				minlength="8"
 				required
-				class="input"
-				class:input--err={form?.fieldErrors?.password}
+				class={['input', { 'input--err': form?.fieldErrors?.password }]}
 				aria-invalid={form?.fieldErrors?.password ? 'true' : undefined}
 				aria-describedby="reg-password-msg"
 				bind:value={passwordValue}
@@ -104,8 +102,7 @@
 				autocomplete="new-password"
 				minlength="8"
 				required
-				class="input"
-				class:input--err={mismatch || !!form?.fieldErrors?.confirm_password}
+				class={['input', { 'input--err': mismatch || !!form?.fieldErrors?.confirm_password }]}
 				aria-invalid={mismatch || form?.fieldErrors?.confirm_password ? 'true' : undefined}
 				aria-describedby={mismatch || form?.fieldErrors?.confirm_password
 					? 'reg-confirm-err'

@@ -108,8 +108,7 @@
 	<button
 		bind:this={trigger}
 		type="button"
-		class="row-menu-btn"
-		class:active={open}
+		class={['row-menu-btn', { active: open }]}
 		onclick={(event) => {
 			initialFocus = event.detail === 0 ? 0 : undefined;
 			open = !open;
@@ -157,8 +156,7 @@
 					<button
 						type="button"
 						role="menuitem"
-						class="row-menu-item"
-						class:row-menu-item--danger={item.danger}
+						class={['row-menu-item', { 'row-menu-item--danger': item.danger }]}
 						onclick={() => {
 							closeMenu(root.contains(document.activeElement));
 							item.onclick?.();

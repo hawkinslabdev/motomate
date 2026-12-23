@@ -488,8 +488,7 @@
 		<!-- Filter button -->
 		<div class="filter-wrap">
 			<button
-				class="btn-ghost btn-icon"
-				class:btn-icon--active={filtersNonDefault}
+				class={['btn-ghost btn-icon', { 'btn-icon--active': filtersNonDefault }]}
 				onclick={() => (filterOpen = !filterOpen)}
 				aria-label={$_('vehicle.filterEntries')}
 				aria-expanded={filterOpen}
@@ -512,7 +511,7 @@
 						aria-checked={filters.service}
 						onclick={() => (filters.service = !filters.service)}
 					>
-						<span class="filter-check" class:filter-check--on={filters.service}>
+						<span class={['filter-check', { 'filter-check--on': filters.service }]}>
 							{#if filters.service}<svg
 									width="9"
 									height="9"
@@ -536,7 +535,7 @@
 						aria-checked={filters.odometer}
 						onclick={() => (filters.odometer = !filters.odometer)}
 					>
-						<span class="filter-check" class:filter-check--on={filters.odometer}>
+						<span class={['filter-check', { 'filter-check--on': filters.odometer }]}>
 							{#if filters.odometer}<svg
 									width="9"
 									height="9"
@@ -560,7 +559,7 @@
 						aria-checked={filters.note}
 						onclick={() => (filters.note = !filters.note)}
 					>
-						<span class="filter-check" class:filter-check--on={filters.note}>
+						<span class={['filter-check', { 'filter-check--on': filters.note }]}>
 							{#if filters.note}<svg
 									width="9"
 									height="9"
@@ -584,7 +583,7 @@
 						aria-checked={filters.travel}
 						onclick={() => (filters.travel = !filters.travel)}
 					>
-						<span class="filter-check" class:filter-check--on={filters.travel}>
+						<span class={['filter-check', { 'filter-check--on': filters.travel }]}>
 							{#if filters.travel}<svg
 									width="9"
 									height="9"
@@ -609,7 +608,7 @@
 						aria-checked={filters.finance}
 						onclick={() => (filters.finance = !filters.finance)}
 					>
-						<span class="filter-check" class:filter-check--on={filters.finance}>
+						<span class={['filter-check', { 'filter-check--on': filters.finance }]}>
 							{#if filters.finance}<svg
 									width="9"
 									height="9"
@@ -633,7 +632,7 @@
 						aria-checked={filters.reminder}
 						onclick={() => (filters.reminder = !filters.reminder)}
 					>
-						<span class="filter-check" class:filter-check--on={filters.reminder}>
+						<span class={['filter-check', { 'filter-check--on': filters.reminder }]}>
 							{#if filters.reminder}<svg
 									width="9"
 									height="9"
@@ -667,11 +666,10 @@
 
 			<div class="add-menu-dropdown">
 				{#each addMenuOrder as key, i (key)}
-					{@const cfg = addMenuConfig[key]}
+					{const cfg = $derived(addMenuConfig[key])}
 					{#if cfg.href}
 						<a
-							class="add-menu-item"
-							class:add-menu-item--dragging={draggedMenuIdx === i}
+							class={['add-menu-item', { 'add-menu-item--dragging': draggedMenuIdx === i }]}
 							href={cfg.href}
 							onclick={() => (menuOpen = false)}
 							draggable="true"
@@ -687,8 +685,7 @@
 						</a>
 					{:else}
 						<button
-							class="add-menu-item"
-							class:add-menu-item--dragging={draggedMenuIdx === i}
+							class={['add-menu-item', { 'add-menu-item--dragging': draggedMenuIdx === i }]}
 							onclick={() => handleMenuItemClick(key)}
 							draggable="true"
 							ondragstart={(e) => onMenuDragStart(e, i)}
@@ -717,12 +714,16 @@
 			</div>
 			<div class="upcoming-list">
 				{#each upcoming as t}
-					{@const over = kmOverdue(t)}
-					{@const rem = kmRemaining(t)}
+					{const over = $derived(kmOverdue(t))}
+					{const rem = $derived(kmRemaining(t))}
 					<div
-						class="upcoming-card"
-						class:upcoming-card--overdue={t.status === 'overdue'}
-						class:upcoming-card--due={t.status === 'due'}
+						class={[
+							'upcoming-card',
+							{
+								'upcoming-card--overdue': t.status === 'overdue',
+								'upcoming-card--due': t.status === 'due'
+							}
+						]}
 					>
 						<div class="upcoming-body">
 							<div class="upcoming-name">{t.template.name}</div>
@@ -799,8 +800,8 @@
 
 		<div class="timeline">
 			{#each grouped as [ym, entries]}
-				{@const displayEntries = getDisplayEntries(entries, ym)}
-				{@const hiddenCount = getHiddenOdoCount(entries, ym)}
+				{const displayEntries = $derived(getDisplayEntries(entries, ym))}
+				{const hiddenCount = $derived(getHiddenOdoCount(entries, ym))}
 				<div class="month-group">
 					<div class="month-divider">
 						<span class="month-label">{formatYearMonth(ym, locale)}</span>
@@ -809,8 +810,8 @@
 
 					{#each displayEntries as entry}
 						{#if entry.kind === 'service'}
-							{@const log = entry.log}
-							{@const attached = resolvedAttachments(log)}
+							{const log = $derived(entry.log)}
+							{const attached = $derived(resolvedAttachments(log))}
 							<div class="timeline-entry">
 								<div
 									class="entry-icon"
@@ -857,10 +858,9 @@
 									{/if}
 								</div>
 								<span class="entry-date">{formatDateShort(log.performed_at, locale)}</span>
-								<div class="entry-actions" class:entry-actions--open={entryMenu === log.id}>
+								<div class={['entry-actions', { 'entry-actions--open': entryMenu === log.id }]}>
 									<button
-										class="entry-menu-btn"
-										class:active={entryMenu === log.id}
+										class={['entry-menu-btn', { active: entryMenu === log.id }]}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
 										aria-haspopup="true"
@@ -906,7 +906,7 @@
 								</div>
 							</div>
 						{:else if entry.kind === 'note'}
-							{@const log = entry.log}
+							{const log = $derived(entry.log)}
 							<div class="timeline-entry note-entry">
 								<div
 									class="entry-icon"
@@ -917,10 +917,9 @@
 									<div class="entry-title note-entry">{log.remark}</div>
 								</div>
 								<span class="entry-date">{formatDateShort(log.recorded_at, locale)}</span>
-								<div class="entry-actions" class:entry-actions--open={entryMenu === log.id}>
+								<div class={['entry-actions', { 'entry-actions--open': entryMenu === log.id }]}>
 									<button
-										class="entry-menu-btn"
-										class:active={entryMenu === log.id}
+										class={['entry-menu-btn', { active: entryMenu === log.id }]}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
 										aria-haspopup="true"
@@ -970,7 +969,7 @@
 								</div>
 							</div>
 						{:else if entry.kind === 'travel'}
-							{@const t = entry.travel}
+							{const t = $derived(entry.travel)}
 							<div class="timeline-entry travel-entry">
 								<div
 									class="entry-icon"
@@ -992,10 +991,9 @@
 									</div>
 								</div>
 								<span class="entry-date">{formatDateShort(t.start_date, locale)}</span>
-								<div class="entry-actions" class:entry-actions--open={entryMenu === t.id}>
+								<div class={['entry-actions', { 'entry-actions--open': entryMenu === t.id }]}>
 									<button
-										class="entry-menu-btn"
-										class:active={entryMenu === t.id}
+										class={['entry-menu-btn', { active: entryMenu === t.id }]}
 										onclick={() => toggleEntryMenu(t.id)}
 										aria-label={$_('common.entryOptions')}
 										aria-haspopup="true"
@@ -1023,7 +1021,7 @@
 								</div>
 							</div>
 						{:else if entry.kind === 'finance'}
-							{@const tx = entry.tx}
+							{const tx = $derived(entry.tx)}
 							<div class="timeline-entry finance-entry">
 								<div
 									class="entry-icon"
@@ -1043,10 +1041,9 @@
 									</div>
 								</div>
 								<span class="entry-date">{formatDateShort(tx.performed_at, locale)}</span>
-								<div class="entry-actions" class:entry-actions--open={entryMenu === tx.id}>
+								<div class={['entry-actions', { 'entry-actions--open': entryMenu === tx.id }]}>
 									<button
-										class="entry-menu-btn"
-										class:active={entryMenu === tx.id}
+										class={['entry-menu-btn', { active: entryMenu === tx.id }]}
 										onclick={() => toggleEntryMenu(tx.id)}
 										aria-label={$_('common.entryOptions')}
 										aria-haspopup="true"
@@ -1096,9 +1093,10 @@
 								</div>
 							</div>
 						{:else if entry.kind === 'reminder'}
-							{@const log = entry.log}
-							{@const trackerName = data.trackers.find((t) => t.id === log.tracker_id)?.template
-								.name}
+							{const log = $derived(entry.log)}
+							{const trackerName = $derived(
+								data.trackers.find((t) => t.id === log.tracker_id)?.template.name
+							)}
 							<div class="timeline-entry reminder-entry">
 								<div
 									class="entry-icon"
@@ -1122,10 +1120,9 @@
 									</div>
 								</div>
 								<span class="entry-date">{formatDateShort(log.performed_at, locale)}</span>
-								<div class="entry-actions" class:entry-actions--open={entryMenu === log.id}>
+								<div class={['entry-actions', { 'entry-actions--open': entryMenu === log.id }]}>
 									<button
-										class="entry-menu-btn"
-										class:active={entryMenu === log.id}
+										class={['entry-menu-btn', { active: entryMenu === log.id }]}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
 										aria-haspopup="true"
@@ -1149,7 +1146,7 @@
 								</div>
 							</div>
 						{:else}
-							{@const log = entry.log}
+							{const log = $derived(entry.log)}
 							<div class="timeline-entry odo-entry">
 								<div class="entry-icon" data-tooltip={readingMenuLabel} aria-hidden="true"></div>
 								<div class="entry-body">
@@ -1159,10 +1156,9 @@
 									</div>
 								</div>
 								<span class="entry-date">{formatDateShort(log.recorded_at, locale)}</span>
-								<div class="entry-actions" class:entry-actions--open={entryMenu === log.id}>
+								<div class={['entry-actions', { 'entry-actions--open': entryMenu === log.id }]}>
 									<button
-										class="entry-menu-btn"
-										class:active={entryMenu === log.id}
+										class={['entry-menu-btn', { active: entryMenu === log.id }]}
 										onclick={() => toggleEntryMenu(log.id)}
 										aria-label={$_('common.entryOptions')}
 										aria-haspopup="true"

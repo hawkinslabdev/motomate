@@ -154,8 +154,7 @@
 
 	<button
 		type="button"
-		class="user-avatar"
-		class:user-avatar--image={hasAvatarImage || previewUri}
+		class={['user-avatar', { 'user-avatar--image': hasAvatarImage || previewUri }]}
 		onclick={() => {
 			showAttribution = false;
 			showAvatarPopover = true;
@@ -179,16 +178,16 @@
 	<form
 		method="POST"
 		action="?/savePrefs"
-		use:unsaved
+		{@attach unsaved}
 		class="pref-form"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			saving = true;
 			return async ({ result, update }) => {
 				await update({ reset: false });
 				saving = false;
 				if (result.type === 'success') toasts.success($_('settings.profile.saved'));
 			};
-		}}
+		})}
 	>
 		<label class="field">
 			<span class="field-label">
@@ -265,7 +264,7 @@
 			<span class="field-label">{$_('settings.profile.odometerUnit')}</span>
 			<div class="toggle-row">
 				{#each DISTANCE_UNITS as unit}
-					<label class="toggle-opt" class:toggle-opt--active={selectedOdometerUnit === unit}>
+					<label class={['toggle-opt', { 'toggle-opt--active': selectedOdometerUnit === unit }]}>
 						<input
 							type="radio"
 							name="odometer_unit"
@@ -351,20 +350,22 @@
 					<form
 						method="POST"
 						action="?/setDiceBearSeed"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							selectedSeed = seed;
 							return async ({ update }) => {
 								await update();
 								gridSeeds = [seed, ...gridSeeds.filter((s) => s !== seed).slice(0, 8)];
 								await refreshAll();
 							};
-						}}
+						})}
 					>
 						<input type="hidden" name="seed" value={seed} />
 						<button
 							type="submit"
-							class="dice-btn"
-							class:dice-btn--selected={seed === selectedSeed && !hasAvatarImage}
+							class={[
+								'dice-btn',
+								{ 'dice-btn--selected': seed === selectedSeed && !hasAvatarImage }
+							]}
 							aria-label={$_('settings.profile.avatarOption', { values: { n: i + 1 } })}
 						>
 							{#if gridUris[i]}<img src={gridUris[i]} alt="" />{/if}
@@ -393,7 +394,7 @@
 				method="POST"
 				action="?/uploadAvatar"
 				enctype="multipart/form-data"
-				use:enhance={({ formData, cancel }) => {
+				{@attach enhance(({ formData, cancel }) => {
 					const file = formData.get('file') as File;
 					if (!file || file.size === 0) return cancel();
 					avatarUploading = true;
@@ -403,7 +404,7 @@
 						if (result.type === 'failure') toasts.error(String(result.data?.avatarError ?? ''));
 						if (fileInput) fileInput.value = '';
 					};
-				}}
+				})}
 			>
 				<input
 					bind:this={fileInput}
@@ -419,13 +420,13 @@
 				<form
 					method="POST"
 					action="?/uploadAvatar"
-					use:enhance={() => {
+					{@attach enhance(() => {
 						avatarUploading = true;
 						return async ({ update }) => {
 							await update();
 							avatarUploading = false;
 						};
-					}}
+					})}
 				>
 					<input type="hidden" name="remove" value="true" />
 					<button type="submit" class="popover-btn popover-btn--danger" disabled={avatarUploading}>

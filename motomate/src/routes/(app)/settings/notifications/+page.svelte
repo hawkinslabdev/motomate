@@ -217,8 +217,8 @@ actions:
 <form
 	method="POST"
 	action="?/saveChannels"
-	use:unsaved
-	use:enhance={() => {
+	{@attach unsaved}
+	{@attach enhance(() => {
 		saving = true;
 		return async ({ result, update }) => {
 			await update({ reset: false });
@@ -238,7 +238,7 @@ actions:
 				toasts.error(key ? $_(String(key)) : $_('settings.notifications.channels.invalid'));
 			}
 		};
-	}}
+	})}
 >
 	<!-- Hidden inputs carry the actual values -->
 	<input type="hidden" name="push_enabled" value={String(pushEnabled)} />
@@ -253,7 +253,7 @@ actions:
 
 	<div class="channel-cards">
 		<!-- Push -->
-		<div class="channel-card" class:channel-card--warn={pushEnabled && !initVapid}>
+		<div class={['channel-card', { 'channel-card--warn': pushEnabled && !initVapid }]}>
 			<div class="channel-top">
 				<div class="channel-label">
 					<span class="channel-name">{$_('settings.notifications.channels.push.label')}</span>
@@ -316,7 +316,7 @@ actions:
 		</div>
 
 		<!-- Email -->
-		<div class="channel-card" class:channel-card--warn={emailEnabled && !initSmtp}>
+		<div class={['channel-card', { 'channel-card--warn': emailEnabled && !initSmtp }]}>
 			<div class="channel-top">
 				<div class="channel-label">
 					<span class="channel-name">{$_('settings.notifications.channels.email.label')}</span>
@@ -476,8 +476,7 @@ actions:
 						<div class="ha-config-header">
 							<button
 								type="button"
-								class="collapse-btn"
-								class:collapse-btn--collapsed={haConfigCollapsed}
+								class={['collapse-btn', { 'collapse-btn--collapsed': haConfigCollapsed }]}
 								onclick={() => (haConfigCollapsed = !haConfigCollapsed)}
 								aria-expanded={!haConfigCollapsed}
 								aria-controls="ha-config-code"
@@ -535,7 +534,7 @@ actions:
 <div class="inbox-header">
 	<h3 class="inbox-title">{$_('settings.notifications.inbox.title')}</h3>
 	{#if hasUnread}
-		<form method="POST" action="?/markAllRead" use:enhance>
+		<form method="POST" action="?/markAllRead" {@attach enhance()}>
 			<button type="submit" class="mark-all-btn">{$_('settings.notifications.markAllRead')}</button>
 		</form>
 	{/if}
@@ -546,8 +545,8 @@ actions:
 {:else}
 	<div class="notif-list">
 		{#each data.notifications as n}
-			<div class="notif-row" class:notif-row--unread={!n.read_at}>
-				<div class="notif-dot" class:notif-dot--unread={!n.read_at}></div>
+			<div class={['notif-row', { 'notif-row--unread': !n.read_at }]}>
+				<div class={['notif-dot', { 'notif-dot--unread': !n.read_at }]}></div>
 				<div class="notif-body">
 					<div class="notif-title">{n.title}</div>
 					<div class="notif-text">{n.body}</div>
@@ -557,11 +556,11 @@ actions:
 					<form
 						method="POST"
 						action="?/markRead"
-						use:enhance={({ formData: _fd }) => {
+						{@attach enhance(({ formData: _fd }) => {
 							return async ({ update }) => {
 								await update({ reset: false });
 							};
-						}}
+						})}
 					>
 						<input type="hidden" name="id" value={n.id} />
 						<button type="submit" class="mark-read-btn">

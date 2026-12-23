@@ -34,8 +34,7 @@
 		</button>
 		<button
 			type="button"
-			class="btn-confirm"
-			class:btn-confirm--danger={danger}
+			class={['btn-confirm', { 'btn-confirm--danger': danger }]}
 			onclick={onconfirm}
 			disabled={loading}
 		>

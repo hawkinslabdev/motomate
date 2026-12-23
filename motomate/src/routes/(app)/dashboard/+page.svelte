@@ -125,9 +125,13 @@
 	<div class="dash-greeting">
 		<h1 class="greeting-text">{greeting}.</h1>
 		<p
-			class="status-summary"
-			class:summary--overdue={data.overdueTrackers.length > 0}
-			class:summary--due={data.overdueTrackers.length === 0 && data.dueTrackers.length > 0}
+			class={[
+				'status-summary',
+				{
+					'summary--overdue': data.overdueTrackers.length > 0,
+					'summary--due': data.overdueTrackers.length === 0 && data.dueTrackers.length > 0
+				}
+			]}
 		>
 			{#if data.overdueTrackers.length > 0}
 				{$_('dashboard.status.overdue', { values: { count: data.overdueTrackers.length } })}
@@ -178,9 +182,11 @@
 			</div>
 			<div class="entry-list">
 				{#each data.vehicles as vehicle (vehicle.id)}
-					{@const avatarEmoji = vehicle.meta?.avatar_emoji ?? defaultVehicleEmoji(vehicle.type)}
-					{@const hasAvatarImage = !!vehicle.cover_image_key}
-					{@const vStatus = data.vehicleStatus[vehicle.id] ?? 'ok'}
+					{const avatarEmoji = $derived(
+						vehicle.meta?.avatar_emoji ?? defaultVehicleEmoji(vehicle.type)
+					)}
+					{const hasAvatarImage = $derived(!!vehicle.cover_image_key)}
+					{const vStatus = $derived(data.vehicleStatus[vehicle.id] ?? 'ok')}
 					<a href="/vehicles/{vehicle.id}" class="entry">
 						<div class="entry-avatar" aria-hidden="true">
 							{#if hasAvatarImage}
@@ -205,9 +211,13 @@
 						</div>
 						{#if vStatus !== 'ok'}
 							<span
-								class="vehicle-status-dot"
-								class:vehicle-status-dot--overdue={vStatus === 'overdue'}
-								class:vehicle-status-dot--due={vStatus === 'due'}
+								class={[
+									'vehicle-status-dot',
+									{
+										'vehicle-status-dot--overdue': vStatus === 'overdue',
+										'vehicle-status-dot--due': vStatus === 'due'
+									}
+								]}
 								aria-label={vStatus}
 							></span>
 						{/if}
@@ -260,7 +270,7 @@
 			</div>
 			<div class="year-list">
 				{#each data.vehicles as vehicle (vehicle.id)}
-					{@const yearCost = data.yearCostByVehicle[vehicle.id]}
+					{const yearCost = $derived(data.yearCostByVehicle[vehicle.id])}
 					{#if yearCost}
 						<a href="/insights?v={vehicle.id}" class="year-entry">
 							<span class="year-vehicle">

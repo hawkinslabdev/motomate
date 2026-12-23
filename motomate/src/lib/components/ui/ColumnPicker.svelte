@@ -47,8 +47,7 @@
 	<button
 		bind:this={triggerEl}
 		type="button"
-		class="picker-btn"
-		class:picker-btn--active={open}
+		class={['picker-btn', { 'picker-btn--active': open }]}
 		onclick={toggle}
 		aria-label={$_('common.columns')}
 		data-tooltip={$_('common.columns')}

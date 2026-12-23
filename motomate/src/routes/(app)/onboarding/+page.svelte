@@ -203,13 +203,13 @@
 				method="POST"
 				action="?/complete"
 				class="step-form"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					submitting = true;
 					return async ({ update }) => {
 						await update();
 						submitting = false;
 					};
-				}}
+				})}
 			>
 				<h1 class="step-title">{$_('onboarding.presets.title')}</h1>
 				<p class="step-desc">{$_('onboarding.presets.description')}</p>

@@ -35,7 +35,7 @@
 </script>
 
 <div class="auth-frame">
-	<div class="demo-banner" class:active={data.demoMode}>
+	<div class={['demo-banner', { active: data.demoMode }]}>
 		{#if data.demoMode}
 			<span class="demo-label">{$_('common.demoInstance')}</span>
 			<div class="demo-creds">

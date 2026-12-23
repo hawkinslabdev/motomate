@@ -95,7 +95,7 @@
 		action="?/editServiceLog"
 		class="form"
 		enctype="multipart/form-data"
-		use:enhance={({ formData }) => {
+		{@attach enhance(({ formData }) => {
 			if (editAttachFile) {
 				formData.set('attachment_file', editAttachFile);
 				formData.set('attachment_type', editAttachType);
@@ -107,7 +107,7 @@
 				submitting = false;
 				if (result.type === 'success') sheet.closeSheet();
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="id" value={editLog.id} />
 
@@ -311,7 +311,7 @@
 		</div>
 
 		{#if editShowLink}
-			{@const available = unlinkedDocs}
+			{const available = $derived(unlinkedDocs)}
 			<div class="link-picker" {@attach reveal}>
 				<div class="link-picker-header">
 					<span class="link-picker-title">{$_('vehicle.forms.attachments.pickerTitle')}</span>

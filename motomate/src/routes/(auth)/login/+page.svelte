@@ -86,8 +86,7 @@
 		<div class="mode-tabs">
 			<button
 				type="button"
-				class="mode-btn"
-				class:mode-btn--active={mode === 'password'}
+				class={['mode-btn', { 'mode-btn--active': mode === 'password' }]}
 				aria-pressed={mode === 'password'}
 				onclick={() => (mode = 'password')}
 			>
@@ -95,8 +94,7 @@
 			</button>
 			<button
 				type="button"
-				class="mode-btn"
-				class:mode-btn--active={mode === 'magic'}
+				class={['mode-btn', { 'mode-btn--active': mode === 'magic' }]}
 				aria-pressed={mode === 'magic'}
 				onclick={() => (mode = 'magic')}
 			>
@@ -109,7 +107,7 @@
 		<form
 			method="POST"
 			action="?/login"
-			use:enhance={({ formData }) => {
+			{@attach enhance(({ formData }) => {
 				formData.set('theme', localStorage.getItem('theme') ?? 'system');
 				formData.set('locale', localStorage.getItem('locale') ?? 'en');
 				if (remember) {
@@ -122,7 +120,7 @@
 					await update({ reset: false });
 					loading = false;
 				};
-			}}
+			})}
 			class="auth-form"
 		>
 			<label class="field">
@@ -133,8 +131,7 @@
 					autocomplete="email"
 					bind:value={emailValue}
 					required
-					class="input"
-					class:input--err={form?.fieldErrors?.email}
+					class={['input', { 'input--err': form?.fieldErrors?.email }]}
 					aria-invalid={form?.fieldErrors?.email ? 'true' : undefined}
 					aria-describedby={form?.fieldErrors?.email ? 'login-email-err' : undefined}
 				/>
@@ -150,8 +147,7 @@
 						type={showPassword ? 'text' : 'password'}
 						autocomplete="current-password"
 						required
-						class="input"
-						class:input--err={form?.fieldErrors?.password}
+						class={['input', { 'input--err': form?.fieldErrors?.password }]}
 						aria-invalid={form?.fieldErrors?.password ? 'true' : undefined}
 						aria-describedby={form?.fieldErrors?.password ? 'login-password-err' : undefined}
 					/>
@@ -233,13 +229,13 @@
 			method="POST"
 			action="?/magic"
 			novalidate
-			use:enhance={() => {
+			{@attach enhance(() => {
 				loading = true;
 				return async ({ update }) => {
 					await update();
 					loading = false;
 				};
-			}}
+			})}
 			class="auth-form"
 		>
 			<label class="field">
