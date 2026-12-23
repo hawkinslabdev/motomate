@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1
+
+- Security: Failed logins from one address no longer block other accounts, and successful logins no longer count towards the limit
+- Security: Invalid sign-in link requests no longer block valid sign-in links
+- Fix: An invalid language or currency setting no longer stops notifications and maintenance checks
+- Chore: Updated dependencies
+
 ## 0.9.0
 
 - Odometer reminders repeat with a doubling gap up to every 90 days until a new reading is entered
